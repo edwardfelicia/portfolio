@@ -3,209 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edward John Felicia — Project Manager</title>
+<title>Edward John Felicia | Digital Project Manager</title>
+<meta name="description" content="Digital project manager for web, software and e-commerce delivery. Product launches, supply chain systems and project rescues. Case studies, tools and code.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Edward John Felicia | Digital Project Manager">
+<meta property="og:description" content="Web, software and e-commerce projects, delivered on time. Case studies, tools and code.">
+<meta property="og:url" content="https://edwardfelicia.github.io/portfolio/">
+<meta property="og:image" content="https://edwardfelicia.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0e1116;
-    --panel:#151a21;
-    --line:#232a34;
-    --ink:#e6eaf0;
-    --ink-dim:#9aa6b4;
-    --ink-faint:#6b7787;
-    --accent:#5ef2c4;
-    --accent-dim:#2a8d72;
-    --mono:'IBM Plex Mono',monospace;
-    --sans:'IBM Plex Sans',sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);color:var(--ink);
-    font-family:var(--sans);font-size:16px;line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:var(--accent);color:var(--bg)}
-  a{color:inherit;text-decoration:none}
-
-  .wrap{max-width:920px;margin:0 auto;padding:0 28px}
-
-  .statusbar{
-    border-bottom:1px solid var(--line);
-    font-family:var(--mono);font-size:12px;color:var(--ink-faint);
-    background:var(--bg);position:sticky;top:0;z-index:10;
-    backdrop-filter:blur(6px);
-  }
-  .statusbar .wrap{display:flex;justify-content:space-between;align-items:center;height:42px;flex-wrap:wrap;gap:8px}
-  .statusbar .dot{color:var(--accent)}
-  .navlinks{display:flex;gap:18px}
-  .navlinks a{transition:color .15s}
-  .navlinks a:hover{color:var(--accent)}
-
-  header{padding:84px 0 64px;border-bottom:1px solid var(--line)}
-  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.06em;margin-bottom:22px}
-  .avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid var(--line);margin-bottom:26px;display:block}
-  h1{font-size:clamp(38px,7vw,68px);line-height:1.02;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
-  .role{font-size:clamp(18px,3vw,22px);color:var(--ink-dim);font-weight:500;margin-bottom:30px}
-  .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink);max-width:680px;line-height:1.55}
-  .lede strong{color:var(--accent);font-weight:600}
-  .meta{
-    display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:34px;
-    font-family:var(--mono);font-size:13px;color:var(--ink-dim);
-  }
-  .meta span{display:flex;align-items:center;gap:8px}
-  .meta .k{color:var(--ink-faint)}
-
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
-  .btn{
-    font-family:var(--mono);font-size:13px;font-weight:500;
-    padding:11px 18px;border:1px solid var(--line);border-radius:2px;
-    transition:all .15s;display:inline-flex;align-items:center;gap:9px;
-  }
-  .btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-  .btn.primary:hover{background:#7df7d3;border-color:#7df7d3}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-
-  section{padding:64px 0;border-bottom:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:42px}
-  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent-dim)}
-  .sec-title{font-size:13px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
-  .sec-rule{flex:1;height:1px;background:var(--line)}
-
-  .entry{padding:26px 0;border-top:1px solid var(--line)}
-  .entry:first-of-type{border-top:none;padding-top:0}
-  .entry-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
-  .entry-co{font-size:21px;font-weight:600;letter-spacing:-.01em}
-  .entry-when{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);white-space:nowrap}
-  .entry-role{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:18px}
-  .entry-role .sep{color:var(--ink-faint)}
-  ul.bullets{list-style:none}
-  ul.bullets li{
-    position:relative;padding-left:24px;margin-bottom:13px;
-    color:var(--ink-dim);font-size:15.5px;line-height:1.62;
-  }
-  ul.bullets li:last-child{margin-bottom:0}
-  ul.bullets li::before{
-    content:"";position:absolute;left:2px;top:11px;
-    width:7px;height:7px;border:1px solid var(--accent-dim);
-  }
-  ul.bullets li strong{color:var(--ink);font-weight:600}
-
-  .flag{
-    font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);
-    margin-top:14px;padding-left:24px;font-style:normal;
-  }
-
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-  .card{background:var(--panel);padding:28px 24px}
-  .card .big{font-family:var(--mono);font-size:30px;font-weight:600;color:var(--accent);letter-spacing:-.02em;line-height:1}
-  .card .lbl{font-size:14px;color:var(--ink-dim);margin-top:12px;line-height:1.45}
-
-  .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
-  .skillgroup h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{
-    font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);
-    padding:5px 11px;border:1px solid var(--line);border-radius:2px;transition:all .15s;
-  }
-  .tag:hover{border-color:var(--accent-dim);color:var(--ink)}
-
-  .certlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px}
-  .cert{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-  .cert .c-name{color:var(--ink)}
-  .cert .c-org{font-family:var(--mono);font-size:12px;color:var(--ink-faint);white-space:nowrap}
-  .cert-link{text-decoration:none;transition:border-color .15s}
-  .cert-link .c-name{color:var(--ink);transition:color .15s}
-  .cert-link:hover .c-name{color:var(--accent)}
-  .cert-link .ext{font-size:11px;color:var(--ink-faint);transition:color .15s}
-  .cert-link:hover .ext{color:var(--accent)}
-
-  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-  .contact-cell{background:var(--panel);padding:24px;transition:background .15s}
-  .contact-cell:hover{background:#1a212a}
-  .contact-cell .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px}
-  .contact-cell .v{font-size:15px;color:var(--ink);word-break:break-word}
-  .contact-cell:hover .v{color:var(--accent)}
-
-  .openrow{
-    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-    font-family:var(--mono);font-size:14px;color:var(--ink-dim);margin-bottom:34px;
-  }
-  .pill{border:1px solid var(--accent-dim);color:var(--accent);padding:5px 12px;border-radius:2px;font-size:12.5px}
-
-  footer{padding:40px 0;font-family:var(--mono);font-size:12px;color:var(--ink-faint);text-align:center}
-
-  .study{margin-bottom:46px}
-  .study:last-child{margin-bottom:0}
-  .study-label{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.04em;margin-bottom:10px}
-  .study-desc{color:var(--ink-dim);font-size:14.5px;line-height:1.55;max-width:680px;margin-bottom:20px}
-  .study-svg{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 10px}
-
-  .carousel{position:relative}
-  .carousel-track{display:flex;overflow:hidden;scroll-behavior:smooth}
-  .carousel-track.no-js{flex-direction:column;gap:24px;overflow:visible}
-  .slide{min-width:100%;flex:0 0 100%}
-  .slide-title{font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);margin-bottom:10px;text-align:center}
-  .carousel-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
-  .carousel-track.no-js ~ .carousel-nav{display:none}
-  .cbtn{font-family:var(--mono);font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;width:38px;height:32px;cursor:pointer;transition:all .15s}
-  .cbtn:hover{border-color:var(--accent);color:var(--accent)}
-  .cbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .cbtn-next{width:auto;padding:0 14px;background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:500}
-  .cbtn-next:hover{background:#7df7d3;border-color:#7df7d3;color:var(--bg)}
-  .cbtn-next.dim{background:var(--panel);color:var(--ink-faint);border-color:var(--line);font-weight:400}
-  @media (prefers-reduced-motion:no-preference){.cbtn-next:not(.dim){animation:nudge 1.8s ease-in-out 3}}
-  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
-  .carousel-hint{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);text-align:center;margin-top:10px}
-  .cdots{display:flex;gap:8px}
-  .cdot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .15s}
-  .cdot.active{background:var(--accent)}
-
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-  .cs{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:30px 30px 24px}
-  .cs-title{font-size:21px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
-  .cs-tag{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-top:6px;margin-bottom:22px}
-  .cs-block{margin-bottom:18px}
-  .cs-h{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:7px}
-  .cs-block p{color:var(--ink-dim);font-size:15px;line-height:1.6}
-  .cs-ba{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:4px 0 22px}
-  .cs-col{background:var(--panel);padding:18px 20px}
-  .cs-col-h{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
-  .cs-before .cs-col-h{color:#d98a6a}
-  .cs-after .cs-col-h{color:var(--accent)}
-  .cs-col ul{list-style:none}
-  .cs-col li{position:relative;padding-left:16px;margin-bottom:8px;color:var(--ink-dim);font-size:13.5px;line-height:1.45}
-  .cs-col li::before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%}
-  .cs-before li::before{background:#a8654a}
-  .cs-after li::before{background:var(--accent-dim)}
-
-  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .quote{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--accent-dim);border-radius:0 8px 8px 0;padding:22px 24px;margin:0}
-  .quote blockquote{margin:0;color:var(--ink);font-size:15.5px;line-height:1.55;font-style:italic}
-  .quote figcaption{margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);font-style:normal}
-
-  .prin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .prin{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
-  .prin-n{font-family:var(--mono);font-size:12px;color:var(--accent-dim);margin-bottom:10px}
-  .prin-t{font-size:16px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:9px}
-  .prin-d{color:var(--ink-dim);font-size:14px;line-height:1.55}
-
-  @media (max-width:560px){
-    header{padding:52px 0 44px}
-    section{padding:48px 0}
-    .entry-when{white-space:normal}
-    .cs-ba{grid-template-columns:1fr}
-    .quotes{grid-template-columns:1fr}
-    .prin-grid{grid-template-columns:1fr}
-    .cs{padding:24px 20px 18px}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -214,8 +25,8 @@
     <span><span class="dot">●</span> Available for remote work · UTC+8</span>
     <nav class="navlinks">
       <a href="#work">work</a>
-      <a href="#built">built</a>
-      <a href="#casestudy">case study</a>
+      <a href="#built">built &amp; code</a>
+      <a href="#casestudy">case studies</a>
       <a href="#approach">how i work</a>
       <a href="#certs">certs</a>
       <a href="#contact">contact</a>
@@ -226,13 +37,13 @@
 <header>
   <div class="wrap">
     <img src="headshot.jpg" alt="Edward John Felicia" class="avatar" onerror="this.style.display='none'">
-    <div class="eyebrow">// project manager · agile · scrum</div>
+    <div class="eyebrow">// digital project manager · web · software · e-commerce</div>
     <h1>Edward John<br>Felicia</h1>
-    <div class="role">I rescue stalled projects and build the systems that keep them on track.</div>
-    <p class="lede">A project manager who turns messy, undocumented operations into systems that scale. I rescue delayed projects, own delivery from kickoff through sign-off, and keep cross-functional teams aligned under pressure. Proudest of <strong>rebuilding a team's entire operating system in ClickUp</strong> so it no longer depended on any one person.</p>
+    <div class="role">I run web, software and e-commerce projects, and build the systems that keep them shipping on time.</div>
+    <p class="lede">A digital project manager who turns messy, undocumented operations into systems that scale. I rescue delayed projects, run product launches and supply chain work, own delivery from kickoff through sign-off, and keep cross-functional teams aligned under pressure. Proudest of <strong>rebuilding a team's entire operating system in ClickUp</strong> so it no longer depended on any one person.</p>
     <div class="meta">
       <span><span class="k">location</span> Metro Manila, PH (UTC+8)</span>
-      <span><span class="k">hours</span> US / UK / AU remote</span>
+      <span><span class="k">works with</span> US, UK and AU teams, remote</span>
       <span><span class="k">experience</span> 3+ years PM</span>
       <span><span class="k">training</span> BS Mech. Engineering · PRC board '17</span>
     </div>
@@ -260,8 +71,8 @@
         <div class="lbl">Buffer delivered on a rescued, behind-schedule government project</div>
       </div>
       <div class="card">
-        <div class="big">1–3 wks</div>
-        <div class="lbl">Custom order to production, down from 1–2 months, after building the pipeline</div>
+        <div class="big">2–3 wks</div>
+        <div class="lbl">Custom order to production in most cases, down from 2–3 months, after building the pipeline</div>
       </div>
     </div>
   </div>
@@ -278,27 +89,31 @@
     <div class="entry reveal">
       <div class="entry-top">
         <span class="entry-co">Norse Foundry LLC</span>
-        <span class="entry-when">Jun 2026 — Present</span>
+        <span class="entry-when">Jun 2026 to Present</span>
       </div>
-      <div class="entry-role">Project Manager <span class="sep">·</span> Freelance <span class="sep">·</span> E-commerce manufacturer <span class="sep">·</span> Remote</div>
+      <div class="entry-role">Contract <span class="sep">·</span> E-commerce manufacturer <span class="sep">·</span> Remote</div>
+      <div class="subrole"><span class="subrole-t">Supply Chain Project Manager</span><span class="subrole-w">Dec 2026 to Present</span></div>
       <ul class="bullets">
-        <li>Took custom order delivery off the CEO's desk and <strong>cut time from order to production from 1–2 months to 1–3 weeks</strong>, by building the company's custom order pipeline from scratch in ClickUp: an 11-status workflow with a written SOP covering inquiry, quoting, factory production, QC, and delivery, replacing an untracked email and chat process.</li>
-        <li>Manages up to <strong>six concurrent custom manufacturing programs</strong> for B2B clients, including a 65-unit gemstone dice set order and a 250-unit hexagonal snap tray order, coordinating the China factory, supplier relations, design, and fulfillment.</li>
-        <li>Audited <strong>1,361 products</strong> against the master barcode list ahead of a production chart migration, surfacing <strong>450 SKU issues</strong> (around 380 on live products), classifying each by severity and assigning a remediation path, so duplicate and misaligned barcodes were not rebuilt into the new charts.</li>
-        <li>Replaced a manual Google Docs labeling process with a self-service barcode tool he built and hosts, cutting label creation to 1–2 minutes and removing himself as the bottleneck. <a href="#built">See it below ↓</a></li>
-        <li>Serves as the founder's right hand on an external manufacturing account, driving quoting, sample and mold lock-in, and production coordination with the client team and overseas factory.</li>
         <li>Prepares the monthly reorder and inventory analysis against per-material stock thresholds across metal, gem, glass, wood, bone, and coin lines, for review with the founder and Director of Retail Operations.</li>
+        <li>Serves as the founder's right hand on an external manufacturing account, driving quoting, sample and mold lock-in, and production coordination with the client team and overseas factory.</li>
+      </ul>
+      <div class="subrole"><span class="subrole-t">Custom Order Project Manager</span><span class="subrole-w">Jun 2026 to Dec 2026</span></div>
+      <ul class="bullets">
+        <li>Took custom order delivery off the CEO's desk and <strong>cut time from order to production from 2–3 months to mostly 2–3 weeks</strong>, by building the company's custom order pipeline from scratch in ClickUp: an 11-status workflow with a written SOP covering inquiry, quoting, factory production, QC, and delivery, replacing an untracked email and chat process. <a href="case-studies/custom-order-pipeline.html">Read the case study →</a></li>
+        <li>Managed up to <strong>six concurrent custom manufacturing programs</strong> for B2B clients, including a 65-unit gemstone dice set order and a 250-unit hexagonal snap tray order, coordinating the overseas factory, supplier relations, design, and fulfillment.</li>
+        <li>Audited <strong>1,361 products</strong> against the master barcode list ahead of a production chart migration, surfacing <strong>450 SKU issues</strong> (around 380 on live products), classifying each by severity and assigning a remediation path, so duplicate and misaligned barcodes were not rebuilt into the new charts.</li>
+        <li>Replaced a manual Google Docs labeling process with a self-service barcode tool I built and host, cutting label creation to 1–2 minutes and removing myself as the bottleneck. <a href="#built">See it below ↓</a></li>
       </ul>
     </div>
 
     <div class="entry reveal">
       <div class="entry-top">
         <span class="entry-co">Ozarke</span>
-        <span class="entry-when">Sep 2024 — Sep 2026</span>
+        <span class="entry-when">Sep 2024 to Sep 2026</span>
       </div>
-      <div class="entry-role">Project Manager <span class="sep">·</span> Contract <span class="sep">·</span> Houston, TX <span class="sep">·</span> Remote</div>
+      <div class="entry-role">E-commerce Project Manager <span class="sep">·</span> Contract <span class="sep">·</span> Houston, TX <span class="sep">·</span> Remote</div>
       <ul class="bullets">
-        <li>Rebuilt the entire project operating system in ClickUp, migrating from a status-only Kanban board (where information lived in chats and individual memory) to a documented pull system with dependency mapping, automations, and SOPs. <strong>Eliminated the "PM-as-human-router" bottleneck</strong> and gave leadership real-time visibility into launch status, blockers, and priorities.</li>
+        <li>Rebuilt the entire project operating system in ClickUp, migrating from a status-only Kanban board (where information lived in chats and individual memory) to a documented pull system with dependency mapping, automations, and SOPs. <strong>Eliminated the "PM-as-human-router" bottleneck</strong> and gave leadership real-time visibility into launch status, blockers, and priorities. <a href="case-studies/ozarke-launch-system.html">Read the case study →</a></li>
         <li>Maintained full launch output with a <strong>leaner team of 3, down from 7</strong>, by streamlining workflows and cross-training listing staff to handle basic design tasks.</li>
         <li>Delivered <strong>5–10 full product launches per month</strong> while managing 30–40 simultaneous launch pipelines, each running an 8-phase, 40+ task workflow across listing, 3D design, graphics, sourcing, and marketing teams.</li>
         <li>Built daily team and weekly CEO/COO reporting that gave leadership real-time visibility and significantly reduced micromanagement and ad-hoc follow-ups.</li>
@@ -310,7 +125,7 @@
     <div class="entry reveal">
       <div class="entry-top">
         <span class="entry-co">Pareto AI</span>
-        <span class="entry-when">May 2025 — Jun 2026</span>
+        <span class="entry-when">May 2025 to Jun 2026</span>
       </div>
       <div class="entry-role">Project Management Consultant <span class="sep">·</span> Contract <span class="sep">·</span> Los Angeles, CA <span class="sep">·</span> Remote</div>
       <ul class="bullets">
@@ -324,11 +139,11 @@
     <div class="entry reveal">
       <div class="entry-top">
         <span class="entry-co">MyBusyBee, Inc.</span>
-        <span class="entry-when">Apr 2024 — Nov 2024</span>
+        <span class="entry-when">Apr 2024 to Nov 2024</span>
       </div>
       <div class="entry-role">IT Project Manager → Lead PM <span class="sep">·</span> Full-time <span class="sep">·</span> Quezon City, PH <span class="sep">·</span> Hybrid</div>
       <ul class="bullets">
-        <li>Took over <strong>ACPC PIMMS</strong> (government Procurement, Inventory, and Motorpool Management System) as support PM in month 3, after the project had fallen behind and two prior PMs had resigned. <strong>Delivered on time with a one-month buffer</strong> and full UAT sign-off, and was promoted to Lead PM after the recovery.</li>
+        <li>Took over <strong>ACPC PIMMS</strong> (government Procurement, Inventory, and Motorpool Management System) as support PM in month 3, after the project had fallen behind and two prior PMs had resigned. <strong>Delivered on time with a one-month buffer</strong> and full UAT sign-off, and was promoted to Lead PM after the recovery. <a href="case-studies/acpc-pimms-rescue.html">Read the case study →</a></li>
         <li>Rebuilt team and client cadence through daily standups, 2-week Scrum sprints, and rotating 1-on-1s that surfaced blockers invisible in group standups. Managed a team of 6 developers, 2 of whom also handled QA.</li>
         <li>Closed the documentation gap left by verbal-only client agreements, establishing a clear scope-change process that prevented further timeline erosion without damaging the client relationship.</li>
         <li>Also delivered <strong>BCDA PAMS</strong> (Bases Conversion and Development Authority Procurement and Asset Management System) with zero scope creep and zero liquidated damages.</li>
@@ -338,7 +153,7 @@
     <div class="entry reveal">
       <div class="entry-top">
         <span class="entry-co">CoreBridge Solutions</span>
-        <span class="entry-when">Jul 2024 — Nov 2024</span>
+        <span class="entry-when">Jul 2024 to Nov 2024</span>
       </div>
       <div class="entry-role">Digital Project Manager <span class="sep">·</span> Part-time <span class="sep">·</span> Miami, FL <span class="sep">·</span> Remote</div>
       <ul class="bullets">
@@ -351,7 +166,7 @@
     <div class="entry reveal">
       <div class="entry-top">
         <span class="entry-co">Four13 Group</span>
-        <span class="entry-when">Apr 2023 — Feb 2024</span>
+        <span class="entry-when">Apr 2023 to Feb 2024</span>
       </div>
       <div class="entry-role">Software Development PM <span class="sep">·</span> Contract <span class="sep">·</span> Minneapolis, MN <span class="sep">·</span> Remote</div>
       <ul class="bullets">
@@ -369,26 +184,46 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">02</span>
-      <span class="sec-title">Built</span>
+      <span class="sec-title">Built &amp; code</span>
       <span class="sec-rule"></span>
+    </div>
+    <p class="sec-intro">I build small tools when a process needs one. Everything here is my own work, and the source is public on GitHub.</p>
+
+    <div class="entry reveal">
+      <div class="entry-top">
+        <span class="entry-co">Barcode Label Generator</span>
+        <span class="entry-when">2026 · public source</span>
+      </div>
+      <div class="entry-role">My role: designed and built it, solo <span class="sep">·</span> HTML, CSS, JavaScript <span class="sep">·</span> Runs fully in the browser</div>
+      <ul class="bullets">
+        <li><strong>The problem:</strong> at an e-commerce manufacturer, product labels were built by hand in Google Docs. Slow, easy to misalign, and every request queued behind one person.</li>
+        <li><strong>What it does:</strong> generates print-ready UPC-A product and case/carton labels plus multi-label sheet PDFs in 1–2 minutes. It calculates or verifies the UPC check digit, takes batch rows pasted from a spreadsheet, and prints to standard Avery sheets or a custom layout.</li>
+        <li><strong>The result:</strong> anyone on the team self-serves instead of waiting on me, and the manual formatting errors went away with the manual process.</li>
+        <li><strong>Why I built it:</strong> the fastest way to remove a bottleneck is usually to stop being it. Same instinct as the ClickUp rebuild, smaller scale.</li>
+        <li><strong>What you can try:</strong> the original runs in daily production. This public version is the same tool rebuilt generic, with no client data in it. No install, nothing uploaded, works offline.</li>
+      </ul>
+      <figure class="shot" style="background:var(--bg)"><img src="barcode-tool.jpg" alt="The barcode label generator showing a sample product label with its UPC-A barcode" width="812" height="526" loading="lazy"></figure>
+      <div class="shot-cap">// the public version with its built-in sample product, no client data</div>
+      <div class="cta-row" style="margin-top:18px">
+        <a class="btn primary" href="https://edwardfelicia.github.io/barcode-label-generator/" target="_blank" rel="noopener">Try the live tool →</a>
+        <a class="btn ghost" href="https://github.com/edwardfelicia/barcode-label-generator" target="_blank" rel="noopener">View the source</a>
+      </div>
     </div>
 
     <div class="entry reveal">
       <div class="entry-top">
-        <span class="entry-co">Norse Foundry Barcode Generator</span>
-        <span class="entry-when">2026 · in production</span>
+        <span class="entry-co">Early code</span>
+        <span class="entry-when">2023</span>
       </div>
-      <div class="entry-role">UPC-A product &amp; carton labels <span class="sep">·</span> Runs fully in the browser <span class="sep">·</span> Built and hosted by me</div>
-      <ul class="bullets">
-        <li><strong>The problem:</strong> labels were built by hand in Google Docs. Slow, easy to misalign, and every request queued behind one person.</li>
-        <li><strong>What it does:</strong> generates print-ready UPC-A product and case/carton labels plus multi-label sheet PDFs in 1–2 minutes, with no install and no training.</li>
-        <li><strong>The result:</strong> anyone on the team self-serves instead of waiting on me, and the manual formatting errors went away with the manual process.</li>
-        <li><strong>Why I built it:</strong> the fastest way to remove a bottleneck is usually to stop being it. Same instinct as the ClickUp rebuild, smaller scale.</li>
-        <li><strong>What you can try:</strong> the branded build runs in daily production. This is the same tool rebuilt generic, with no client data in it, split into separate HTML, CSS, and JS. No install, nothing uploaded, works offline.</li>
-      </ul>
-      <div class="cta-row" style="margin-top:18px">
-        <a class="btn primary" href="https://edwardfelicia.github.io/barcode-label-generator/" target="_blank" rel="noopener">Try the live tool →</a>
-        <a class="btn ghost" href="https://github.com/edwardfelicia/barcode-label-generator" target="_blank" rel="noopener">View the source</a>
+      <div class="entry-role">My role: built each one, solo <span class="sep">·</span> HTML, CSS, JavaScript, Java</div>
+      <p class="study-desc" style="margin-top:8px">Before I joined Four13 Group as a QA and developer trainee in 2023, I built these practice projects, most of them from The Odin Project's web development course. They're small, and they're why I can talk through a bug with a developer and build tools like the one above.</p>
+      <div class="repo-grid">
+        <a class="repo" href="https://github.com/edwardfelicia/calculator" target="_blank" rel="noopener"><div class="repo-n">Calculator<span class="ext">↗</span></div><div class="repo-d">Browser calculator for the four basic operations.</div><div class="repo-s">HTML · CSS · JavaScript</div></a>
+        <a class="repo" href="https://github.com/edwardfelicia/Etch-A-Sketch" target="_blank" rel="noopener"><div class="repo-n">Etch-A-Sketch<span class="ext">↗</span></div><div class="repo-d">Hover-to-draw sketchpad with a resizable grid, up to 100 squares a side.</div><div class="repo-s">HTML · CSS · JavaScript</div></a>
+        <a class="repo" href="https://github.com/edwardfelicia/rock-paper-scissors" target="_blank" rel="noopener"><div class="repo-n">Rock Paper Scissors<span class="ext">↗</span></div><div class="repo-d">Browser game built around DOM events.</div><div class="repo-s">HTML · JavaScript</div></a>
+        <a class="repo" href="https://github.com/edwardfelicia/landing-page" target="_blank" rel="noopener"><div class="repo-n">Flexbox Landing Page<span class="ext">↗</span></div><div class="repo-d">Responsive landing page laid out with Flexbox.</div><div class="repo-s">HTML · CSS</div></a>
+        <a class="repo" href="https://github.com/edwardfelicia/odin-recipes" target="_blank" rel="noopener"><div class="repo-n">Odin Recipes<span class="ext">↗</span></div><div class="repo-d">Multi-page site of Filipino recipes.</div><div class="repo-s">HTML</div></a>
+        <a class="repo" href="https://github.com/edwardfelicia/ToDoList" target="_blank" rel="noopener"><div class="repo-n">To-Do List<span class="ext">↗</span></div><div class="repo-d">Console to-do app that saves tasks to a file.</div><div class="repo-s">Java</div></a>
       </div>
     </div>
   </div>
@@ -398,49 +233,31 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">03</span>
-      <span class="sec-title">Case study · project rescue</span>
+      <span class="sec-title">Case studies</span>
       <span class="sec-rule"></span>
     </div>
-
-    <div class="cs reveal">
-      <div class="cs-title">Rescuing a stalled government IT project</div>
-      <div class="cs-tag">Lead Project Manager &middot; Scrum Master &middot; ACPC PIMMS</div>
-
-      <div class="cs-block">
-        <div class="cs-h">The situation</div>
-        <p>I was brought onto a government procurement, inventory, and motorpool management system that was in trouble. Two project managers had already left, the build was roughly two months behind, and there was almost nothing to work from: no real documentation, no working process, and key client agreements existed only as verbal understandings. The team was capable but demoralized and working without a clear cadence.</p>
-      </div>
-
-      <div class="cs-block">
-        <div class="cs-h">What I did</div>
-        <p>I rebuilt how the project ran from the ground up. I introduced a full Scrum framework and taught the entire team how to use it, taking them from informal, ad-hoc standups to proper two-week sprints, daily standups, and structured reviews. I closed the documentation gap by making everything written and tracked, so work no longer lived in people's heads or in verbal promises. I re-established a regular client cadence with consistent demos and updates, which rebuilt trust after the earlier instability. And I controlled scope deliberately, honoring prior commitments in good faith while drawing a clear line on new requests so the timeline stopped slipping.</p>
-      </div>
-
-      <div class="cs-ba">
-        <div class="cs-col cs-before">
-          <div class="cs-col-h">Before</div>
-          <ul>
-            <li>Verbal, undocumented agreements</li>
-            <li>Sporadic, reactive client contact</li>
-            <li>Informal standups, no real process</li>
-            <li>Two months behind, two PMs gone</li>
-          </ul>
-        </div>
-        <div class="cs-col cs-after">
-          <div class="cs-col-h">After</div>
-          <ul>
-            <li>Everything written and tracked</li>
-            <li>Regular client demos and updates</li>
-            <li>Full Scrum: sprints, standups, reviews</li>
-            <li>Team trained and self-directing</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="cs-block">
-        <div class="cs-h">The result</div>
-        <p>The system was delivered on time with a one-month buffer built in, full client sign-off, and no penalties. After the recovery, I was promoted to Lead Project Manager on the engagement.</p>
-      </div>
+    <div class="case-grid">
+      <a class="case-card reveal" href="case-studies/acpc-pimms-rescue.html">
+        <div class="case-k">Project rescue · Software</div>
+        <div class="case-t">Rescuing a stalled government IT project</div>
+        <div class="case-d">Two PMs gone, two months behind, agreements only verbal. I brought in Scrum, wrote everything down and held the scope line.</div>
+        <div class="case-r"><strong>On time,</strong> with a one-month buffer and full sign-off. Promoted to Lead PM.</div>
+        <div class="case-go">Read the case study →</div>
+      </a>
+      <a class="case-card reveal" href="case-studies/ozarke-launch-system.html">
+        <div class="case-k">Operating system · E-commerce</div>
+        <div class="case-t">A launch system that ran on a team of 3</div>
+        <div class="case-d">Launch work lived in chats and memory, with the PM routing every question. I rebuilt it in ClickUp as a documented pull system.</div>
+        <div class="case-r"><strong>5–10 launches a month</strong> kept going as the team went from 7 people to 3.</div>
+        <div class="case-go">Read the case study →</div>
+      </a>
+      <a class="case-card reveal" href="case-studies/custom-order-pipeline.html">
+        <div class="case-k">Pipeline · Manufacturing</div>
+        <div class="case-t">Taking custom orders off the CEO's desk</div>
+        <div class="case-d">B2B custom orders ran through untracked email and chat. I built the pipeline in ClickUp with an 11-status workflow and a written SOP.</div>
+        <div class="case-r"><strong>2–3 weeks</strong> from order to production in most cases, down from 2–3 months.</div>
+        <div class="case-go">Read the case study →</div>
+      </a>
     </div>
   </div>
 </section>
@@ -461,7 +278,7 @@
       <div class="prin reveal">
         <div class="prin-n">02</div>
         <div class="prin-t">Build the system once, so it runs without me.</div>
-        <div class="prin-d">The goal isn't to be indispensable — it's the opposite. I design processes and documentation so teams keep moving whether or not I'm in the room.</div>
+        <div class="prin-d">The goal isn't to be indispensable. It's the opposite. I design processes and documentation so teams keep moving whether or not I'm in the room.</div>
       </div>
       <div class="prin reveal">
         <div class="prin-n">03</div>
@@ -471,7 +288,7 @@
       <div class="prin reveal">
         <div class="prin-n">04</div>
         <div class="prin-t">Stop the bleeding, then fix the root cause.</div>
-        <div class="prin-d">For serious problems I triage first to contain the damage, then run structured analysis — impact mapping, Ishikawa, 5 Whys — to find what's actually broken. The goal is a sustainable fix, not a band-aid.</div>
+        <div class="prin-d">For serious problems I triage first to contain the damage, then run structured analysis (impact mapping, Ishikawa, 5 Whys) to find what's actually broken. The goal is a sustainable fix, not a band-aid.</div>
       </div>
     </div>
   </div>
@@ -487,8 +304,8 @@
     <p style="color:var(--ink-dim);font-size:15.5px;max-width:680px;margin-bottom:38px;line-height:1.55">Three systems I've designed and run. The throughline: build the structure once, so teams move without the PM as a bottleneck.</p>
 
     <div class="study reveal">
-      <div class="study-label">01 — Delivery frameworks I've built</div>
-      <p class="study-desc">End-to-end pipelines I've designed across two domains — full website delivery and e-commerce product launches. Each turns a complex, multi-team effort into a repeatable, trackable process.</p>
+      <div class="study-label">01 · Delivery frameworks I've built</div>
+      <p class="study-desc">End-to-end pipelines I've designed across two domains: full website delivery and e-commerce product launches. Each turns a complex, multi-team effort into a repeatable, trackable process.</p>
 
       <div class="carousel" id="frameworks">
         <div class="carousel-track" id="fwTrack">
@@ -582,8 +399,8 @@
     </div>
 
     <div class="study reveal">
-      <div class="study-label">02 — Self-service request intake</div>
-      <p class="study-desc">A cross-department intake system. Teams submit structured requests that auto-route to the right queue, with one dashboard giving leadership full visibility — removing the PM as a manual router.</p>
+      <div class="study-label">02 · Self-service request intake</div>
+      <p class="study-desc">A cross-department intake system. Teams submit structured requests that auto-route to the right queue, with one dashboard giving leadership full visibility and removing the PM as a manual router.</p>
       <svg viewBox="0 0 680 456" class="study-svg" role="img" aria-label="Self-service request intake and routing system">
         <defs>
           <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#2a8d72" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -643,7 +460,7 @@
     </div>
 
     <div class="study reveal">
-      <div class="study-label">03 — Documentation approach</div>
+      <div class="study-label">03 · Documentation approach</div>
       <p class="study-desc">A documentation system built on a single principle: if it isn't written down, it didn't happen. Consistent templates and a tiered wiki turn scattered tribal knowledge into a searchable base teams can self-serve from.</p>
       <svg viewBox="0 0 680 410" class="study-svg" role="img" aria-label="Documentation methodology for team autonomy">
         <defs>
@@ -796,7 +613,9 @@
     </div>
     <div class="openrow">
       <span>Open to:</span>
-      <span class="pill">Project Management</span>
+      <span class="pill">Digital Project Management</span>
+      <span class="pill">Web &amp; Software Delivery</span>
+      <span class="pill">E-commerce Operations</span>
       <span class="pill">Program Management</span>
       <span class="pill">Operations</span>
       <span class="pill">Scrum Master</span>
@@ -813,14 +632,14 @@
       </a>
       <a class="contact-cell" href="https://linkedin.com/in/edward-felicia" target="_blank" rel="noopener">
         <div class="k">Availability</div>
-        <div class="v">Remote · US/UK/AU hours · message me</div>
+        <div class="v">Remote · UTC+8 · message me</div>
       </a>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Edward John Felicia · Project Manager · Built 2026</div>
+  <div class="wrap">Edward John Felicia · Digital Project Manager · Built 2026</div>
 </footer>
 
 <script>
