@@ -17,6 +17,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0e1116">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 </head>
 <body>
 
@@ -31,6 +36,7 @@
       <a href="#certs">certs</a>
       <a href="#contact">contact</a>
     </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">☀ light</button>
   </div>
 </div>
 
@@ -219,6 +225,8 @@
       </div>
       <div class="entry-role">My role: planned, designed, tested and shipped it, developed with an AI coding assistant <span class="sep">·</span> HTML, CSS, JavaScript <span class="sep">·</span> Installable web app</div>
       <p class="study-desc" style="margin-top:8px">A web app for Bible reading, prayer, family worship and daily planning. It installs on a phone, signs in with Google and syncs across devices. I run it like a product: every change goes through a pull request and has to pass automated tests before it ships.</p>
+      <figure class="shot" style="background:var(--bg)"><img src="steward-app.jpg" alt="Steward's first-time setup screen, where a new user picks which features to use" width="812" height="442" loading="lazy"></figure>
+      <div class="shot-cap">// the live app's first-time setup screen, before sign-in</div>
       <div class="cta-row" style="margin-top:18px">
         <a class="btn primary" href="https://edwardfelicia.github.io/steward/" target="_blank" rel="noopener">Try the app →</a>
         <a class="btn ghost" href="https://github.com/edwardfelicia/steward" target="_blank" rel="noopener">View the source</a>
@@ -320,12 +328,12 @@
 
     <div class="study reveal">
       <div class="study-label">01 · Delivery frameworks I've built</div>
-      <p class="study-desc">End-to-end pipelines I've designed across two domains: full website delivery and e-commerce product launches. Each turns a complex, multi-team effort into a repeatable, trackable process.</p>
+      <p class="study-desc">End-to-end pipelines I've designed across three domains: full website delivery, e-commerce product launches and custom B2B manufacturing orders. Each turns a complex, multi-team effort into a repeatable, trackable process.</p>
 
       <div class="carousel" id="frameworks">
         <div class="carousel-track" id="fwTrack">
 
-          <div class="slide" role="group" aria-label="Slide 1 of 2: Website development lifecycle">
+          <div class="slide" role="group" aria-label="Slide 1 of 3: Website development lifecycle">
             <div class="slide-title">Website development · cradle to grave</div>
             <svg viewBox="0 0 680 596" class="study-svg" role="img" aria-label="Eight-phase website development lifecycle">
               <g font-family="IBM Plex Mono, monospace">
@@ -364,7 +372,7 @@
             </svg>
           </div>
 
-          <div class="slide" role="group" aria-label="Slide 2 of 2: Product launch pipeline">
+          <div class="slide" role="group" aria-label="Slide 2 of 3: Product launch pipeline">
             <div class="slide-title">E-commerce product launch · 8 phases</div>
             <svg viewBox="0 0 680 596" class="study-svg" role="img" aria-label="Eight-phase product launch pipeline">
               <g font-family="IBM Plex Mono, monospace">
@@ -403,13 +411,43 @@
             </svg>
           </div>
 
+
+          <div class="slide" role="group" aria-label="Slide 3 of 3: Custom order pipeline">
+            <div class="slide-title">Custom B2B orders · 5 stages</div>
+            <svg viewBox="0 0 680 418" class="study-svg" role="img" aria-label="Five-stage custom order pipeline from inquiry to delivery">
+              <g font-family="IBM Plex Mono, monospace">
+                <g><rect x="210" y="16" width="260" height="50" rx="6" fill="#1a2730" stroke="#2a8d72" stroke-width="1"/>
+                <text x="340" y="37" text-anchor="middle" fill="#e6eaf0" font-size="14" font-weight="600">1 · Inquiry</text>
+                <text x="340" y="54" text-anchor="middle" fill="#9aa6b4" font-size="11.5">Client request, scope and design</text></g>
+                <line x1="340" y1="66" x2="340" y2="82" stroke="#2a8d72" stroke-width="1.5"/>
+                <g><rect x="210" y="82" width="260" height="50" rx="6" fill="#16222e" stroke="#2f6f8f" stroke-width="1"/>
+                <text x="340" y="103" text-anchor="middle" fill="#e6eaf0" font-size="14" font-weight="600">2 · Quoting</text>
+                <text x="340" y="120" text-anchor="middle" fill="#9aa6b4" font-size="11.5">Supplier costs and client quote</text></g>
+                <line x1="340" y1="132" x2="340" y2="148" stroke="#2a8d72" stroke-width="1.5"/>
+                <g><rect x="210" y="148" width="260" height="50" rx="6" fill="#231f30" stroke="#7159a8" stroke-width="1"/>
+                <text x="340" y="169" text-anchor="middle" fill="#e6eaf0" font-size="14" font-weight="600">3 · Factory production</text>
+                <text x="340" y="186" text-anchor="middle" fill="#9aa6b4" font-size="11.5">Overseas factory coordination</text></g>
+                <line x1="340" y1="198" x2="340" y2="214" stroke="#2a8d72" stroke-width="1.5"/>
+                <g><rect x="210" y="214" width="260" height="50" rx="6" fill="#231f30" stroke="#7159a8" stroke-width="1"/>
+                <text x="340" y="235" text-anchor="middle" fill="#e6eaf0" font-size="14" font-weight="600">4 · QC</text>
+                <text x="340" y="252" text-anchor="middle" fill="#9aa6b4" font-size="11.5">Quality check before shipping</text></g>
+                <line x1="340" y1="264" x2="340" y2="280" stroke="#2a8d72" stroke-width="1.5"/>
+                <g><rect x="210" y="280" width="260" height="50" rx="6" fill="#2a2417" stroke="#a8852f" stroke-width="1"/>
+                <text x="340" y="301" text-anchor="middle" fill="#e6eaf0" font-size="14" font-weight="600">5 · Delivery</text>
+                <text x="340" y="318" text-anchor="middle" fill="#9aa6b4" font-size="11.5">Fulfillment and handoff</text></g>
+                <g><rect x="150" y="360" width="380" height="44" rx="6" fill="none" stroke="#3a4654" stroke-width="1" stroke-dasharray="4 4"/>
+                <text x="340" y="387" text-anchor="middle" fill="#9aa6b4" font-size="12">One written SOP covers every step</text></g>
+              </g>
+            </svg>
+            <a class="slide-link" href="case-studies/custom-order-pipeline.html">Read the custom order case study →</a>
+          </div>
         </div>
         <div class="carousel-nav">
           <button type="button" class="cbtn" id="fwPrev" aria-label="Previous framework">&larr;</button>
-          <div class="cdots"><span class="cdot active" data-i="0"></span><span class="cdot" data-i="1"></span></div>
+          <div class="cdots"><span class="cdot active" data-i="0"></span><span class="cdot" data-i="1"></span><span class="cdot" data-i="2"></span></div>
           <button type="button" class="cbtn cbtn-next" id="fwNext" aria-label="Next framework">next &rarr;</button>
         </div>
-        <div class="carousel-hint" id="fwHint">2 frameworks &middot; tap next to see the other</div>
+        <div class="carousel-hint" id="fwHint">3 frameworks &middot; tap next to see the others</div>
       </div>
     </div>
 
@@ -704,5 +742,17 @@
 })();
 </script>
 
+<script>
+(function(){
+  var b=document.getElementById('themeToggle'); if(!b) return;
+  function label(){var l=document.documentElement.getAttribute('data-theme')==='light';
+    b.textContent=l?'\u263e dark':'\u2600 light'; b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',l?'#f6f7f9':'#0e1116');}
+  label();
+  b.addEventListener('click',function(){var l=document.documentElement.getAttribute('data-theme')==='light';
+    var t=l?'dark':'light'; document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('theme',t);}catch(e){} label();});
+})();
+</script>
 </body>
 </html>
