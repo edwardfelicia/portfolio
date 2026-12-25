@@ -110,5 +110,25 @@ function save(s){try{localStorage.setItem(key,JSON.stringify(s));window.dispatch
 function add(n){const s=read();if(s.enabled&&names.includes(n)&&s.counts[n]<Number.MAX_SAFE_INTEGER){s.counts[n]++;save(s);}}
 window.portfolioLocalCounts={read,enable:function(){const s=read();if(s.enabled)return true;s.enabled=true;return save(s);},clear:function(){try{localStorage.removeItem(key);}catch(e){}window.dispatchEvent(new Event('portfolio-count-change'));}};
 add('visits');if(location.pathname.includes('/case-studies/'))add('cases');
-document.addEventListener('click',function(e){const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(/Edward_Felicia_Resume\.pdf(?:$|[?#])/i.test(href))add('resume');else if(/^mailto:/i.test(href))add('contact');});
+document.addEventListener('click',function(e){const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(/Edward_Felicia_Resume\.pdf(?:$|[?#])/i.test(href))add('resume');else if(/^mailto:/i.test(href)||/^https:\/\/mail\.google\.com\/mail\//i.test(href))add('contact');});
+})();
+
+/* Optional clipboard enhancement. The visible address and native/browser links work without JS. */
+(function(){
+  document.querySelectorAll('[data-copy-email]').forEach(function(button){
+    var group=button.closest('.email-options');
+    var status=group&&group.querySelector('.email-copy-status');
+    if(!status)return;
+    button.hidden=false;
+    button.addEventListener('click',async function(){
+      var address=button.getAttribute('data-copy-email');
+      try{
+        if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(address);
+        status.textContent='Email address copied.';
+      }catch(error){
+        status.textContent='Copy the email address shown above manually.';
+      }
+    });
+  });
 })();

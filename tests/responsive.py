@@ -247,11 +247,40 @@ def check_browser(browser_type):
     assert page.locator("#casestudy .case-card").last.get_attribute("href") == "case-studies/steward-product-delivery.html"
     page.locator(".executive-hero .hero-actions a[href='platform.html#capability']").click()
     expect(page.locator("#capability")).to_be_visible()
-    expect(page.locator("#capability a[href^='mailto:'][href*='subject=']")).to_be_visible()
+    expect(page.locator("#capability a[href='index.html#contact']")).to_be_visible()
+    expect(page.locator("#capability a[href^='https://mail.google.com/']")).to_be_visible()
     page.goto(BASE + "/index.html")
     page.locator(".executive-hero .hero-actions a[href='recruiter.html']").click()
     expect(page.locator(".recruiter-actions a[download]")).to_be_visible()
-    expect(page.locator(".recruiter-actions a[href^='mailto:']")).to_be_visible()
+    expect(page.locator(".recruiter-actions a[href='#contact']")).to_be_visible()
+    page.locator(".recruiter-actions a[href='#contact']").click()
+    expect(page.locator("#contact a[href^='https://mail.google.com/']")).to_be_visible()
+    expect(page.locator("#contact a[href='mailto:edwardjohnfelicia@gmail.com']").first).to_be_visible()
+    page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async (s) => {window.testCopiedEmail=s;}}})")
+    page.locator("#contact [data-copy-email]").click()
+    expect(page.locator("#contact .email-copy-status")).to_have_text("Email address copied.")
+    assert page.evaluate("window.testCopiedEmail") == "edwardjohnfelicia@gmail.com"
+    page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async () => {throw new Error('blocked');}}})")
+    page.locator("#contact [data-copy-email]").click()
+    expect(page.locator("#contact .email-copy-status")).to_have_text("Copy the email address shown above manually.")
+    page.goto(BASE + "/index.html#contact")
+    expect(page.locator("#contact-email a[href^='https://mail.google.com/']")).to_have_attribute("href", "https://mail.google.com/mail/?view=cm&fs=1&to=edwardjohnfelicia%40gmail.com")
+    expect(page.locator("#certs a[href='https://verify.skilljar.com/c/jqcvxneruhhi']")).to_have_count(1)
+    expect(page.locator("#certs a[href='credentials/pmi-basics-of-scrum.webp']")).to_have_count(1)
+    certificate = page.request.get(BASE + "/credentials/pmi-basics-of-scrum.webp")
+    assert certificate.ok and certificate.body()[:4] == b"RIFF" and certificate.body()[8:12] == b"WEBP"
+    expect(page.locator("#certs")).to_contain_text("registration valid through 2029")
+    page.set_viewport_size({"width":1280,"height":850})
+    page.locator("#siteNav a").filter(has_text="Business owners").click()
+    expect(page.locator("h1")).to_have_text("Reliable delivery. Stronger operations.")
+    expect(page.locator("#siteNav a[aria-current='page']")).to_have_text("Business owners")
+    expect(page.locator("header a[href='index.html#contact']")).to_be_visible()
+    page.set_viewport_size({"width":411,"height":850})
+    page.goto(BASE + "/index.html")
+    page.locator("#menuToggle").click()
+    page.locator("#siteNav a").filter(has_text="Business owners").click()
+    expect(page.locator("h1")).to_have_text("Reliable delivery. Stronger operations.")
+    page.goto(BASE + "/recruiter.html")
     expect(page.locator("#role-paths .role-path")).to_have_count(5)
     for role, count in [("software",2),("commerce",1),("operations",3),("supply",2),("program",4)]:
         page.goto(BASE + "/recruiter.html")
@@ -275,7 +304,8 @@ def check_browser(browser_type):
             page.locator(".journey-next[rel='next']").click()
         assert page.url.split("#")[0].endswith("/"+target), (i,target,page.url)
         expect(page.locator(".journey-location")).to_contain_text(f"Page {i+1} of 13")
-        assert page.locator("#siteNav a").count() == 5
+        assert page.locator("#siteNav a").count() == 6
+        assert page.locator("#siteNav a").filter(has_text="Business owners").count() == 1
         assert page.locator("#siteNav a").filter(has_text="All pages").count() == 1
         if i:
             assert page.locator(".journey-prev[rel='prev']").count() == 1
@@ -293,6 +323,7 @@ def check_browser(browser_type):
         layout(page, ("no JS", path))
         expect(page.locator("#siteNav")).to_be_visible()
         expect(page.locator("#siteNav a").filter(has_text="All pages")).to_be_visible()
+        expect(page.locator("#siteNav a").filter(has_text="Business owners")).to_be_visible()
         expect(page.locator("main h1")).to_be_visible()
         if path == PAGES[0]:
             assert page.locator("#frameworks .slide:visible").count() == 3

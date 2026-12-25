@@ -107,7 +107,19 @@ assert "Founder and General Manager" in home and "Production Supervisor" in home
 for path in (ROOT / "case-studies").glob("*.html"):
     case = path.read_text(encoding="utf-8")
     assert 'href="../recruiter.html"' in case
-    assert 'mailto:edwardjohnfelicia@gmail.com?subject=Project%20management%20discussion' in case
+    assert 'href="../index.html#contact"' in case
+for page_html in [home, recruiter]:
+    assert 'href="mailto:edwardjohnfelicia@gmail.com"' in page_html
+    assert 'https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=edwardjohnfelicia%40gmail.com' in page_html
+    assert 'data-copy-email="edwardjohnfelicia@gmail.com"' in page_html
+assert 'https://verify.skilljar.com/c/jqcvxneruhhi' in home
+assert '28 September 2024' in home and '28 September 2024' in recruiter
+assert "registration valid through 2029" in home and "registration valid through 2029" in recruiter
+assert 'href="credentials/pmi-basics-of-scrum.webp"' in home and 'href="credentials/pmi-basics-of-scrum.webp"' in recruiter
+cert = (ROOT / "credentials/pmi-basics-of-scrum.webp").read_bytes()
+assert cert[:4] == b"RIFF" and cert[8:12] == b"WEBP" and len(cert) == 22326
+for path in PAGES:
+    assert '>Business owners</a>' in path.read_text(encoding="utf-8"), path
 resume = (ROOT / "Edward_Felicia_Resume.pdf").read_bytes()
 assert resume.startswith(b"%PDF-")
 assert resume.count(b"/Subtype /Link") >= 7
