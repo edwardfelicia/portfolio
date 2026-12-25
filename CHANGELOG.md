@@ -4,6 +4,7 @@
 
 - Operations Control Room: three synthetic scenarios, two independently authored snapshots, status and area filters, qualitative trade-offs, no production data or connection.
 - Consolidate public demos and summarize detailed workflow maps; withdraw reusable working resources from the current distribution. Existing HTML routes remain stable; retired resource URLs are no longer distributed.
+- Refresh all five social preview graphics with qualified outcomes and no outdated release or workflow-stage count.
 - Keep public evidence, credentials and résumé. Prior public Git history remains outside this release's scope.
 
 ## 3.2.3 - contact fallback and credential evidence

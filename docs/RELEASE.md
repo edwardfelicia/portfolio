@@ -59,3 +59,5 @@ Owner supplied the PMI certificate and expressly requested a public clickable co
 ## Selective disclosure (current policy)
 
 Supersedes earlier public-toolkit instructions. Publish outcomes, authorized professional accounts, credentials and independently authored synthetic display examples. Keep detailed working resources, real workflow configurations, scoring methods, prompts, internal data and proprietary implementations out of the public site and bundles. Review the entire current tree and public assets before release. Retired resource URLs are deliberately unavailable; no history rewrite or third-party repo visibility change is part of this release. Do not imply that current-tree removal erases previous public copies.
+
+Reviewed existing barcode and personal-product screenshots; they show generic sample input and a signed-out landing screen, not internal operational records. Refreshed all five social preview PNGs to remove stale version and workflow claims. External application code and cached previews remain outside the current release.
