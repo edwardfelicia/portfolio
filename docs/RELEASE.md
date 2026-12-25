@@ -1,0 +1,21 @@
+# Portfolio release & rollback procedure
+
+## Release sequence
+1. P1 → P2 → P3 → P4 → P5. Each stacked PR is reviewed and tested against its base. Merge only when QA passes; retarget dependent PR to main if needed, and re-run against final base. Use merge commits to preserve ancestry until stacked branches are integrated.
+2. Keep production deploys limited to main. Do not force-push main or bypass failed checks.
+3. Verify the merged SHA in GitHub Pages deployment history and confirm live site, every new page, assets and resume download. Do not report live deployment if the build is pending or failed.
+4. Manually verify the physical Fold7 folded/unfolded, landscape, Chrome and Samsung Internet, text scaling, both themes and keyboard/screen reader. Check narrow phones and desktop. Automated viewport emulation is not physical-device certification.
+5. Review axe incomplete rules and manual contrast, zoom/reflow, focus order and meaningful diagram alternatives. Local timings and resource budgets are diagnostic only; separately measure production performance and Core Web Vitals when field data exists.
+6. Update CHANGELOG and version when scope changes. Link public release notes to actual CI history; never publish client secrets or invented project results.
+
+## Quality gates
+- Python static checks: unique IDs, semantic landmarks, local assets and fragments, sitemap and local size budgets.
+- Browser regression: Chromium, Firefox, WebKit, both themes, eleven widths, resize/orientation, controls, no-JS fallback.
+- Automated axe scans: 320/1280 CSS pixels, both themes; fail on detected WCAG-tag violations. Review report artifact for incomplete/manual rules. Accessibility conformance is not certified.
+- PM Lab scenario/change and evidence filter checks. Verify exports and downloads manually.
+
+## Rollback
+Identify last good main SHA and affected merge commit. Revert the specific merge via a new PR (git revert -m 1 <merge-sha> for merge commits); where later releases depend on the change, revert dependent changes in reverse order or prepare a fix-forward PR. Review and run QA, merge, then confirm Pages deployment and live smoke checks. Never reset public history.
+
+## Ownership and follow-up
+Owner: portfolio maintainer. External links, résumé content, credential status, career claims and device testing must be confirmed by the owner. No client materials are exposed without approval.

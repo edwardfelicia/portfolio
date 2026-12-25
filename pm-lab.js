@@ -21,6 +21,11 @@ function render(){
  const progress=Math.round(s.progress.reduce((a,b)=>a+b,0)/s.progress.length),riskCount=s.risks.filter(r=>r[0]==='Risk').length;
  $('lab-metrics').replaceChildren(card('Milestone progress',progress+'%','Simple average of four delivery stages.'),card('Schedule',s.health,'Forecast day '+forecast+' vs baseline day '+due+'.'),card('Budget spent',money(s.spent),'Baseline '+money(baseline)+' · forecast '+money(estimate)+'.'),card('Open risks',String(riskCount),s.risks.length+' total RAID entries.'));
  $('lab-timeline').replaceChildren(...stages.map((name,i)=>{const el=node('article');const prog=node('progress');prog.max=100;prog.value=s.progress[i];prog.setAttribute('aria-label',name+' completion');el.append(node('h4',name),node('p','Baseline days '+ranges[i][0]+'–'+(ranges[i][1]+(approved&&i===3?3:0))+' · '+s.progress[i]+'%'),prog);return el;}));
+ const gantt=$('lab-gantt'),chart=node('div',undefined,'gantt-grid');
+ const chartDays=due;const axis=node('div',undefined,'gantt-axis');
+ axis.append(node('span','Baseline days'),node('span','Day 1 → '+chartDays));chart.append(axis);
+ stages.forEach((name,i)=>{const row=node('div',undefined,'gantt-row'),track=node('div',undefined,'gantt-track'),bar=node('span',undefined,'gantt-bar'),fill=node('span',undefined,'gantt-done');const start=ranges[i][0],end=ranges[i][1]+(approved&&i===3?3:0);bar.style.left=(100*(start-1)/chartDays)+'%';bar.style.width=(100*(end-start+1)/chartDays)+'%';fill.style.width=s.progress[i]+'%';bar.append(fill);track.append(bar);track.setAttribute('aria-hidden','true');row.append(node('p',name+' · days '+start+'–'+end+' · '+s.progress[i]+'%'),track);chart.append(row);});
+ gantt.replaceChildren(chart);gantt.hidden=false;
  const columns=[['Done',v=>v===100],['In progress',v=>v>0&&v<100],['To do',v=>v===0]];
  $('lab-board').replaceChildren(...columns.map(([title,filter])=>{const el=node('div');el.append(node('h4',title));const list=node('ul');stages.forEach((name,i)=>{if(filter(s.progress[i]))list.append(node('li',name));});if(!list.children.length)list.append(node('li','None'));el.append(list);return el;}));
  $('lab-raid').replaceChildren(...s.risks.map(r=>record(r[0]+' · '+r[1],r[2]+' — '+r[3])));
