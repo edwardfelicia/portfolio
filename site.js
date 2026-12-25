@@ -99,3 +99,16 @@
     }
   }
 })();
+
+/* Opt-in local engagement counters; no network requests or personal identifiers. */
+(function(){
+'use strict';
+const key='portfolio-local-counts-v1', names=['visits','cases','resume','contact'];
+const empty=()=>({enabled:false,counts:{visits:0,cases:0,resume:0,contact:0}});
+function read(){try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(!raw||raw.enabled!==true)return empty();const result=empty();result.enabled=true;for(const n of names){const v=raw.counts&&raw.counts[n];result.counts[n]=Number.isSafeInteger(v)&&v>=0?v:0;}return result;}catch(e){return empty();}}
+function save(s){try{localStorage.setItem(key,JSON.stringify(s));window.dispatchEvent(new Event('portfolio-count-change'));return true;}catch(e){return false;}}
+function add(n){const s=read();if(s.enabled&&names.includes(n)&&s.counts[n]<Number.MAX_SAFE_INTEGER){s.counts[n]++;save(s);}}
+window.portfolioLocalCounts={read,enable:function(){const s=read();if(s.enabled)return true;s.enabled=true;return save(s);},clear:function(){try{localStorage.removeItem(key);}catch(e){}window.dispatchEvent(new Event('portfolio-count-change'));}};
+add('visits');if(location.pathname.includes('/case-studies/'))add('cases');
+document.addEventListener('click',function(e){const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(/Edward_Felicia_Resume\.pdf(?:$|[?#])/i.test(href))add('resume');else if(/^mailto:/i.test(href))add('contact');});
+})();

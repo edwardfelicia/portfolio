@@ -3,7 +3,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("PORTFOLIO_BASE", "http://127.0.0.1:8000")
-PAGES = ["/index.html", "/recruiter.html", "/pm-lab.html", "/evidence.html", "/delivery-system.html", "/case-studies/barcode-automation.html", "/release-notes.html", "/authority.html", "/case-studies/acpc-pimms-rescue.html",
+PAGES = ["/index.html", "/recruiter.html", "/pm-lab.html", "/evidence.html", "/delivery-system.html", "/case-studies/barcode-automation.html", "/release-notes.html", "/authority.html", "/platform.html", "/case-studies/acpc-pimms-rescue.html",
          "/case-studies/custom-order-pipeline.html",
          "/case-studies/ozarke-launch-system.html",
          "/case-studies/steward-product-delivery.html"]
@@ -111,6 +111,27 @@ def check_browser(browser_type):
     page.set_viewport_size({"width": 749, "height": 850})
     expect(page.locator("#command-scenario")).to_have_value("supplier")
     layout(page, "authority unfolded")
+    page.goto(BASE + "/platform.html")
+    page.set_viewport_size({"width": 320, "height": 850})
+    page.locator("#role-filter").select_option("software")
+    expect(page.locator("#role-projects article:visible")).to_have_count(2)
+    page.locator("#ask-query").fill("project rescue")
+    page.locator("#ask-form button").click()
+    expect(page.locator("#ask-answer")).to_contain_text("one-month")
+    page.locator("#ask-query").fill("zzunknown")
+    page.locator("#ask-form button").click()
+    expect(page.locator("#ask-answer")).to_contain_text("No supported answer")
+    expect(page.locator("#analytics-status")).to_contain_text("disabled")
+    page.locator("#analytics-enable").click()
+    expect(page.locator("#analytics-status")).to_contain_text("enabled")
+    page.reload()
+    expect(page.locator("#metric-visits")).to_have_text("1")
+    page.locator("#analytics-clear").click()
+    expect(page.locator("#metric-visits")).to_have_text("0")
+    expect(page.locator("#analytics-status")).to_contain_text("disabled")
+    layout(page, "platform interactive states")
+    page.set_viewport_size({"width": 749, "height": 850})
+    layout(page, "platform unfolded")
     assert not errors, errors
     context.close()
     context = browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 850})

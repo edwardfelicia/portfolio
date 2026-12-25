@@ -1,5 +1,13 @@
 # Portfolio changelog
 
+## 3.0.0 — professional platform
+
+- P11: printable capability statement, role-specific case filters and recruiter discussion prompts.
+- P12: curated, source-linked on-device portfolio search with unsupported-question fallback; not generative AI.
+- P13: canonical profile page, structured profile data, sharing metadata and sitemap coverage.
+- P14: optional browser-only engagement counters with export and deletion; no central visitor analytics.
+- P15: scheduled quality checks and documented maintenance, production verification and rollback.
+
 ## 2.0.0 — management practice
 
 - P6: evidence register and measurement gaps; no fabricated metrics.
