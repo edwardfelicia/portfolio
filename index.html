@@ -26,11 +26,12 @@
 <script>(function(){try{var t=localStorage.getItem("theme");if(!t){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <div class="statusbar">
   <div class="wrap">
-    <span><span class="dot">●</span> Available for remote work · UTC+8</span>
-    <nav class="navlinks">
+    <span class="status-text"><span class="dot" aria-hidden="true">●</span> Available for remote work · UTC+8</span>
+    <nav class="navlinks" id="siteNav" aria-label="Portfolio navigation">
       <a href="#help">help</a>
       <a href="#work">work</a>
       <a href="#built">built &amp; code</a>
@@ -39,10 +40,12 @@
       <a href="#certs">certs</a>
       <a href="#contact">contact</a>
     </nav>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">☀ light</button>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteNav" aria-expanded="false" hidden>Menu</button>
+    <button type="button" class="theme-toggle" id="themeToggle" hidden aria-label="Switch to light mode">☀ light</button>
   </div>
 </div>
 
+<main id="main-content" tabindex="-1">
 <header>
   <div class="wrap">
     <img src="headshot.jpg" alt="Edward John Felicia" class="avatar" width="84" height="84" onerror="this.style.display='none'">
@@ -64,8 +67,9 @@
   </div>
 </header>
 
-<section id="highlights">
+<section id="highlights" aria-labelledby="highlights-heading">
   <div class="wrap">
+    <h2 class="sr-only" id="highlights-heading">Career highlights</h2>
     <div class="cards">
       <div class="card">
         <div class="big">7+ yrs</div>
@@ -91,7 +95,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">01</span>
-      <span class="sec-title">Where I can help</span>
+      <h2 class="sec-title">Where I can help</h2>
       <span class="sec-rule"></span>
     </div>
     <div class="cards help-cards">
@@ -108,7 +112,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">02</span>
-      <span class="sec-title">Experience</span>
+      <h2 class="sec-title">Experience</h2>
       <span class="sec-rule"></span>
     </div>
 
@@ -209,7 +213,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">03</span>
-      <span class="sec-title">Built &amp; code</span>
+      <h2 class="sec-title">Built &amp; code</h2>
       <span class="sec-rule"></span>
     </div>
     <p class="sec-intro">I build small tools when a process needs one. Each entry says what my role was, and the source is public on GitHub.</p>
@@ -258,7 +262,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">04</span>
-      <span class="sec-title">Case studies</span>
+      <h2 class="sec-title">Case studies</h2>
       <span class="sec-rule"></span>
     </div>
     <div class="case-grid">
@@ -299,7 +303,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">05</span>
-      <span class="sec-title">Principles</span>
+      <h2 class="sec-title">Principles</h2>
       <span class="sec-rule"></span>
     </div>
     <div class="prin-grid">
@@ -331,7 +335,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">06</span>
-      <span class="sec-title">Systems I&rsquo;ve built</span>
+      <h2 class="sec-title">Systems I&rsquo;ve built</h2>
       <span class="sec-rule"></span>
     </div>
     <p style="color:var(--ink-dim);font-size:15.5px;max-width:680px;margin-bottom:38px;line-height:1.55">Delivery frameworks I've designed and run. The throughline: build the structure once, so teams move without the PM as a bottleneck.</p>
@@ -340,8 +344,8 @@
       <div class="study-label">Delivery frameworks I've built</div>
       <p class="study-desc">End-to-end pipelines I've designed across three domains: full website delivery, e-commerce product launches and custom B2B manufacturing orders. Each turns a complex, multi-team effort into a repeatable, trackable process.</p>
 
-      <div class="carousel" id="frameworks">
-        <div class="carousel-track" id="fwTrack">
+      <div class="carousel" id="frameworks" role="region" aria-label="Delivery frameworks">
+        <div class="carousel-track no-js" id="fwTrack">
 
           <div class="slide" role="group" aria-label="Slide 1 of 3: Website development lifecycle">
             <div class="slide-title">Website development · cradle to grave</div>
@@ -380,7 +384,7 @@
                 <text x="340" y="516" text-anchor="middle" fill="#9aa6b4" font-size="11.5">Monitoring, SEO, maintenance</text></g>
               </g>
             </svg>
-            <details class="fw-list"><summary>Read as a list</summary><ol start="1"><li>Planning and discovery: scope, goals, research, timeline</li><li>Branding and content: assets, copy, media, approval</li><li>Sitemap and wireframes: lo-fi structure, client review</li><li>Hi-fi mockups and approval: design, present, revise, sign-off</li><li>Development: build, style, SEO, internal test</li><li>Testing and QA: cross-browser, UAT, bug fixes</li><li>Launch: deploy, DNS, post-launch test</li><li>Post-launch improvements: monitoring, SEO, maintenance</li></ol></details>
+            <div class="fw-list"><h3 class="fw-list-title">Workflow steps</h3><ol start="1"><li>Planning and discovery: scope, goals, research, timeline</li><li>Branding and content: assets, copy, media, approval</li><li>Sitemap and wireframes: lo-fi structure, client review</li><li>Hi-fi mockups and approval: design, present, revise, sign-off</li><li>Development: build, style, SEO, internal test</li><li>Testing and QA: cross-browser, UAT, bug fixes</li><li>Launch: deploy, DNS, post-launch test</li><li>Post-launch improvements: monitoring, SEO, maintenance</li></ol></div>
           </div>
 
           <div class="slide" role="group" aria-label="Slide 2 of 3: Product launch pipeline">
@@ -420,7 +424,7 @@
                 <text x="340" y="516" text-anchor="middle" fill="#9aa6b4" font-size="11.5">Social, reviews, email campaign</text></g>
               </g>
             </svg>
-            <details class="fw-list"><summary>Read as a list</summary><ol start="0"><li>Task requirements: supplier data, specs, branding</li><li>Pricing: costing, agreements, bulk orders</li><li>Initiation: specs, SKUs, listing drafts</li><li>Content: packaging, 3D, spec sheets</li><li>Production and shipping: manufacture, review, freight</li><li>Listings: marketplace and channel listings</li><li>Go-live: preorder, then in-stock publish</li><li>Post-launch: social, reviews, email campaign</li></ol></details>
+            <div class="fw-list"><h3 class="fw-list-title">Workflow steps</h3><ol start="0"><li>Task requirements: supplier data, specs, branding</li><li>Pricing: costing, agreements, bulk orders</li><li>Initiation: specs, SKUs, listing drafts</li><li>Content: packaging, 3D, spec sheets</li><li>Production and shipping: manufacture, review, freight</li><li>Listings: marketplace and channel listings</li><li>Go-live: preorder, then in-stock publish</li><li>Post-launch: social, reviews, email campaign</li></ol></div>
           </div>
 
 
@@ -451,16 +455,16 @@
                 <text x="340" y="387" text-anchor="middle" fill="#9aa6b4" font-size="12">One written SOP covers every step</text></g>
               </g>
             </svg>
-            <details class="fw-list"><summary>Read as a list</summary><ol start="1"><li>Inquiry: client request, scope and design</li><li>Quoting: supplier costs and client quote</li><li>Factory production: overseas factory coordination</li><li>QC: quality check before shipping</li><li>Delivery: fulfillment and handoff</li></ol></details>
+            <div class="fw-list"><h3 class="fw-list-title">Workflow steps</h3><ol start="1"><li>Inquiry: client request, scope and design</li><li>Quoting: supplier costs and client quote</li><li>Factory production: overseas factory coordination</li><li>QC: quality check before shipping</li><li>Delivery: fulfillment and handoff</li></ol></div>
             <a class="slide-link" href="case-studies/custom-order-pipeline.html">Read the custom order case study →</a>
           </div>
         </div>
-        <div class="carousel-nav">
+        <div class="carousel-nav" hidden>
           <button type="button" class="cbtn" id="fwPrev" aria-label="Previous framework">&larr;</button>
-          <div class="cdots"><span class="cdot active" data-i="0"></span><span class="cdot" data-i="1"></span><span class="cdot" data-i="2"></span></div>
+          <div class="cdots" role="group" aria-label="Choose a framework"><button type="button" class="cdot active" data-i="0" aria-label="Website development" aria-pressed="true">1</button><button type="button" class="cdot" data-i="1" aria-label="Product launch" aria-pressed="false">2</button><button type="button" class="cdot" data-i="2" aria-label="Custom orders" aria-pressed="false">3</button></div>
           <button type="button" class="cbtn cbtn-next" id="fwNext" aria-label="Next framework">next &rarr;</button>
         </div>
-        <div class="carousel-hint" id="fwHint">3 frameworks &middot; tap next to see the others</div>
+        <p class="carousel-hint" id="fwHint" aria-live="polite" hidden>Framework 1 of 3</p>
       </div>
     </div>
 
@@ -474,36 +478,36 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">07</span>
-      <span class="sec-title">Toolkit</span>
+      <h2 class="sec-title">Toolkit</h2>
       <span class="sec-rule"></span>
     </div>
     <div class="skillgrid">
       <div class="skillgroup">
-        <h4>Methodologies</h4>
+        <h3>Methodologies</h3>
         <div class="tags">
           <span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">Kanban</span>
         </div>
       </div>
       <div class="skillgroup">
-        <h4>PM &amp; Collaboration</h4>
+        <h3>PM &amp; Collaboration</h3>
         <div class="tags">
           <span class="tag">ClickUp</span><span class="tag">Jira</span><span class="tag">Figma</span><span class="tag">Notion</span><span class="tag">Loom</span><span class="tag">Slack</span><span class="tag">WeChat</span>
         </div>
       </div>
       <div class="skillgroup">
-        <h4>E-commerce platforms</h4>
+        <h3>E-commerce platforms</h3>
         <div class="tags">
           <span class="tag">Shopify</span><span class="tag">BigCommerce</span><span class="tag">Amazon</span><span class="tag">Walmart</span><span class="tag">Wayfair</span><span class="tag">Kohl&rsquo;s</span>
         </div>
       </div>
       <div class="skillgroup">
-        <h4>Automation &amp; Technical</h4>
+        <h3>Automation &amp; Technical</h3>
         <div class="tags">
           <span class="tag">Zapier</span><span class="tag">Make.com</span><span class="tag">Google Apps Script</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub</span>
         </div>
       </div>
       <div class="skillgroup">
-        <h4>Workspaces &amp; AI</h4>
+        <h3>Workspaces &amp; AI</h3>
         <div class="tags">
           <span class="tag">Claude</span><span class="tag">ChatGPT</span><span class="tag">Advanced Google Sheets</span><span class="tag">Google Workspace</span><span class="tag">Microsoft 365</span>
         </div>
@@ -516,7 +520,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">08</span>
-      <span class="sec-title">Credentials</span>
+      <h2 class="sec-title">Credentials</h2>
       <span class="sec-rule"></span>
     </div>
     <div class="certlist">
@@ -535,7 +539,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">09</span>
-      <span class="sec-title">In their words</span>
+      <h2 class="sec-title">In their words</h2>
       <span class="sec-rule"></span>
     </div>
     <div class="quotes">
@@ -564,7 +568,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">10</span>
-      <span class="sec-title">Contact</span>
+      <h2 class="sec-title">Contact</h2>
       <span class="sec-rule"></span>
     </div>
     <div class="openrow">
@@ -602,69 +606,11 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">Edward John Felicia · Digital Project Manager · Built 2026</div>
 </footer>
-
-<script>
-(function(){
-  var track=document.getElementById('fwTrack');
-  var prev=document.getElementById('fwPrev');
-  var next=document.getElementById('fwNext');
-  var hint=document.getElementById('fwHint');
-  var dots=document.querySelectorAll('#frameworks .cdot');
-  if(track){
-    var slides=track.querySelectorAll('.slide');
-    var i=0;
-    function go(n){
-      i=Math.max(0,Math.min(slides.length-1,n));
-      track.scrollTo({left:track.clientWidth*i});
-      dots.forEach(function(d,idx){d.classList.toggle('active',idx===i);});
-      var atEnd=(i===slides.length-1);
-      next.classList.toggle('dim',atEnd);
-      if(hint) hint.style.visibility=atEnd?'hidden':'visible';
-    }
-    prev.addEventListener('click',function(){go(i-1);});
-    next.addEventListener('click',function(){go(i+1);});
-    dots.forEach(function(d){d.addEventListener('click',function(){go(parseInt(d.dataset.i,10));});});
-    window.addEventListener('resize',function(){track.scrollTo({left:track.clientWidth*i});});
-  }
-
-  var reveals=document.querySelectorAll('.reveal');
-  if(reveals.length){
-    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(prefersReduced){
-      reveals.forEach(function(el){el.classList.add('in');});
-    } else {
-      var triggerRatio = 0.4;
-      function checkReveals(){
-        var line = window.innerHeight * triggerRatio;
-        reveals.forEach(function(el){
-          if(el.classList.contains('in')) return;
-          var top = el.getBoundingClientRect().top;
-          if(top < line) el.classList.add('in');
-        });
-      }
-      window.addEventListener('scroll', checkReveals, {passive:true});
-      window.addEventListener('resize', checkReveals);
-      checkReveals();
-    }
-  }
-})();
-</script>
-
-<script>
-(function(){
-  var b=document.getElementById('themeToggle'); if(!b) return;
-  function label(){var l=document.documentElement.getAttribute('data-theme')==='light';
-    b.textContent=l?'\u263e dark':'\u2600 light'; b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');
-    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',l?'#f6f7f9':'#0e1116');}
-  label();
-  b.addEventListener('click',function(){var l=document.documentElement.getAttribute('data-theme')==='light';
-    var t=l?'dark':'light'; document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('theme',t);}catch(e){} label();});
-})();
-</script>
+<script src="site.js" defer></script>
 <script src="motion.js" defer></script>
 </body>
 </html>
