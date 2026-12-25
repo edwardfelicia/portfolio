@@ -46,6 +46,9 @@ with sync_playwright() as p:
                     page.locator("#menuToggle").click()
                     scan(page,path,width,theme,"open menu")
                     page.keyboard.press("Escape")
+                if width == 320 and path == "/platform.html":
+                    page.locator("#role-filter").select_option("supply")
+                    scan(page,path,width,theme,"supply chain role")
                 if width == 320 and path == "/pm-lab.html":
                     page.locator("#scenario").select_option("delayed")
                     page.locator("#change-decision").select_option("approve")

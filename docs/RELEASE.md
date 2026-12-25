@@ -29,3 +29,7 @@ Owner: portfolio maintainer. External links, résumé content, credential status
 ## Navigation maintenance
 
 Keep the homepage `#page-directory` in sync with every public HTML page. All pages use the compact header, an all-pages directory link, and the ordered footer tour. Preserve existing URLs and local section anchors. Test the header/theme on a 320px viewport, Fold7 cover/inner widths and desktop; verify cards fill each row and use a full-width final contact availability cell.
+
+## v3.1.0 acceptance and maintenance
+
+Treat the 13-page feature scope as stable. Use `docs/FINAL-ACCEPTANCE.md` for real-device and recruiter review and `docs/EVIDENCE-REVIEW.md` for authorized business metrics and credential updates. Do not report owner acceptance or independent validation until evidence exists. Review the visual-review Actions artifact at representative widths in both themes; screenshots supplement automated assertions, not physical-device testing.

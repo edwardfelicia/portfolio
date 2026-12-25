@@ -546,3 +546,58 @@ button.btn.ghost{background:var(--panel);color:var(--ink)}
 }
 @media(max-width:360px){.statusbar .navlinks{grid-template-columns:minmax(0,1fr)}}
 @media print{.page-trail,.page-jumps-wrap,.journey-wrap{display:none!important}}
+
+/* v3.1 — recruiter-first presentation, shared typography, and trust paths */
+.sec-head{gap:12px;margin-bottom:24px;align-items:center}
+.sec-title{font-family:var(--sans);font-size:clamp(21px,2.8vw,27px);font-weight:600;letter-spacing:-.018em;text-transform:none;color:var(--ink);line-height:1.25}
+.sec-num{font-size:12px;flex-shrink:0}
+.sec-intro{font-size:16px;line-height:1.65;margin-bottom:22px}
+.executive-hero{padding-block:clamp(30px,5vw,56px)}
+.executive-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,270px);gap:28px;align-items:start}
+.executive-main,.hero-proof,.recruiter-intro>div{min-width:0}
+.hero-identity,.recruiter-intro{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.hero-identity .avatar,.recruiter-intro .avatar{flex:0 0 auto;width:72px;height:72px;margin:0}
+.hero-status{font:500 12px/1.5 var(--mono);color:var(--ink-dim)}
+.hero-status span{color:var(--accent)}
+.executive-hero .eyebrow,.recruiter-hero .eyebrow{font:500 12px/1.5 var(--mono);letter-spacing:.015em;color:var(--accent);margin-bottom:10px}
+.executive-hero h1,.recruiter-hero h1{font-size:clamp(35px,5.2vw,58px);line-height:1.08;letter-spacing:-.035em;margin-bottom:14px;overflow-wrap:anywhere}
+.hero-position{font:600 clamp(20px,2.7vw,26px)/1.35 var(--sans);color:var(--ink);margin-bottom:14px;max-width:34ch}
+.executive-hero .lede,.recruiter-hero .lede{font-size:17px;color:var(--ink-dim);line-height:1.58}
+.hero-actions,.recruiter-actions{margin-top:22px;gap:10px}
+.btn{border-radius:6px;font-weight:500}
+.btn.ghost{border-color:var(--ink-faint)}
+.hero-links{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px}
+.hero-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.hero-proof{padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.hero-proof-label{font:500 12px/1.5 var(--mono);color:var(--ink-dim);margin-bottom:6px}
+.hero-proof-item{display:grid;gap:3px;padding-block:12px;border-bottom:1px solid var(--line)}
+.hero-proof-item strong{font:600 23px/1.2 var(--sans);color:var(--accent);overflow-wrap:anywhere}
+.hero-proof-item span{color:var(--ink-dim);font-size:14px;line-height:1.45}
+.hero-proof-item a,.hero-proof-note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.hero-proof-item a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+.hero-proof-note{font:400 12px/1.55 var(--sans);color:var(--ink-dim);margin-top:12px}
+.impact-card,.case-card,.quote,.explore-group{border-radius:10px}
+.impact-k,.case-k{font-size:12px;letter-spacing:.025em}
+.case-t{font-size:18px;line-height:1.4}
+.case-d,.case-r,.impact-card>p:not(.impact-k):not(.impact-v){font-size:15px;line-height:1.6}
+.directory-desc{font-size:14px;line-height:1.5}
+.recruiter-intro{align-items:center}
+.recruiter-intro h1{margin:0}
+.recruiter-hero .role{margin-bottom:14px}
+.role-paths,.trust-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.role-path,.trust-links>a{position:relative;display:flex;flex-direction:column;gap:5px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;min-height:44px;text-decoration:none!important}
+.role-path{padding-right:38px}
+.role-path strong,.trust-links strong{font-size:16px;color:var(--ink);line-height:1.4}
+.role-path span:not(.role-path-arrow),.trust-links span{font-size:14px;line-height:1.5;color:var(--ink-dim)}
+.role-path:hover,.trust-links>a:hover{border-color:var(--accent-dim)}
+.role-path:hover strong,.trust-links>a:hover strong{color:var(--accent)}
+.role-path-arrow{position:absolute;right:16px;top:18px;color:var(--accent)}
+.credential-source{font-size:12px;color:var(--accent);flex-basis:100%;text-decoration:underline;text-underline-offset:3px}
+.cert-link{flex-wrap:wrap;align-items:baseline;min-height:44px;gap:5px 12px}
+.cert-link .c-name{flex:1 1 130px;min-width:0}
+.cert-link .c-org{flex:0 0 auto}
+.trust-links{margin-top:16px}
+.evidence-review{margin-top:16px}
+@media(max-width:760px){.executive-grid{grid-template-columns:minmax(0,1fr);gap:20px}.executive-hero .hero-proof{padding:14px 16px}.hero-proof-item strong{font-size:21px}.recruiter-intro .avatar{width:60px;height:60px}.recruiter-intro{align-items:flex-start}}
+@media(max-width:600px){.executive-hero{padding-block:26px}.hero-identity{margin-bottom:14px}.hero-identity .avatar{width:56px;height:56px}.hero-actions,.recruiter-actions{margin-top:18px}.hero-links{gap:0 12px}.hero-links a{font-size:13px}.hero-position{font-size:21px}.executive-hero .lede,.recruiter-hero .lede{font-size:16px}.sec-head{margin-bottom:18px}.sec-intro{font-size:15px}.recruiter-intro .avatar{width:48px;height:48px}.recruiter-intro h1{font-size:clamp(29px,8vw,40px)}.recruiter-hero .eyebrow{font-size:11px}.role-paths,.trust-links{grid-template-columns:minmax(0,1fr)}}
+@media print{.recruiter-hero .hero-links,.recruiter-page #role-paths,.recruiter-page .trust-links{display:none!important}.recruiter-hero h1,.recruiter-hero .eyebrow{color:#111!important}}

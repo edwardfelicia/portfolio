@@ -71,3 +71,11 @@ jobs:
           name: portfolio-quality-report
           path: quality-report.json
           if-no-files-found: warn
+      - name: Recruiter visual review captures
+        run: python tests/visual_review.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-visual-review
+          path: visual-review/
+          if-no-files-found: warn
