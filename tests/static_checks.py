@@ -78,7 +78,9 @@ if len(actual) != len(set(actual)) or set(actual) != expected:
 if (ROOT / "site.css").stat().st_size > 64 * 1024: ERRORS.append(("site.css", "64 KiB budget"))
 for p in ROOT.glob("*.js"):
     if p.stat().st_size > 40 * 1024: ERRORS.append((p.name, "40 KiB per-script budget"))
-assert (ROOT / "VERSION").read_text().strip() == "1.0.0"
+version = (ROOT / "VERSION").read_text().strip()
+assert f"Portfolio v{version}" in (ROOT / "index.html").read_text(encoding="utf-8")
+assert f"Portfolio v{version}" in (ROOT / "release-notes.html").read_text(encoding="utf-8")
 for error in ERRORS: print("FAIL", error)
 assert not ERRORS, f"{len(ERRORS)} static check failures"
 print(f"PASS: {len(docs)} HTML pages, {references} local references, sitemap and resource budgets")
