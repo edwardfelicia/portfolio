@@ -1,6 +1,6 @@
 # RACI and stakeholder plan — decision ownership
 
-**Toolkit version:** 1.1 · Edward John Felicia portfolio  
+**Toolkit version:** 1.2 · Edward John Felicia portfolio  
 **Purpose:** Clarify work, decisions and information flow without making the PM a routing bottleneck.
 
 Original working template and fictional teaching example. Adapt roles, thresholds, approval authority and controls to your organization and project risk. Not a certified standard, client record or claim of an actual project outcome.
@@ -35,19 +35,19 @@ All example figures, decisions, roles and identifiers are illustrative. D1–D42
 
 RACI-01 v1.0. Sponsor authorizes charter, material changes and release; Ops Lead accepts business output and operations; PM coordinates/escalates.
 
-| Deliverable / decision | Sponsor | PM | Ops Lead | Tech Lead | QA Lead | Support Lead |
-| --- | --- | --- | --- | --- | --- | --- |
-| Authorize CH-01 | A | R | C | C | C | I |
-| Approve field map | I | C | A/R | C | C | I |
-| Build workflow | I | C | C | A/R | C | I |
-| Execute UAT | I | C | C | C | A/R | I |
-| Accept UAT | I | C | A | C | R | I |
-| Assess CR-01 | C | A/R | C | C | C | I |
-| Decide CR-01 | A | R | C | C | I | I |
-| Authorize release | A | R | C | C | C | C |
-| Deploy / smoke | I | C | C | A/R | R | C |
-| Accept handoff | I | C | A | C | C | R |
-| Measure benefits D42 | I | C | A/R | I | I | C |
+| Deliverable / decision | Sponsor | PM | Ops Lead | Tech Lead | QA Lead | Support Lead | Business testers |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Authorize CH-01 | A | R | C | C | C | I | I |
+| Approve field map | I | C | A/R | C | C | I | I |
+| Build workflow | I | C | C | A/R | C | I | I |
+| Execute UAT | I | C | A | C | R | I | R |
+| Accept UAT | I | C | A | C | R | I | I |
+| Assess CR-01 | C | A/R | C | C | C | I | I |
+| Decide CR-01 | A | R | C | C | I | I | I |
+| Authorize release | A | R | C | C | C | C | I |
+| Deploy / smoke | I | C | C | A/R | R | C | I |
+| Accept handoff | I | C | A | C | C | R | I |
+| Measure benefits D42 | I | C | A/R | I | I | C | I |
 
 | Stakeholder | Information | Cadence | Sender | Response / evidence |
 | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ RACI-01 v1.0. Sponsor authorizes charter, material changes and release; Ops Lead
 | Ops Lead | Acceptance and readiness | Field map, UAT, handoff | QA / Support | Explicit sign-off |
 | Support Lead | Runbook, access and rollback | Before go/no-go and hypercare | Tech Lead | Confirm coverage / HO-01 |
 
-Ops Lead unavailable D14–D15: PM escalates I-01 and preserves business sign-off rather than approving it personally.
+Critical gate coverage: Sponsor or authorized deputy approves material changes/release; Ops Lead or formally delegated business owner accepts UAT/handoff; Tech Lead or designated deployment backup executes deployment. Order Coordinator and Backup Coordinator are the representative business testers. Ops Lead is unavailable D14–D15 and no delegated acceptor is available; PM escalates I-01 and preserves business sign-off rather than approving it personally.
 
 ## Related tools
 

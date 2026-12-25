@@ -27,3 +27,7 @@ The previous eight files were short outline checklists, appropriate as starting 
 ## Acceptance
 
 Automated checks confirm expected paths, working/example sections, source links, related-tool links, table widths and browser downloads. They are not a semantic guarantee. A practicing PM should trial the blank forms against an appropriately authorized real project and provide feedback before the toolkit is described as peer-reviewed. Never publish real client details in this repository.
+
+## v1.2 editorial follow-up (26 Dec 2026)
+
+All four guidance pages were opened: GovS 002, ProjectManagement.com RAID description (separate download requires membership), Scrum Guide, GOV.UK deployment guide. The eight originals retain their paths; separate blank-only copies are derived from their working sections. Expanded charter funding and attribution, milestone remaining duration/lag, RAID review dates, representative business UAT and backup authority, change history, measurable hypercare exit and closure transfer. SR-01 is a two-page fictional D14 snapshot of the same pilot, with $8,400 actual-to-date + $3,400 remaining = $11,800 forecast against the $12,000 ceiling; the report is not a cost-baseline or benefits claim. Blank status report available. Automated checks and editorial consistency review are not independent peer acceptance. Reuse license and Office-format distribution require owner direction.

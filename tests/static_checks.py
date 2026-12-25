@@ -101,6 +101,13 @@ custom = (ROOT / "case-studies/custom-order-pipeline.html").read_text(encoding="
 assert "substantially shortened" not in custom
 assert "much sooner" not in custom
 assert home.count('class="evidence-link help-proof"') == 4
+assert home.count('class="entry career-summary"') == 8
+assert recruiter.count('class="evidence-link role-proof"') == 5
+assert "Founder and General Manager" in home and "Production Supervisor" in home
+for path in (ROOT / "case-studies").glob("*.html"):
+    case = path.read_text(encoding="utf-8")
+    assert 'href="../recruiter.html"' in case
+    assert 'mailto:edwardjohnfelicia@gmail.com?subject=Project%20management%20discussion' in case
 resume = (ROOT / "Edward_Felicia_Resume.pdf").read_bytes()
 assert resume.startswith(b"%PDF-")
 assert resume.count(b"/Subtype /Link") >= 7

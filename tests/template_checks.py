@@ -16,7 +16,11 @@ for name in sorted(EXPECTED):
     p = DIR / name
     text = p.read_text(encoding="utf-8")
     assert text.startswith("# "), name
-    assert "**Toolkit version:** 1.1" in text, name
+    assert "**Toolkit version:** 1.2" in text, name
+    copy = (DIR / "blank" / name).read_text(encoding="utf-8")
+    assert "## Blank working template" in copy and "## Worked example" not in copy, name
+    assert copy.split("## Blank working template", 1)[1].strip() == text.split("## Blank working template", 1)[1].split("## Worked example", 1)[0].strip(), name
+    assert evidence.count(f'href="templates/blank/{name}" download') == 1, name
     offsets = [text.index(section) for section in sections]
     assert offsets == sorted(offsets), name
     blank = text[offsets[1]:offsets[2]]
@@ -40,3 +44,7 @@ for name in sorted(EXPECTED):
             assert parsed.path in EXPECTED and (DIR / parsed.path).is_file(), (name, url)
     assert "https://projectdelivery.gov.uk/" in text, name
 print(f"PASS: {len(EXPECTED)} templates — structure, tables, download paths and related links")
+
+assert {p.name for p in (DIR / 'blank').glob('*.md')} == EXPECTED
+assert (ROOT / 'sample-status-report.pdf').read_bytes().startswith(b'%PDF-')
+assert (ROOT / 'samples/status-report-blank.md').is_file()

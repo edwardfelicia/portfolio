@@ -1,6 +1,6 @@
 # Scope change request — assess, decide and trace
 
-**Toolkit version:** 1.1 · Edward John Felicia portfolio  
+**Toolkit version:** 1.2 · Edward John Felicia portfolio  
 **Purpose:** Compare options against authorized commitments and record a decision before changing the baseline.
 
 Original working template and fictional teaching example. Adapt roles, thresholds, approval authority and controls to your organization and project risk. Not a certified standard, client record or claim of an actual project outcome.
@@ -31,6 +31,10 @@ Approved baseline: [scope / date / budget / quality]. Current forecast before ch
 
 - Estimates, assumptions, uncertainty and alternative options: [details].
 - Affected acceptance criteria, benefit measures and funding: [IDs / impact].
+| Event | Date | Owner | Status / evidence |
+| --- | --- | --- | --- |
+| Request / assessment / decision / effective / closure | [date] | [role] | [state / record] |
+
 - Decision: [approved / rejected / deferred / conditional / pending].
 - Authority / date / rationale / conditions: [record].
 - If approved: [scope, baseline version, date, budget, schedule, tests, acceptance owner].
@@ -49,7 +53,7 @@ CR-01, D12: Ops Lead requests an analytics dashboard; CH-01 excludes analytics. 
 | Trade off | Replace pilot scope | Unestimated | Unestimated | Mandatory acceptance at risk; no safe substitution agreed | Investigate if requested |
 | Defer | Keep pilot; review later | +0d → D20 | +$0 → $11,800 | Reporting benefit delayed; preserve acceptance | Yes |
 
-D13: Sponsor defers CR-01. PM records decision, routes to D42 backlog review and informs Ops/Tech Leads. No baseline change. D14 unrelated I-01 moves the forecast to D22, tracked in MP-01 and DEC-01. Do not attribute the late forecast to deferred scope. A future approval would require updated funding, acceptance and baseline authorization.
+D12 request and assessment recorded; D13 Sponsor decision recorded in CR-01; deferred, no effective baseline change. D13 stakeholder communication recorded; review remains assigned for D42. D13: Sponsor defers CR-01. PM records decision, routes to D42 backlog review and informs Ops/Tech Leads. No baseline change. D14 unrelated I-01 moves the forecast to D22, tracked in MP-01 and DEC-01. Do not attribute the late forecast to deferred scope. A future approval would require updated funding, acceptance and baseline authorization.
 
 ## Related tools
 

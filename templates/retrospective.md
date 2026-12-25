@@ -1,6 +1,6 @@
 # Project closure and retrospective — close the loop
 
-**Toolkit version:** 1.1 · Edward John Felicia portfolio  
+**Toolkit version:** 1.2 · Edward John Felicia portfolio  
 **Purpose:** Separate acceptance, delivery performance, remaining obligations, benefits and improvement experiments.
 
 Original working template and fictional teaching example. Adapt roles, thresholds, approval authority and controls to your organization and project risk. Not a certified standard, client record or claim of an actual project outcome.
@@ -58,7 +58,7 @@ CL-01: fictional pilot closes D22. D-01 accepted D6; D-02 accepted D19 (20/20 UA
 | Transfer | Owner | Follow-up |
 | --- | --- | --- |
 | Handling-time benefit | Ops Lead | Pending D22; first 20 comparable orders D23–D42 |
-| Hypercare | Support Lead | Daily first five working days; transfer to Ops Lead |
+| Hypercare | Support Lead | D23–D27 daily; transfer only after SOP-01 exit conditions and Ops Lead acceptance |
 | Deferred analytics | PM / Sponsor | Review D42; no commitment |
 
 Separate D42 example: median 9 min for 20 comparable orders vs historical median 20 min, 55% reduction ((20−9)/20). State sample size, comparable scope and consistent timing method; do not generalize to annual savings.
@@ -68,7 +68,7 @@ Separate D42 example: median 9 min for 20 comparable orders vs historical median
 | UAT delayed 2d | Single approval bottleneck | Confirm backup/availability at plan approval | PM / next kickoff | No gate delayed by missing approver |
 | 8/8 exception tests passed | Early rule definition helped | Map exception tests during field design | QA Lead / next design gate | All material rules mapped to tests |
 
-Archive CH-01, MP-01, RAID-01, CR-01, REL-01, SOP-01 and CL-01 in approved storage. These records and figures are entirely fictional.
+At D22, closure transfers hypercare and benefits obligations, not a claim that they are complete. Review transferred items on D27 and D42; if exit conditions fail, record the extension, owner and next decision. Archive CH-01, MP-01, RAID-01, CR-01, REL-01, SOP-01 and CL-01 in approved storage. These records and figures are entirely fictional.
 
 ## Related tools
 

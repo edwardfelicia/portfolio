@@ -1,6 +1,6 @@
 # SOP and operational handoff — repeatable execution
 
-**Toolkit version:** 1.1 · Edward John Felicia portfolio  
+**Toolkit version:** 1.2 · Edward John Felicia portfolio  
 **Purpose:** Transfer a workflow with clear inputs, validation, exception routing and trained operational ownership.
 
 Original working template and fictional teaching example. Adapt roles, thresholds, approval authority and controls to your organization and project risk. Not a certified standard, client record or claim of an actual project outcome.
@@ -39,6 +39,10 @@ Write for the executor. Walk through realistic permitted samples with primary an
 | --- | --- | --- | --- |
 | [measure] | [formula / source / period] | [target / frequency] | [role / action] |
 
+| Hypercare exit measure | Threshold | Owner / evidence | Status |
+| --- | --- | --- | --- |
+| [reconciliation / critical issue / coverage] | [agreed threshold] | [role / record] | [pending / pass / fail] |
+
 Handoff decision: [accept / conditional / reject; receiving owner, date, evidence, conditions].
 
 ## Worked example — fictional B2B order intake pilot
@@ -61,7 +65,7 @@ SOP-01 v1.0 effective D22. Ops Lead owns; Order Coordinator executes, Backup Coo
 | Duplicate/uncertain submission | Stop retry; reconcile ID | Tech Lead immediately | One confirmed record |
 | Outage/loss/privacy concern | Stop affected flow; authorized manual route | Tech and Ops Leads immediately | Verified recovery/reconciliation |
 
-D21 primary and backup demonstrate access and exception drill; HO-01 recorded. Ops Lead accepts D22 after smoke tests. Hypercare daily for first five working days. D42 benefits review: median handling time for 20 comparable live orders vs baseline 20 min, target ≤10 min. Record timestamps/exclusions; review SOP at D42 or material workflow change.
+D21 primary and backup demonstrate access and exception drill; HO-01 recorded. Ops Lead accepts D22 after smoke tests. Hypercare daily for first five working days (D23–D27). Exit requires reconciled intake IDs, no unresolved critical issues, every exception assigned with a due date, primary/backup coverage confirmed and Ops Lead acceptance. If unmet, extend hypercare by recorded decision; do not infer exit from elapsed time. D42 benefits review: median handling time for 20 comparable live orders vs baseline 20 min, target ≤10 min. Record timestamps/exclusions; review SOP at D42 or material workflow change.
 
 ## Related tools
 

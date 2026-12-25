@@ -1,6 +1,6 @@
 # RAID register — actionable uncertainty and decisions
 
-**Toolkit version:** 1.1 · Edward John Felicia portfolio  
+**Toolkit version:** 1.2 · Edward John Felicia portfolio  
 **Purpose:** Maintain one concise view of risks, assumptions, current issues and dependencies with owners and escalation.
 
 Original working template and fictional teaching example. Adapt roles, thresholds, approval authority and controls to your organization and project risk. Not a certified standard, client record or claim of an actual project outcome.
@@ -25,6 +25,10 @@ Here RAID means Risks (uncertain future events), Assumptions (unverified premise
 | [I-01] | [actual blocker / impact] | [occurred date] | [role] | — | [contain / resolve / date] | [status / evidence] | [escalation] |
 | [DEP-01] | [input / provider / impact] | [required-by date] | [receiving owner] | — | [confirm commitment / date] | [status / evidence] | [milestone ID] |
 
+| RAID ID | Last review | Next review | Escalation trigger / authority |
+| --- | --- | --- | --- |
+| [ID] | [date] | [date] | [threshold / role] |
+
 | Decision ID / date | RAID link | Decision / authority / conditions | Owner / next review |
 | --- | --- | --- | --- |
 | [DEC-01 / date] | [ID] | [decision / approver / rationale] | [role / date] |
@@ -44,7 +48,7 @@ RAID-01 as of D14. Escalate release threats immediately; high risk ≥6. Scores 
 | I-01 | UAT approver absent D14–D15; release +2d | Occurred D14 | Ops Lead | — | Stage tests; resume D16; retain coverage | Open D14; forecast D22 | M-04 / DEC-01 |
 | DEP-01 | Approved field map required for build | D6 | Tech Lead | — | Obtain Ops Lead sign-off | Closed; approved D6 | M-02 |
 
-DEC-01, D14: Sponsor acknowledges D22 forecast and directs full UAT coverage. D20 baseline remains unchanged. PM reports variance and follows up D16. Reassess R-01 if supplier format changes. Do not close I-01 until approval capacity and UAT execution are confirmed.
+DEC-01, D14: Sponsor acknowledges D22 forecast and directs full UAT coverage. D20 baseline remains unchanged. PM reports variance and follows up D16. Review R-01 and I-01 at D16, or immediately if the supplier format or approver availability changes. Do not close I-01 until approval capacity and UAT execution are confirmed.
 
 ## Related tools
 
@@ -52,6 +56,6 @@ DEC-01, D14: Sponsor acknowledges D22 forecast and directs full UAT coverage. D2
 
 ## Practice references
 
-[GovS 002: Project delivery (v2.1)](https://projectdelivery.gov.uk/library-products/government-functional-standard-govs-002-project-delivery/) — decision making, reporting, risk/issue management (4.3, 7.5, 7.6). [ProjectManagement.com: RAID register](https://www.projectmanagement.com/deliverables/834600/raid-register--risks--assumptions--issues-and-dependencies-) — consolidated RAID convention.
+[GovS 002: Project delivery (v2.1)](https://projectdelivery.gov.uk/library-products/government-functional-standard-govs-002-project-delivery/) — decision making, reporting, risk/issue management (4.3, 7.5, 7.6). [ProjectManagement.com: RAID register](https://www.projectmanagement.com/deliverables/834600/raid-register--risks--assumptions--issues-and-dependencies-) — public description of the consolidated RAID convention; its separate downloadable resource requires membership.
 
 These references inform the approach; this template is independently written and does not claim formal compliance or endorsement.
