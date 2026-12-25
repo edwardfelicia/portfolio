@@ -41,3 +41,7 @@ Review each template for content, example consistency and reference links after 
 ## Hiring-focused audit follow-up
 
 Maintain the private audit tracker as the source of implementation and acceptance status. Mark findings complete only after their actual acceptance criteria pass. Do not conflate HTML copy corrections, a passing CI run or the existence of a public implementation with validation of credentials, client outcomes, external profile visibility, PDF ATS behavior or permission to publish confidential records.
+
+## Résumé and public profile alignment
+
+Use the latest owner-approved master résumé as the source for dates and roles. Review draft copy and actual PDF rendering, selectable text, hyperlink annotations and public-safe disclosure before publication. Keep the portfolio résumé filename stable. Do not change other public profiles without their own preview and appropriate approval. Record actual signed-out destination checks separately from link annotation tests.

@@ -94,6 +94,18 @@ assert "In progress / planned (not earned)" not in home
 assert "7+ years" not in home and "7+ years" not in recruiter
 assert "Full Scrum:" not in acpc
 assert "People use it every day" not in steward
+assert "version 1.3.0" not in steward
+assert "Lead PM and Scrum Master" not in acpc
+assert "ClickUp Novice Certificate" in home
+custom = (ROOT / "case-studies/custom-order-pipeline.html").read_text(encoding="utf-8")
+assert "substantially shortened" not in custom
+assert "much sooner" not in custom
+assert home.count('class="evidence-link help-proof"') == 4
+resume = (ROOT / "Edward_Felicia_Resume.pdf").read_bytes()
+assert resume.startswith(b"%PDF-")
+assert resume.count(b"/Subtype /Link") >= 7
+for url in [b"mailto:edwardjohnfelicia@gmail.com", b"https://www.linkedin.com/in/edward-felicia", b"https://edwardfelicia.github.io/portfolio/"]:
+    assert url in resume, url
 assert 'href="templates/raci.md" download' in method
 assert 'href="templates/change-request.md" download' in method
 for error in ERRORS: print("FAIL", error)
