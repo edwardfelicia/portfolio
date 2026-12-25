@@ -98,21 +98,12 @@ def check_browser(browser_type):
     page.set_viewport_size({"width":411,"height":850})
     page.locator("#page-jumps summary").click()
     page.locator("#page-jumps a[href='#approach']").click()
-    expect(page.locator("#fwPrev")).to_be_disabled()
-    page.locator("#fwNext").click()
-    assert page.locator("#fwHint").inner_text().startswith("Framework 2 of 3")
-    assert page.locator("#frameworks .slide:visible").count() == 1
-    assert page.locator("#frameworks .fw-list:visible").count() == 1
-    assert page.locator("#frameworks .study-svg:visible").count() == 0
+    expect(page.locator("#frameworks .impact-card")).to_have_count(3)
+    expect(page.locator("#frameworks .impact-card").first).to_be_visible()
     page.set_viewport_size({"width": 749, "height": 850})
-    assert page.locator("#fwHint").inner_text().startswith("Framework 2 of 3")
+    layout(page, "capability summaries unfolded")
     page.set_viewport_size({"width": 850, "height": 411})
-    assert page.locator("#fwHint").inner_text().startswith("Framework 2 of 3")
     layout(page, "landscape")
-    page.locator("#fwNext").click()
-    expect(page.locator("#fwNext")).to_be_disabled()
-    page.locator("#frameworks .cdot[data-i='0']").click()
-    expect(page.locator("#fwPrev")).to_be_disabled()
     page.set_viewport_size({"width": 320, "height": 850})
     page.goto(BASE + "/index.html")
     page.keyboard.press("Tab")
@@ -120,89 +111,65 @@ def check_browser(browser_type):
     page.keyboard.press("Enter")
     expect(page.locator("main")).to_be_focused()
     page.goto(BASE + "/pm-lab.html")
-    expect(page.locator("#lab-raid article")).to_have_count(3)
-    expect(page.locator("#lab-metrics")).to_contain_text("3 total RAID entries")
-    for scenario_name, forecast, estimate, variance, risk_count, raid_count in [
-        ("normal",30,9600,0,1,3),("delayed",36,11500,6,2,4),("recovery",32,10400,2,1,2)]:
-        page.locator("#scenario").select_option(scenario_name)
-        for decision in ["review","approve","defer","reject"]:
-            page.locator("#change-decision").select_option(decision)
-            days = 3 if decision == "approve" else 0
-            cost = 750 if decision == "approve" else 0
-            expect(page.locator("#lab-report")).to_contain_text("Original baseline: day 30; $10,000")
-            expect(page.locator("#lab-report")).to_contain_text(f"day {forecast+days} forecast vs day {30+days} current baseline; variance {variance} days")
-            expect(page.locator("#lab-report")).to_contain_text(f"${estimate+cost:,} forecast vs ${10000+cost:,} current baseline")
-            expect(page.locator("#lab-metrics")).to_contain_text(f"{raid_count} total RAID entries")
-            expect(page.locator("#lab-raid article")).to_have_count(raid_count)
-            expect(page.locator("#lab-metrics .impact-card").last.locator(".impact-v")).to_have_text(str(risk_count))
-    page.locator("#change-decision").select_option("review")
-    page.locator("#scenario").select_option("delayed")
-    expect(page.locator("#lab-metrics")).to_contain_text("At risk")
-    expect(page.locator("#lab-report")).to_contain_text("day 36")
-    page.locator("#change-decision").select_option("approve")
-    expect(page.locator("#lab-report")).to_contain_text("day 39")
-    expect(page.locator("#lab-gantt")).to_be_visible()
-    expect(page.locator("#lab-gantt .gantt-bar")).to_have_count(4)
-    expect(page.locator("#lab-report")).to_contain_text("$10,750")
-    layout(page, "PM lab delayed and approved")
-    page.locator("#reset-lab").click()
-    expect(page.locator("#scenario")).to_have_value("normal")
-    expect(page.locator("#change-decision")).to_have_value("review")
+    expect(page.locator("h1")).to_have_text("Operations Control Room")
+    expect(page.locator("#ops-records article")).to_have_count(8)
+    expect(page.locator("#ops-kpis .impact-v")).to_have_text(["8","5","2","1"])
+    demo_requests = []
+    def collect_demo_request(request):
+        demo_requests.append(request.url)
+    page.on("request", collect_demo_request)
+    for scenario, period, counts in [
+        ("supply","initial",[8,5,2,1]),("supply","follow",[8,6,2,0]),
+        ("demand","initial",[8,3,4,1]),("demand","follow",[8,4,4,0]),
+        ("quality","initial",[8,5,2,1]),("quality","follow",[8,6,2,0])]:
+        page.locator("#ops-scenario").select_option(scenario)
+        page.locator("#ops-period").select_option(period)
+        page.locator("#ops-filter").select_option("all")
+        page.locator("#ops-area").select_option("all")
+        expect(page.locator("#ops-kpis .impact-v")).to_have_text([str(n) for n in counts])
+        expect(page.locator("#ops-records article")).to_have_count(8)
+        for status,count in zip(["On track","Watch","Critical"], counts[1:]):
+            page.locator("#ops-filter").select_option(label=status)
+            expect(page.locator("#ops-records article")).to_have_count(count)
+        page.locator("#ops-filter").select_option("all")
+        page.locator("#ops-area").select_option(label="Manufacturing")
+        expect(page.locator("#ops-records article")).to_have_count(3)
+        page.locator("#ops-area").select_option(label="Operations")
+        page.locator("#ops-filter").select_option(label="Critical")
+        expect(page.locator("#ops-empty")).to_be_visible()
+        page.locator("#ops-area").select_option("all")
+        page.locator("#ops-filter").select_option("all")
+        for choice in ["0","1","2"]:
+            page.locator("#ops-choice").select_option(choice)
+            expect(page.locator("#ops-response")).not_to_have_text("Choose a direction to explore the business trade-off. No change to the sample data is implied.")
+            expect(page.locator("#ops-kpis .impact-v")).to_have_text([str(n) for n in counts])
+        page.locator("#ops-choice").select_option("none")
+        layout(page, ("operations demo",scenario,period))
+    page.locator("#ops-scenario").select_option("quality")
+    page.locator("#ops-period").select_option("follow")
+    page.set_viewport_size({"width":749,"height":850})
+    expect(page.locator("#ops-period")).to_have_value("follow")
+    layout(page, "operations demo unfolded")
+    page.locator("#ops-reset").click()
+    expect(page.locator("#ops-scenario")).to_have_value("supply")
+    expect(page.locator("#ops-period")).to_have_value("initial")
+    expect(page.locator("#ops-kpis .impact-v")).to_have_text(["8","5","2","1"])
+    page.remove_listener("request", collect_demo_request)
+    assert not demo_requests, demo_requests
     page.goto(BASE + "/evidence.html")
-    links = page.locator("#evidence-grid a[download][href^='templates/']")
-    expect(links).to_have_count(16)
-    paths = links.evaluate_all("els => els.map(a => a.getAttribute('href'))")
-    for path in paths:
-        # Treat each download as a fresh visitor action; Chromium limits bursts
-        # of repeated automatic downloads in a single document.
-        print("Checking download", path, flush=True)
-        download_page = context.new_page()
-        download_page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
-        download_page.route("https://fonts.gstatic.com/**", lambda route: route.abort())
-        download_page.goto(BASE + "/evidence.html", wait_until="load")
-        link = download_page.locator(f'a[download][href="{path}"]')
-        expected_name = link.get_attribute("download") or path.split("/")[-1]
-        with download_page.expect_download() as download_info:
-            link.click()
-        download = download_info.value
-        assert download.suggested_filename == expected_name, path
-        assert download.failure() is None, path
-        with open(download.path(), encoding="utf-8") as artifact:
-            content = artifact.read()
-        assert "## Blank working template" in content, path
-        assert ("## Worked example" in content) == ("/blank/" not in path), path
-        download_page.close()
-    sample = page.request.get(BASE + "/sample-status-report.pdf")
-    assert sample.ok and sample.body().startswith(b"%PDF-")
-    with page.expect_download() as blank_info:
-        page.locator("a[download][href='samples/status-report-blank.md']").click()
-    assert blank_info.value.suggested_filename == "status-report-blank.md"
-    assert blank_info.value.failure() is None
+    expect(page.locator("#evidence-grid a[download]")).to_have_count(0)
+    for retired in ["templates/project-charter.md","templates/blank/project-charter.md","samples/status-report-blank.md","sample-status-report.pdf","pm-lab.js","authority.js"]:
+        assert page.request.get(BASE + "/" + retired).status == 404, retired
     page.locator("#evidence-filter").select_option("public")
     expect(page.locator(".evidence-item:visible")).to_have_count(2)
     page.locator("#evidence-search").fill("zz-no-match")
     expect(page.locator("#evidence-empty")).to_be_visible()
     layout(page, "evidence filter")
     page.goto(BASE + "/authority.html")
-    for state,ontrack,critical,variance in [("baseline","2 / 3","1","+5%"),("supplier","1 / 3","3","+15%"),("recovery","2 / 3","1","+8.8%")]:
-        page.locator("#command-scenario").select_option(state)
-        expect(page.locator("#cmd-ontrack")).to_have_text(ontrack)
-        expect(page.locator("#cmd-critical")).to_have_text(critical)
-        expect(page.locator("#cmd-variance")).to_have_text(variance)
-        expect(page.locator("#command-decision")).to_contain_text("Reporting D")
-    page.locator("#command-scenario").select_option("supplier")
-    expect(page.locator("#cmd-ontrack")).to_have_text("1 / 3")
-    expect(page.locator("#cmd-critical")).to_have_text("3")
-    expect(page.locator("#cmd-variance")).to_have_text("+15%")
-    page.locator("#decision-scenario").select_option("budget")
-    page.locator("#decision-choice").select_option("commit")
-    expect(page.locator("#decision-result")).to_contain_text("unapproved")
-    page.locator("#process-library details").nth(1).locator("summary").click()
-    expect(page.locator("#process-library details").nth(1)).to_have_attribute("open", "")
-    layout(page, "authority interactive states")
-    page.set_viewport_size({"width": 749, "height": 850})
-    expect(page.locator("#command-scenario")).to_have_value("supplier")
-    layout(page, "authority unfolded")
+    expect(page.locator("#command-center a[href='pm-lab.html']")).to_be_visible()
+    expect(page.locator("#decision-lab a[href='pm-lab.html']")).to_be_visible()
+    expect(page.locator("#process-library a[href='delivery-system.html']")).to_be_visible()
+    layout(page, "consolidated authority page")
     page.goto(BASE + "/platform.html")
     page.set_viewport_size({"width": 320, "height": 850})
     page.locator("#role-filter").select_option("software")
@@ -242,10 +209,10 @@ def check_browser(browser_type):
     assert resume_download.failure() is None
     with open(resume_download.path(), "rb") as resume_file:
         assert resume_file.read(5) == b"%PDF-"
-    expect(page.locator(".executive-hero .hero-actions a[href='platform.html#capability']")).to_be_visible()
+    expect(page.locator(".executive-hero .hero-actions a[href='platform.html']")).to_be_visible()
     assert page.locator("#casestudy").evaluate("(el) => Boolean(el.compareDocumentPosition(document.querySelector('#work')) & Node.DOCUMENT_POSITION_FOLLOWING)")
     assert page.locator("#casestudy .case-card").last.get_attribute("href") == "case-studies/steward-product-delivery.html"
-    page.locator(".executive-hero .hero-actions a[href='platform.html#capability']").click()
+    page.locator(".executive-hero .hero-actions a[href='platform.html']").click()
     expect(page.locator("#capability")).to_be_visible()
     expect(page.locator("#capability a[href='index.html#contact']")).to_be_visible()
     expect(page.locator("#capability a[href^='https://mail.google.com/']")).to_be_visible()
@@ -326,7 +293,11 @@ def check_browser(browser_type):
         expect(page.locator("#siteNav a").filter(has_text="Business owners")).to_be_visible()
         expect(page.locator("main h1")).to_be_visible()
         if path == PAGES[0]:
-            assert page.locator("#frameworks .slide:visible").count() == 3
+            assert page.locator("#frameworks .impact-card:visible").count() == 3
+        if path == "/pm-lab.html":
+            assert page.locator("#ops-records article:visible").count() == 8
+            expect(page.locator("#ops-controls")).to_be_hidden()
+        if path == PAGES[0]:
             assert page.locator(".reveal").first.evaluate("(el) => getComputedStyle(el).opacity") == "1"
     context.close()
     browser.close()

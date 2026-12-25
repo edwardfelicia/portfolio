@@ -50,9 +50,10 @@ with sync_playwright() as p:
                     page.locator("#role-filter").select_option("supply")
                     scan(page,path,width,theme,"supply chain role")
                 if width == 320 and path == "/pm-lab.html":
-                    page.locator("#scenario").select_option("delayed")
-                    page.locator("#change-decision").select_option("approve")
-                    scan(page,path,width,theme,"change approved")
+                    page.locator("#ops-scenario").select_option("quality")
+                    page.locator("#ops-period").select_option("follow")
+                    page.locator("#ops-choice").select_option("1")
+                    scan(page,path,width,theme,"quality follow-up")
         context.close()
     browser.close()
 Path("quality-report.json").write_text(json.dumps({"method":"axe-core WCAG-tag scan; local diagnostics exclude remote fonts; incomplete rules require manual review","scans":report},indent=2),encoding="utf-8")

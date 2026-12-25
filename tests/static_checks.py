@@ -125,8 +125,9 @@ assert resume.startswith(b"%PDF-")
 assert resume.count(b"/Subtype /Link") >= 7
 for url in [b"mailto:edwardjohnfelicia@gmail.com", b"https://www.linkedin.com/in/edward-felicia", b"https://edwardfelicia.github.io/portfolio/"]:
     assert url in resume, url
-assert 'href="templates/raci.md" download' in method
-assert 'href="templates/change-request.md" download' in method
+assert 'href="pm-lab.html"' in method
+assert "templates/" not in method
+assert 'href="pm-lab.html"' in home
 for error in ERRORS: print("FAIL", error)
 assert not ERRORS, f"{len(ERRORS)} static check failures"
 print(f"PASS: {len(docs)} HTML pages, {references} local references, sitemap and resource budgets")

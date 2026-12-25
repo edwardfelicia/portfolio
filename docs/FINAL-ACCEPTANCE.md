@@ -11,7 +11,7 @@ Record device, browser/version, CSS viewport (if available), text scaling, orien
 - [ ] Small Android/iPhone: 320–430 CSS px where available; text scaling and browser zoom, touch targets and long email text.
 - [ ] Desktop and tablet: both themes, header row, keyboard navigation, direct role paths, page directory and next/previous tour.
 - [ ] Screen reader / keyboard: skip link, meaningful heading order, visible focus, menu Escape behavior, links, form controls, diagrams and status feedback. Inspect axe manual-review findings.
-- [ ] Production links: direct role URLs, five case studies, public tools, resume and sample files; check credential and recommendation links as an actual visitor.
+- [ ] Production links: direct role URLs, five case studies, public tools, resume, credential image and fictional showcase; check credential and recommendation links as an actual visitor.
 - [ ] Production performance: observe first-load and interaction on normal mobile connectivity; use browser DevTools or field Core Web Vitals if available. Local CI timings are not field metrics.
 
 ## Recruiter usability review
@@ -25,3 +25,5 @@ Invite a few willing recruiters or hiring managers to use the public site withou
 5. What single change would make the portfolio clearer or more credible?
 
 Accept the recruiter-first release when the owner confirms the core device tasks, no blocking issues remain, and feedback has been reviewed. Log issues with severity, reproduction and owner. Prioritize clarity and evidence over adding pages. Keep the existing weekly automated maintenance and review substantive career changes periodically.
+
+For the current selective-disclosure release, verify the synthetic scenarios and actual public routes, not retired working downloads. The historical materials are not intended for public distribution. Confirm mobile navigation, scenario controls, filters, readable status feedback, and actual contact compose without sending.
