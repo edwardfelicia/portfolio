@@ -69,10 +69,10 @@
     </figure>
     <ul class="bullets">
       <li><strong>Batched releases with an agreed scope.</strong> Improvements are collected into numbered batches. Each batch is agreed, built on its own branch and released once, so unfinished or unrelated work never rides along.</li>
-      <li><strong>Every change goes through a pull request.</strong> A verification workflow runs on each one: 50+ automated test suites, first-time user journeys in a real Chromium browser, and permission tests that confirm one account can't read another's data.</li>
+      <li><strong>Every change goes through a pull request.</strong> The described release workflow includes automated test suites, first-time user journeys and permission tests. Inspect the public repository for the current test scope; tests do not establish a general privacy guarantee.</li>
       <li><strong>Release notes people can read.</strong> Each release gets a version number and a plain-language "What's new" entry in the app, linked to the pull requests behind it.</li>
       <li><strong>A check after every release.</strong> After merging, I confirm the live site is serving the version that was approved, not an older cached one.</li>
-      <li><strong>Privacy and existing data come first.</strong> Private notes and prayer requests stay with the signed-in account, public share links carry only what the user approved, and new features keep existing users' records intact.</li>
+      <li><strong>Privacy and existing data come first.</strong> The design prioritizes account-scoped data, intentional sharing and preservation of existing records. These are design goals and documented controls, not an independent security or privacy audit.</li>
       <li><strong>Limits written down, not hidden.</strong> The project docs say plainly what each feature does not do yet, the same way I'd flag risks to a client.</li>
     </ul>
   </div>
@@ -80,7 +80,7 @@
 <section>
   <div class="wrap">
     <h2>The result</h2>
-    <p>Steward is live and installable at <strong>version 1.3.0</strong>, with its full release history in the app. The same habits, written scope, reviewed changes and checks before release, are what I bring to client software projects.</p>
+    <p>The public repository and release history document the personal product and its versioned delivery practices. See the release link for the current version. The same habits, written scope, reviewed changes and checks before release, are what I bring to client software projects.</p>
     <div class="cta-row" style="margin-top:18px">
       <a class="btn primary" href="https://edwardfelicia.github.io/steward/" target="_blank" rel="noopener">Try the app →</a>
       <a class="btn ghost" href="https://github.com/edwardfelicia/steward" target="_blank" rel="noopener">View the source</a>

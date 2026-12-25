@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 3.2.1 - résumé and proof reconciliation
+
+- Two-page text-selectable résumé with clickable contact and case-study links, aligned to the current headline and career chronology.
+- Clarify launch and manufacturing outcomes, Scrum-based practices and personal product privacy limitations; remove stale version claim.
+- Direct evidence routes for four business problems and BCDA evidence card; retain 13 pages and stable URLs.
+- Credential records, external profiles, supporting records and real-device acceptance remain separate.
+
 ## 3.2.0 — hiring-focused curation, first pass
 
 - Clarify professional role chronology, completed qualifications and evidence limits; avoid unverified active license, financial return and adoption statements in hiring-facing HTML.

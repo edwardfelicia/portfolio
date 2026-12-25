@@ -190,6 +190,14 @@ def check_browser(browser_type):
     assert page.locator("#highlights").evaluate("(el) => Boolean(el.compareDocumentPosition(document.querySelector('#explore')) & Node.DOCUMENT_POSITION_FOLLOWING)")
     expect(page.locator(".executive-hero .hero-actions a[href='recruiter.html']")).to_be_visible()
     expect(page.locator(".executive-hero .hero-actions a[download]")).to_be_visible()
+    expect(page.locator("#help .help-proof")).to_have_count(4)
+    with page.expect_download() as resume_info:
+        page.locator(".executive-hero .hero-actions a[download]").click()
+    resume_download = resume_info.value
+    assert resume_download.suggested_filename == "Edward_Felicia_Resume.pdf"
+    assert resume_download.failure() is None
+    with open(resume_download.path(), "rb") as resume_file:
+        assert resume_file.read(5) == b"%PDF-"
     expect(page.locator(".executive-hero .hero-actions a[href='platform.html#capability']")).to_be_visible()
     assert page.locator("#casestudy").evaluate("(el) => Boolean(el.compareDocumentPosition(document.querySelector('#work')) & Node.DOCUMENT_POSITION_FOLLOWING)")
     assert page.locator("#casestudy .case-card").last.get_attribute("href") == "case-studies/steward-product-delivery.html"
