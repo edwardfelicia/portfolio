@@ -8,7 +8,8 @@ permissions:
   contents: read
 jobs:
   responsive:
-    runs-on: ubuntu-latest
+    # Playwright 1.52 supports Ubuntu 24.04; avoid runner-image drift.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
