@@ -52,44 +52,20 @@
     <p>I wanted to prove I could deliver software the same way on my own as with a team: <strong>no change ships unless it has been scoped, reviewed and tested.</strong></p>
   </div>
 </section>
-<section>
-  <div class="wrap">
-    <h2>What I did</h2>
-    <figure style="max-width:760px">
-      <svg viewBox="0 0 720 200" class="study-svg" role="img" aria-label="Steward release flow: batch scope, pull request, automated checks, release notes and a check of the live site.">
-        <defs><marker id="ar9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#2a8d72" stroke-width="1.5"/></marker></defs>
-        <g font-family="IBM Plex Mono, monospace">
-          <text x="360" y="36" text-anchor="middle" fill="#5ef2c4" font-size="12" letter-spacing="1">EVERY RELEASE FOLLOWS THE SAME PATH</text>
-          <rect x="20" y="70" width="124" height="70" rx="6" fill="#1a2730" stroke="#3a4654"/><text x="82" y="110" text-anchor="middle" fill="#e6eaf0" font-size="12.5">Batch scope</text><path d="M146 105 L160 105" stroke="#2a8d72" stroke-width="1.5" marker-end="url(#ar9)"/><rect x="160" y="70" width="124" height="70" rx="6" fill="#1a2730" stroke="#3a4654"/><text x="222" y="110" text-anchor="middle" fill="#e6eaf0" font-size="12.5">Pull request</text><path d="M286 105 L300 105" stroke="#2a8d72" stroke-width="1.5" marker-end="url(#ar9)"/><rect x="300" y="70" width="124" height="70" rx="6" fill="#1a2730" stroke="#3a4654"/><text x="362" y="110" text-anchor="middle" fill="#e6eaf0" font-size="12.5">Automated checks</text><path d="M426 105 L440 105" stroke="#2a8d72" stroke-width="1.5" marker-end="url(#ar9)"/><rect x="440" y="70" width="124" height="70" rx="6" fill="#1a2730" stroke="#3a4654"/><text x="502" y="110" text-anchor="middle" fill="#e6eaf0" font-size="12.5">Release notes</text><path d="M566 105 L580 105" stroke="#2a8d72" stroke-width="1.5" marker-end="url(#ar9)"/><rect x="580" y="70" width="124" height="70" rx="6" fill="#1a2730" stroke="#3a4654"/><text x="642" y="110" text-anchor="middle" fill="#e6eaf0" font-size="12.5">Live check</text>
-          <text x="360" y="178" text-anchor="middle" fill="#9aa6b4" font-size="12">A failed check blocks the release</text>
-        </g>
-      </svg>
-      <div class="mobile-diagram"><h3>Release flow</h3><ol><li>Batch scope</li><li>Pull request</li><li>Automated checks</li><li>Release notes</li><li>Live check</li></ol><p>A failed check blocks the release.</p></div>
-      <figcaption>The release flow, written down in the project's own release guide.</figcaption>
-    </figure>
-    <ul class="bullets">
-      <li><strong>Batched releases with an agreed scope.</strong> Improvements are collected into numbered batches. Each batch is agreed, built on its own branch and released once, so unfinished or unrelated work never rides along.</li>
-      <li><strong>Every change goes through a pull request.</strong> The described release workflow includes automated test suites, first-time user journeys and permission tests. Inspect the public repository for the current test scope; tests do not establish a general privacy guarantee.</li>
-      <li><strong>Release notes people can read.</strong> Each release gets a version number and a plain-language "What's new" entry in the app, linked to the pull requests behind it.</li>
-      <li><strong>A check after every release.</strong> After merging, I confirm the live site is serving the version that was approved, not an older cached one.</li>
-      <li><strong>Privacy and existing data come first.</strong> The design prioritizes account-scoped data, intentional sharing and preservation of existing records. These are design goals and documented controls, not an independent security or privacy audit.</li>
-      <li><strong>Limits written down, not hidden.</strong> The project docs say plainly what each feature does not do yet, the same way I'd flag risks to a client.</li>
-    </ul>
-  </div>
-</section>
+<section><div class="wrap"><h2>What I did</h2><p>I scoped, designed, tested and shipped this personal product with AI-assisted development. I used reviewed releases and automated verification to support reliable changes. The public release history documents the product; it is not proof of client work or an independent privacy audit.</p></div></section>
 <section>
   <div class="wrap">
     <h2>The result</h2>
     <p>The public repository and release history document the personal product and its versioned delivery practices. See the release link for the current version. The same habits, written scope, reviewed changes and checks before release, are what I bring to client software projects.</p>
     <div class="cta-row" style="margin-top:18px">
       <a class="btn primary" href="https://edwardfelicia.github.io/steward/" target="_blank" rel="noopener">Try the app →</a>
-      <a class="btn ghost" href="https://github.com/edwardfelicia/steward" target="_blank" rel="noopener">View the source</a>
+      
     </div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="outcome-note"><h3>Release governance</h3><p>Public repository and release history provide inspectable evidence of the personal product. Inspect release records for the current test scope and version. Sign-in is not needed to review the public source and release history.</p><a class="evidence-link" href="https://github.com/edwardfelicia/steward/releases" target="_blank" rel="noopener">Public release history ↗</a></div>
+    <div class="outcome-note"><h3>Release governance</h3><p>Public release history provides inspectable evidence of the personal product. Inspect release records for the current version.</p><a class="evidence-link" href="https://github.com/edwardfelicia/steward/releases" target="_blank" rel="noopener">Public release history ↗</a></div>
     <h2>More case studies</h2>
     <div class="cs-next"><a class="btn ghost" href="acpc-pimms-rescue.html">Rescuing a stalled government IT project →</a><a class="btn ghost" href="custom-order-pipeline.html">A custom order pipeline that shortened lead time →</a></div>
     <div class="cta-row" style="margin-top:26px">
