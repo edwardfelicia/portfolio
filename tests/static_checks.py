@@ -114,7 +114,12 @@ for page_html in [home, recruiter]:
     assert 'data-copy-email="edwardjohnfelicia@gmail.com"' in page_html
 assert 'https://verify.skilljar.com/c/jqcvxneruhhi' in home
 assert '28 September 2024' in home and '28 September 2024' in recruiter
-assert 'current registration not asserted' in home
+assert "registration valid through 2029" in home and "registration valid through 2029" in recruiter
+assert 'href="credentials/pmi-basics-of-scrum.webp"' in home and 'href="credentials/pmi-basics-of-scrum.webp"' in recruiter
+cert = (ROOT / "credentials/pmi-basics-of-scrum.webp").read_bytes()
+assert cert[:4] == b"RIFF" and cert[8:12] == b"WEBP" and len(cert) == 22326
+for path in PAGES:
+    assert '>Business owners</a>' in path.read_text(encoding="utf-8"), path
 resume = (ROOT / "Edward_Felicia_Resume.pdf").read_bytes()
 assert resume.startswith(b"%PDF-")
 assert resume.count(b"/Subtype /Link") >= 7

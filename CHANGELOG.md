@@ -3,7 +3,8 @@
 ## 3.2.3 - contact fallback and credential evidence
 
 - Owner reported that the canonical portfolio and hiring profile links open signed out; desktop native email did not launch. Add explicit Gmail browser, native mail app and copy-address options; route primary discussion links to the contact hub.
-- Record PMI certificate completion date, add owner-provided ClickUp verification URL, distinguish engineering education and examination history from active registration. No independent issuer verification implied.
+- Link the owner-authorized original PMI certificate image, add the ClickUp verification URL and record owner-confirmed PRC registration validity through 2029, distinct from education and examination history. No independent issuer verification implied.
+- Add Business owners to shared navigation on all 13 pages; clarify the existing executive page as the owner/executive entry point without changing its path.
 - Root-domain redirect requires a separate account-level Pages site; canonical project URL retained. Signed-out browser and issuer rechecks remain separate.
 
 ## 3.2.2 - curation, demonstrations and practical resources
