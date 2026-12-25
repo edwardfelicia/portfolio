@@ -403,3 +403,25 @@ main:focus{outline:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .case-card:hover{transform:none}
 }
+
+/* P2: evidence-linked impact, progression and recruiter overview */
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}
+.impact-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.impact-k{font:500 12px/1.45 var(--mono);color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em}
+.impact-v{font:600 clamp(24px,4vw,36px)/1.15 var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.impact-qual{font-size:clamp(20px,3vw,25px)}
+.impact-card>p:not(.impact-k):not(.impact-v){color:var(--ink-dim);font-size:15px;flex:1}
+.impact-card a,.evidence-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.impact-card a{display:inline-flex;align-items:center;min-height:44px;font:500 12.5px var(--mono)}
+.evidence-note{font:400 12px/1.6 var(--mono);color:var(--ink-faint);margin-top:14px}
+.career-overview,.outcome-note{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:24px}
+.career-path{list-style:none;display:grid;gap:0;margin-top:12px}
+.career-path li{border-left:2px solid var(--accent-dim);padding:8px 16px 18px;display:grid;gap:3px;min-width:0}
+.career-path li:last-child{padding-bottom:8px}
+.career-path span{color:var(--ink-dim);font-size:14px}
+.outcome-note h3{font-size:16px;margin-bottom:8px}
+.cs-page .outcome-note p{font-size:14px;margin-bottom:0}
+.recruiter-page header{padding-block:40px}
+.recruiter-page section{padding-block:32px}
+.recruiter-spaced{margin-top:20px;margin-bottom:0}
+@media print{.recruiter-page{background:white;color:black}.recruiter-page .statusbar,.recruiter-page footer,.recruiter-page .cta-row{display:none}.recruiter-page .wrap{max-width:none;padding:0}.recruiter-page .impact-card{break-inside:avoid;background:white;color:black}.recruiter-page .impact-card p,.recruiter-page .impact-card a,.recruiter-page .impact-v,.recruiter-page .sec-title,.recruiter-page .sec-intro,.recruiter-page .role,.recruiter-page .lede,.recruiter-page .evidence-note,.recruiter-page .bullets li,.recruiter-page .tag,.recruiter-page .eyebrow{color:black}}
