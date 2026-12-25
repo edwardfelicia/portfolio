@@ -1,0 +1,16 @@
+/* Shared V2/V3 practice pages: narrow-screen first, no new fonts or libraries. */
+.platform-page .lab-block{overflow-wrap:anywhere}
+.platform-page .lab-block h3,.platform-page .lab-block h4{color:var(--ink)}
+.platform-page .lab-block p+p{margin-top:8px}
+.platform-page .platform-step{border-bottom:1px solid var(--line);padding-block:8px}
+.platform-page .platform-step:last-child{border-bottom:0}
+.platform-page .platform-step summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.platform-page .platform-step .method-steps{margin-top:10px}
+.platform-page .lab-records article{overflow-wrap:anywhere}
+.platform-page .lab-records progress{width:100%;max-width:100%;accent-color:var(--accent);height:14px;margin-top:8px}
+.platform-page .lab-control>*{min-width:0;max-width:100%}
+.platform-page .lab-block a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.platform-page .lab-block .btn{color:var(--ink)}
+.platform-page .evidence-link{display:inline-block;min-height:44px;padding-block:10px}
+.platform-page .method-steps li{min-width:0}
+.platform-page .method-steps li>div{min-width:0}

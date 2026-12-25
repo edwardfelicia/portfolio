@@ -1,5 +1,13 @@
 # Portfolio changelog
 
+## 2.0.0 — management practice
+
+- P6: evidence register and measurement gaps; no fabricated metrics.
+- P7: fictional executive dashboard, forecast calculations and status brief.
+- P8: five interactive management scenarios and response trade-offs.
+- P9: expandable generic process maps with owners, handoffs and gates.
+- P10: practice notes derived from existing case-study accounts.
+
 ## 1.0.0 — planned release
 
 - P1: responsive navigation, narrow-screen workflow views, keyboard accessibility and cross-browser regression tests.

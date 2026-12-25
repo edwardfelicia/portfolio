@@ -3,7 +3,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("PORTFOLIO_BASE", "http://127.0.0.1:8000")
-PAGES = ["/index.html", "/recruiter.html", "/pm-lab.html", "/evidence.html", "/delivery-system.html", "/case-studies/barcode-automation.html", "/release-notes.html", "/case-studies/acpc-pimms-rescue.html",
+PAGES = ["/index.html", "/recruiter.html", "/pm-lab.html", "/evidence.html", "/delivery-system.html", "/case-studies/barcode-automation.html", "/release-notes.html", "/authority.html", "/case-studies/acpc-pimms-rescue.html",
          "/case-studies/custom-order-pipeline.html",
          "/case-studies/ozarke-launch-system.html",
          "/case-studies/steward-product-delivery.html"]
@@ -97,6 +97,20 @@ def check_browser(browser_type):
     page.locator("#evidence-search").fill("zz-no-match")
     expect(page.locator("#evidence-empty")).to_be_visible()
     layout(page, "evidence filter")
+    page.goto(BASE + "/authority.html")
+    page.locator("#command-scenario").select_option("supplier")
+    expect(page.locator("#cmd-ontrack")).to_have_text("1 / 3")
+    expect(page.locator("#cmd-critical")).to_have_text("3")
+    expect(page.locator("#cmd-variance")).to_have_text("+15%")
+    page.locator("#decision-scenario").select_option("budget")
+    page.locator("#decision-choice").select_option("commit")
+    expect(page.locator("#decision-result")).to_contain_text("unapproved")
+    page.locator("#process-library details").nth(1).locator("summary").click()
+    expect(page.locator("#process-library details").nth(1)).to_have_attribute("open", "")
+    layout(page, "authority interactive states")
+    page.set_viewport_size({"width": 749, "height": 850})
+    expect(page.locator("#command-scenario")).to_have_value("supplier")
+    layout(page, "authority unfolded")
     assert not errors, errors
     context.close()
     context = browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 850})
