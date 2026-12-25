@@ -3,7 +3,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("PORTFOLIO_BASE", "http://127.0.0.1:8000")
-PAGES = ["/index.html", "/case-studies/acpc-pimms-rescue.html",
+PAGES = ["/index.html", "/recruiter.html", "/case-studies/acpc-pimms-rescue.html",
          "/case-studies/custom-order-pipeline.html",
          "/case-studies/ozarke-launch-system.html",
          "/case-studies/steward-product-delivery.html"]
