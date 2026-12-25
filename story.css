@@ -1,0 +1,43 @@
+/* V4 editorial hierarchy: keep work readable and let evidence lead. */
+.story-page .wrap{max-width:1056px}
+.story-page .statusbar .wrap{max-width:1200px}
+.story-page h2{font-size:clamp(25px,3.5vw,38px);line-height:1.2;letter-spacing:-.025em;max-width:26ch;margin-bottom:22px;color:var(--ink)}
+.story-page h3{font-size:clamp(17px,2.3vw,22px);line-height:1.35;color:var(--ink)}
+.story-page .eyebrow{font-size:12px;letter-spacing:.045em;margin-bottom:14px}
+.story-page header{padding-block:clamp(36px,7vw,82px)}
+.story-page section{padding-block:clamp(32px,6vw,70px)}
+.story-page .story-statement{font-size:clamp(24px,4vw,40px);font-weight:600;line-height:1.2;letter-spacing:-.03em;margin-block:18px;max-width:27ch}
+.story-page .story-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);align-items:center;gap:32px}
+.story-page .story-portrait{margin:0;max-width:240px}
+.story-page .story-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.story-page .story-portrait figcaption{font-size:12px;color:var(--ink-dim);margin-top:10px}
+.story-page .story-meta{color:var(--ink-dim);font-size:13px;margin-block:12px}
+.story-page .story-copy{max-width:68ch;font-size:17px;line-height:1.65;color:var(--ink-dim)}
+.story-page .story-proof,.story-page .story-capabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-block:22px}
+.story-page .story-proof article,.story-page .story-capabilities article{border-top:1px solid var(--line);padding-top:18px;min-width:0}
+.story-page .story-proof p,.story-page .story-capabilities p,.story-page .story-cases p{color:var(--ink-dim);margin-top:8px;max-width:68ch}
+.story-page .story-proof .story-metric{color:var(--accent);font-size:clamp(28px,4vw,42px);font-weight:600;line-height:1.15}
+.story-page .story-cases{display:grid;gap:0}
+.story-page .story-cases article{padding:20px 0;border-top:1px solid var(--line);min-width:0}
+.story-page .story-cases h3 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.story-page .evidence-link{display:inline-flex;min-height:44px;align-items:center;max-width:100%;overflow-wrap:anywhere}
+.story-page .story-linkline{margin-top:18px;color:var(--ink-dim)}
+.story-page .story-quote{margin:26px 0;max-width:65ch;border-left:3px solid var(--accent-dim);padding:4px 0 4px 18px}
+.story-page .story-quote blockquote{font-size:20px;line-height:1.5}
+.story-page .story-quote figcaption{color:var(--ink-dim);font-size:13px;margin-top:8px}
+.story-page .legacy-links{display:flex;flex-wrap:wrap;gap:2px 14px;padding-block:16px;font-size:12px;color:var(--ink-dim)}
+.story-page .legacy-links p{flex-basis:100%}
+.story-page .legacy-links a{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline}
+.story-page .story-panel{padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:0}
+.story-page .story-panel p{margin-top:8px;overflow-wrap:anywhere}
+.story-page .story-panel label{display:block;margin-block:12px 5px;font-weight:600}
+.story-page .story-panel select{display:block;width:100%;max-width:100%;min-height:44px;padding:8px;color:var(--ink);background:var(--bg);border:1px solid var(--ink-dim);border-radius:4px;font:inherit}
+.story-page .story-panel .story-output{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.story-page .story-panel .story-output h3{margin-top:12px}
+.story-page .story-panel .story-output p{color:var(--ink-dim)}
+.story-page .story-panel button{margin-top:16px}
+.story-page .story-balance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.story-page .story-balance article{border-top:1px solid var(--line);padding-top:12px}
+.story-page .story-balance p{color:var(--ink-dim);margin-top:8px}
+@media(max-width:700px){.story-page .story-hero-grid,.story-page .story-proof,.story-page .story-capabilities,.story-page .story-balance{grid-template-columns:minmax(0,1fr);gap:18px}.story-page .story-portrait{max-width:120px;grid-row:1}.story-page .story-portrait figcaption{display:none}.story-page .story-statement{max-width:none}}
+@media print{.story-page .statusbar,.story-page .cta-row,.story-page footer,.story-page .legacy-links{display:none!important}}
