@@ -33,3 +33,7 @@ Keep the homepage `#page-directory` in sync with every public HTML page. All pag
 ## v3.1.0 acceptance and maintenance
 
 Treat the 13-page feature scope as stable. Use `docs/FINAL-ACCEPTANCE.md` for real-device and recruiter review and `docs/EVIDENCE-REVIEW.md` for authorized business metrics and credential updates. Do not report owner acceptance or independent validation until evidence exists. Review the visual-review Actions artifact at representative widths in both themes; screenshots supplement automated assertions, not physical-device testing.
+
+## PM toolkit maintenance
+
+Review each template for content, example consistency and reference links after material changes. Keep blank working sections separate from fictional examples. Never represent example metrics as client outcomes or claim PMI/other certification. Run `python tests/template_checks.py` and download tests; independent peer review and project-specific governance remain manual. See `docs/TEMPLATE-REVIEW.md`.

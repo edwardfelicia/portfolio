@@ -44,6 +44,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tests/static_checks.py
+      - run: python tests/template_checks.py
   accessibility-and-performance:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## 3.1.1 — practical PM toolkit v1.1
+
+- Replaces eight starter checklists with reusable blank working documents, decision controls and a consistent fictional B2B order-intake example across project stages.
+- Adds public practice references, related-artifact links, evidence labels, GitHub previews and a toolkit introduction; retains download URLs and the 13-page portfolio.
+- Adds static template structure/cross-reference checks and browser download verification. External peer review and real-project tailoring remain separate.
+
 ## 3.1.0 — recruiter experience and professional polish
 
 - P16: concise recruiter-first homepage, selected career highlights and direct resume/contact/work paths; full directory retained below the primary content.

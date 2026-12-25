@@ -133,6 +133,18 @@ def check_browser(browser_type):
     expect(page.locator("#scenario")).to_have_value("normal")
     expect(page.locator("#change-decision")).to_have_value("review")
     page.goto(BASE + "/evidence.html")
+    links = page.locator("#evidence-grid a[download][href^='templates/']")
+    expect(links).to_have_count(8)
+    for link in links.all():
+        path = link.get_attribute("href")
+        with page.expect_download() as download_info:
+            link.click()
+        download = download_info.value
+        assert download.suggested_filename == path.split("/")[-1], path
+        assert download.failure() is None, path
+        with open(download.path(), encoding="utf-8") as artifact:
+            content = artifact.read()
+        assert "## Blank working template" in content and "## Worked example" in content, path
     page.locator("#evidence-filter").select_option("public")
     expect(page.locator(".evidence-item:visible")).to_have_count(2)
     page.locator("#evidence-search").fill("zz-no-match")
