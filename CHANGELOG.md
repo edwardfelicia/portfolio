@@ -1,5 +1,13 @@
 # Portfolio changelog
 
+## 3.1.0 — recruiter experience and professional polish
+
+- P16: concise recruiter-first homepage, selected career highlights and direct resume/contact/work paths; full directory retained below the primary content.
+- P17: shared type hierarchy, readable cards, focus-safe links and theme-aware executive layout.
+- P18: five role-specific paths, deep-linked filters, interview prompts and all-case fallback; no new pages or experience claims.
+- P19: clearer credential record links, recommendations and evidence classifications; measurement collection plan, no invented metrics.
+- P20: recruiter journey tests, visual review screenshots, owner acceptance and maintenance checklist. Physical-device and recruiter feedback remain manual acceptance items.
+
 ## 3.0.1 — navigation and layout polish
 
 - Consistent top-row header, compact navigation, and one-click access to the grouped directory of all 13 pages.
