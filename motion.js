@@ -41,7 +41,7 @@
   var links=nav?Array.prototype.filter.call(nav.querySelectorAll('a'),function(a){
     var h=a.getAttribute('href')||''; return h.charAt(0)==='#'&&document.getElementById(h.slice(1));
   }):[];
-  if(links.length&&'IntersectionObserver' in window){
+  if(links.length&&!reduced&&'IntersectionObserver' in window){
     var pill=document.createElement('span');
     pill.className='nav-pill'; pill.setAttribute('aria-hidden','true');
     nav.insertBefore(pill,nav.firstChild);
@@ -77,7 +77,7 @@
   /* 4. Skeleton handoff: screenshots show a soft placeholder until the image
         arrives, then the image fades in over it. */
   document.querySelectorAll('.shot img').forEach(function(img){
-    if(img.complete&&img.naturalWidth) return;
+    if(img.complete) return;
     var fig=img.closest('.shot'); if(!fig) return;
     fig.classList.add('is-loading');
     function done(){fig.classList.remove('is-loading'); fig.classList.add('is-loaded');}
