@@ -151,17 +151,27 @@ def check_browser(browser_type):
     page.goto(BASE + "/evidence.html")
     links = page.locator("#evidence-grid a[download][href^='templates/']")
     expect(links).to_have_count(16)
-    for link in links.all():
-        path = link.get_attribute("href")
-        with page.expect_download() as download_info:
+    paths = links.evaluate_all("els => els.map(a => a.getAttribute('href'))")
+    for path in paths:
+        # Treat each download as a fresh visitor action; Chromium limits bursts
+        # of repeated automatic downloads in a single document.
+        print("Checking download", path, flush=True)
+        download_page = context.new_page()
+        download_page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
+        download_page.route("https://fonts.gstatic.com/**", lambda route: route.abort())
+        download_page.goto(BASE + "/evidence.html", wait_until="load")
+        link = download_page.locator(f'a[download][href="{path}"]')
+        expected_name = link.get_attribute("download") or path.split("/")[-1]
+        with download_page.expect_download() as download_info:
             link.click()
         download = download_info.value
-        assert download.suggested_filename == path.split("/")[-1], path
+        assert download.suggested_filename == expected_name, path
         assert download.failure() is None, path
         with open(download.path(), encoding="utf-8") as artifact:
             content = artifact.read()
         assert "## Blank working template" in content, path
         assert ("## Worked example" in content) == ("/blank/" not in path), path
+        download_page.close()
     sample = page.request.get(BASE + "/sample-status-report.pdf")
     assert sample.ok and sample.body().startswith(b"%PDF-")
     with page.expect_download() as blank_info:
