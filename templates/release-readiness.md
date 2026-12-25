@@ -1,6 +1,6 @@
 # UAT and release readiness — evidence-based go/no-go
 
-**Toolkit version:** 1.1 · Edward John Felicia portfolio  
+**Toolkit version:** 1.2 · Edward John Felicia portfolio  
 **Purpose:** Trace acceptance to tests, separate business acceptance from deployment authorization, and plan recovery.
 
 Original working template and fictional teaching example. Adapt roles, thresholds, approval authority and controls to your organization and project risk. Not a certified standard, client record or claim of an actual project outcome.
@@ -33,7 +33,9 @@ Begin before UAT. Agree severity, mandatory tests, exception authority and stop/
 | Deployment/recovery | Runbook, recovery rehearsal, stop trigger | [role] | [status / link] |
 | Communication | Notice and escalation route | [role] | [status / link] |
 
-- Exceptions: [defect ID / impact / workaround / owner / due / authorized acceptance].
+- Representative business testers: [roles / test coverage / date]; QA facilitator: [role].
+- Evidence register: [test/build ID / record / reviewer / date].
+- Exceptions: [defect ID / severity / impact / workaround / owner / due / authorized acceptance].
 - Go/no-go: [decision / authority / date / record].
 - Rollback sequence: [owner / last known good / data reconciliation / stop criteria].
 - Smoke window: [critical paths / expected behavior / owner / time limit].
@@ -52,7 +54,7 @@ REL-01, fictional build 1.0.0. Baseline D20; forecast and actual D22 after I-01.
 | D-02 exception intake | UAT-13–20 | Blocked invalid data or routed exception | 8/8 pass D19 |
 | D-03 operations | HO-01 | Access, SOP, backup walkthrough | Passed D21 |
 
-QA Lead records 20/20 pass, zero critical defects; Ops Lead accepts UAT D19. Tech Lead records control checks and recovery rehearsal. Support Lead confirms queue and backup access D21. Sponsor authorizes go D22 after mandatory gates pass. Rollback trigger: lost/duplicate valid order, critical privacy issue or failed essential smoke path. Stop intake, notify Sponsor/Ops Lead, restore tested manual route, quarantine/reconcile affected IDs before replay; Tech Lead owns recovery, Ops Lead verifies reconciliation. Never blindly replay. D22 smoke: valid order produces one record, invalid input routes exception, support sees queue; all pass in this example. Ops Lead accepts handoff; Support Lead monitors first five working days. Benefits measured D42, not inferred from UAT.
+Representative Order Coordinator and Backup Coordinator execute the business scenarios with QA Lead facilitating and recording 20/20 pass (UAT-01–20). Ops Lead accepts UAT D19 in REL-01. Critical = threatens mandatory control or reliable order handling (no-go); major = material function impaired (resolve or obtain authorized permitted disposition); minor = limited impact with agreed follow-up. Zero critical defects remain. Tech Lead records control checks and recovery rehearsal. Support Lead confirms queue and backup access D21. Sponsor authorizes go D22 after mandatory gates pass. Rollback trigger: lost/duplicate valid order, critical privacy issue or failed essential smoke path. Stop intake, notify Sponsor/Ops Lead, restore tested manual route, quarantine/reconcile affected IDs before replay; Tech Lead owns recovery, Ops Lead verifies reconciliation. Never blindly replay. D22 smoke: valid order produces one record, invalid input routes exception, support sees queue; all pass in this example. Ops Lead accepts handoff; Support Lead monitors first five working days. Benefits measured D42, not inferred from UAT.
 
 ## Related tools
 

@@ -1,13 +1,13 @@
 # Milestone and dependency plan — baseline versus forecast
 
-**Toolkit version:** 1.1 · Edward John Felicia portfolio  
+**Toolkit version:** 1.2 · Edward John Felicia portfolio  
 **Purpose:** Expose schedule dependencies and distinguish original commitments from the current delivery forecast.
 
 Original working template and fictional teaching example. Adapt roles, thresholds, approval authority and controls to your organization and project risk. Not a certified standard, client record or claim of an actual project outcome.
 
 ## How to use
 
-Decompose work into deliverables with owners and testable exit conditions. Estimate with the people doing the work, including resource calendars, capacity and supplier lead time. Identify FS (finish-to-start), SS (start-to-start) or FF (finish-to-finish) dependencies and constraints. Use a scheduling tool for calculated float/critical path; row order alone does not prove it. Freeze the approved baseline. Update forecast and actuals weekly and after material changes; record the approving authority for any rebaseline.
+Decompose work into deliverables with owners and testable exit conditions. Estimate with the people doing the work, including resource calendars, capacity and supplier lead time. Identify FS (finish-to-start), SS (start-to-start) or FF (finish-to-finish) dependencies, lag in working days, and constraints. Use a scheduling tool for calculated float/critical path; row order alone does not prove it. Freeze the approved baseline. Update forecast and actuals weekly and after material changes; record the approving authority for any rebaseline.
 
 ## Blank working template
 
@@ -27,6 +27,10 @@ Decompose work into deliverables with owners and testable exit conditions. Estim
 | Milestone | Baseline finish | Forecast finish | Variance (working days) | Cause / RAID or CR | Recovery / owner / due |
 | --- | --- | --- | --- | --- | --- |
 | [ID] | [date] | [date] | [forecast minus baseline; positive = late] | [cause / ID] | [action / role / date] |
+
+| Work ID | Forecast start / finish | Actual start | Remaining duration | Dependency lag / constraint |
+| --- | --- | --- | --- | --- |
+| [ID] | [dates] | [date or not started] | [working days] | [type / lag / constraint] |
 
 - Capacity, external commitments and scheduling assumptions: [constraint / owner].
 - Critical/near-critical path and float: [tool calculation or documented assumption].
@@ -53,7 +57,7 @@ MP-01 v1.0, reporting at end D14. Sequential FS work packages, no planned gap; i
 | M-04 | D17 | D19 | +2d | I-01 approver unavailable D14–D15 | Ops Lead resumes D16; QA stages tests |
 | M-05 | D20 | D22 | +2d | M-04 dependency | PM informs Sponsor D14; preserve UAT |
 
-Sponsor acknowledges recovery forecast D22 (DEC-01) without changing D20 baseline. CR-01 extra reporting is deferred, so it is not the delay cause. Report +2 days rather than hiding variance. Check approver availability and remaining capacity at D16.
+Sponsor acknowledges recovery forecast D22 (DEC-01) without changing D20 baseline. CR-01 extra reporting is deferred, so it is not the delay cause. Report +2 days rather than hiding variance. At D14 M-04 has not started; remaining duration 4 working days, forecast start D16 and finish D19; M-05 forecasts D20–D22. All modeled dependency lags are zero. Check approver availability and remaining capacity at D16.
 
 ## Related tools
 

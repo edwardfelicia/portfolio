@@ -120,6 +120,22 @@ def check_browser(browser_type):
     page.keyboard.press("Enter")
     expect(page.locator("main")).to_be_focused()
     page.goto(BASE + "/pm-lab.html")
+    expect(page.locator("#lab-raid article")).to_have_count(3)
+    expect(page.locator("#lab-metrics")).to_contain_text("3 total RAID entries")
+    for scenario_name, forecast, estimate, variance, risk_count, raid_count in [
+        ("normal",30,9600,0,1,3),("delayed",36,11500,6,2,4),("recovery",32,10400,2,1,2)]:
+        page.locator("#scenario").select_option(scenario_name)
+        for decision in ["review","approve","defer","reject"]:
+            page.locator("#change-decision").select_option(decision)
+            days = 3 if decision == "approve" else 0
+            cost = 750 if decision == "approve" else 0
+            expect(page.locator("#lab-report")).to_contain_text("Original baseline: day 30; $10,000")
+            expect(page.locator("#lab-report")).to_contain_text(f"day {forecast+days} forecast vs day {30+days} current baseline; variance {variance} days")
+            expect(page.locator("#lab-report")).to_contain_text(f"${estimate+cost:,} forecast vs ${10000+cost:,} current baseline")
+            expect(page.locator("#lab-metrics")).to_contain_text(f"{raid_count} total RAID entries")
+            expect(page.locator("#lab-raid article")).to_have_count(raid_count)
+            expect(page.locator("#lab-metrics .impact-card").last.locator(".impact-v")).to_have_text(str(risk_count))
+    page.locator("#change-decision").select_option("review")
     page.locator("#scenario").select_option("delayed")
     expect(page.locator("#lab-metrics")).to_contain_text("At risk")
     expect(page.locator("#lab-report")).to_contain_text("day 36")
@@ -134,23 +150,46 @@ def check_browser(browser_type):
     expect(page.locator("#change-decision")).to_have_value("review")
     page.goto(BASE + "/evidence.html")
     links = page.locator("#evidence-grid a[download][href^='templates/']")
-    expect(links).to_have_count(8)
-    for link in links.all():
-        path = link.get_attribute("href")
-        with page.expect_download() as download_info:
+    expect(links).to_have_count(16)
+    paths = links.evaluate_all("els => els.map(a => a.getAttribute('href'))")
+    for path in paths:
+        # Treat each download as a fresh visitor action; Chromium limits bursts
+        # of repeated automatic downloads in a single document.
+        print("Checking download", path, flush=True)
+        download_page = context.new_page()
+        download_page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
+        download_page.route("https://fonts.gstatic.com/**", lambda route: route.abort())
+        download_page.goto(BASE + "/evidence.html", wait_until="load")
+        link = download_page.locator(f'a[download][href="{path}"]')
+        expected_name = link.get_attribute("download") or path.split("/")[-1]
+        with download_page.expect_download() as download_info:
             link.click()
         download = download_info.value
-        assert download.suggested_filename == path.split("/")[-1], path
+        assert download.suggested_filename == expected_name, path
         assert download.failure() is None, path
         with open(download.path(), encoding="utf-8") as artifact:
             content = artifact.read()
-        assert "## Blank working template" in content and "## Worked example" in content, path
+        assert "## Blank working template" in content, path
+        assert ("## Worked example" in content) == ("/blank/" not in path), path
+        download_page.close()
+    sample = page.request.get(BASE + "/sample-status-report.pdf")
+    assert sample.ok and sample.body().startswith(b"%PDF-")
+    with page.expect_download() as blank_info:
+        page.locator("a[download][href='samples/status-report-blank.md']").click()
+    assert blank_info.value.suggested_filename == "status-report-blank.md"
+    assert blank_info.value.failure() is None
     page.locator("#evidence-filter").select_option("public")
     expect(page.locator(".evidence-item:visible")).to_have_count(2)
     page.locator("#evidence-search").fill("zz-no-match")
     expect(page.locator("#evidence-empty")).to_be_visible()
     layout(page, "evidence filter")
     page.goto(BASE + "/authority.html")
+    for state,ontrack,critical,variance in [("baseline","2 / 3","1","+5%"),("supplier","1 / 3","3","+15%"),("recovery","2 / 3","1","+8.8%")]:
+        page.locator("#command-scenario").select_option(state)
+        expect(page.locator("#cmd-ontrack")).to_have_text(ontrack)
+        expect(page.locator("#cmd-critical")).to_have_text(critical)
+        expect(page.locator("#cmd-variance")).to_have_text(variance)
+        expect(page.locator("#command-decision")).to_contain_text("Reporting D")
     page.locator("#command-scenario").select_option("supplier")
     expect(page.locator("#cmd-ontrack")).to_have_text("1 / 3")
     expect(page.locator("#cmd-critical")).to_have_text("3")
@@ -174,10 +213,15 @@ def check_browser(browser_type):
     page.locator("#ask-query").fill("zzunknown")
     page.locator("#ask-form button").click()
     expect(page.locator("#ask-answer")).to_contain_text("No supported answer")
+    page.locator("#ask-query").fill("supply chain")
+    page.locator("#ask-form button").click()
+    expect(page.locator("#ask-answer")).to_contain_text("custom-order")
+    page.locator("#counter-details summary").click()
     expect(page.locator("#analytics-status")).to_contain_text("disabled")
     page.locator("#analytics-enable").click()
     expect(page.locator("#analytics-status")).to_contain_text("enabled")
     page.reload()
+    page.locator("#counter-details summary").click()
     expect(page.locator("#metric-visits")).to_have_text("1")
     page.locator("#analytics-clear").click()
     expect(page.locator("#metric-visits")).to_have_text("0")

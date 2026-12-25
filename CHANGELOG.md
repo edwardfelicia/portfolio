@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 3.2.2 - curation, demonstrations and practical resources
+
+- Compact professional timeline and founder/manufacturing history, direct role proof and discussion routes, qualified evidence labels and an existing recommendation excerpt near recruiter outcomes.
+- Distinguish local topic search from human contact; optional local counters are collapsed. Explain baseline/forecast and RAID semantics; test all 12 project/change states and all executive scenarios.
+- Toolkit v1.2 adds eight separate blank working copies, clearer decision and UAT controls, measurable hypercare exit and a consistent two-page fictional status report with a blank report.
+- Keep 13 pages and stable original downloads. External profile, permission, license, native Office-format, peer and physical-device checks remain separate.
+
 ## 3.2.1 - résumé and proof reconciliation
 
 - Two-page text-selectable résumé with clickable contact and case-study links, aligned to the current headline and career chronology.

@@ -45,3 +45,7 @@ Maintain the private audit tracker as the source of implementation and acceptanc
 ## Résumé and public profile alignment
 
 Use the latest owner-approved master résumé as the source for dates and roles. Review draft copy and actual PDF rendering, selectable text, hyperlink annotations and public-safe disclosure before publication. Keep the portfolio résumé filename stable. Do not change other public profiles without their own preview and appropriate approval. Record actual signed-out destination checks separately from link annotation tests.
+
+## 26 December 2026 content review
+
+Review career dates, qualifications and claim evidence with the owner at material changes and at least quarterly. Distinguish source-visible functionality, personal product work, reported professional outcomes and fictional examples. Do not publish client internals, unsupported metrics or endorsements. Keep the native audit tracker and owner acceptance separate from release notes. Public generic templates have blank and example copies; any new distribution license and alternate Office format require owner direction. Record external signed-out checks, test device/browser, actual URL and issue, not just source link presence.

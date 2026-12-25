@@ -1,6 +1,6 @@
 # Project charter — authorize the work
 
-**Toolkit version:** 1.1 · Edward John Felicia portfolio  
+**Toolkit version:** 1.2 · Edward John Felicia portfolio  
 **Purpose:** Turn a business problem into a bounded, sponsor-authorized project with measurable outcomes.
 
 Original working template and fictional teaching example. Adapt roles, thresholds, approval authority and controls to your organization and project risk. Not a certified standard, client record or claim of an actual project outcome.
@@ -37,7 +37,9 @@ Draft with the sponsor, PM, delivery leads and receiving process owner before co
 - Explicit exclusions: [out of scope].
 - Dependencies, assumptions and constraints: [RAID IDs].
 - Delivery approach and gates: [predictive / adaptive / hybrid / checkpoints].
-- Budget ceiling, capacity and schedule baseline: [amount / roles / due date].
+- Budget ceiling, approved funding source, capacity and schedule baseline: [amount / funding approval / roles / due date].
+- Benefit attribution and measurement validation: [assumptions / comparison method / benefits owner approval].
+- Key checkpoints: [deliverable ID / planned date / accountable owner / evidence].
 - Non-negotiable controls: [security, privacy, safety, contracts as applicable].
 - PM delegated authority / escalation triggers: [tolerances / decision owner].
 - Benefits review: [owner / date / data source].
@@ -61,7 +63,7 @@ CH-01 v1.0, approved D1. Sponsor: Sponsor; delivery owner: PM; benefits owner: O
 | D-02 | Intake workflow | 20/20 representative valid/exception UAT scenarios pass | Ops Lead |
 | D-03 | SOP and handoff | Backup trained; access and live smoke verified | Ops Lead |
 
-In scope: pilot intake, validation, exception routing and handoff. Out: analytics dashboard, full ERP replacement and expansion beyond pilot group. Hybrid approach: approved field map, iterative build, gated UAT/release. Baseline release D20; budget ceiling $12,000. PM may resequence within authorized boundaries, but escalates a forecast release miss, spending ceiling breach or critical control concern immediately to Sponsor. D3 access and D6 field map are required inputs. Sponsor authorizes CH-01 D1. Ops Lead measures benefits D42. Separate business acceptance and release decisions are required.
+In scope: pilot intake, validation, exception routing and handoff. Out: analytics dashboard, full ERP replacement and expansion beyond pilot group. Hybrid approach: approved field map, iterative build, gated UAT/release. Baseline release D20; budget ceiling $12,000. PM may resequence within authorized boundaries, but escalates a forecast release miss, spending ceiling breach or critical control concern immediately to Sponsor. D3 access and D6 field map are required inputs. Sponsor authorizes CH-01 D1 and the illustrative pilot funding ceiling. Ops Lead validates the comparable-order measurement method and measures benefits D42. Check comparability and other changes before attributing a timing difference to the pilot. Separate business acceptance and release decisions are required.
 
 ## Related tools
 
