@@ -34,3 +34,38 @@ jobs:
         env:
           BROWSERS: ${{ matrix.browser }}
         run: python tests/responsive.py
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/static_checks.py
+  accessibility-and-performance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.52.0
+      - run: python -m playwright install --with-deps chromium
+      - run: npm install --prefix /tmp/portfolio-qa --no-audit --no-fund --ignore-scripts axe-core@4.10.3
+      - name: Start static preview
+        run: |
+          python -m http.server 8000 > /tmp/portfolio-server.log 2>&1 &
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8000/index.html > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Accessibility and local diagnostics
+        run: python tests/quality.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-quality-report
+          path: quality-report.json
+          if-no-files-found: warn

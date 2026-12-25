@@ -1,0 +1,84 @@
+"""Check public HTML assets, fragments, metadata and local size budgets."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://edwardfelicia.github.io/portfolio/"
+PAGES = sorted(p for p in ROOT.rglob("*.html") if not any(x.startswith(".") for x in p.relative_to(ROOT).parts))
+ERRORS = []
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = set()
+        self.refs = []
+        self.canonical = None
+        self.h1 = self.h2 = self.main = 0
+        self.title = self.desc = self.viewport = False
+        self.errors = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            if a["id"] in self.ids: self.errors.append("duplicate id " + a["id"])
+            self.ids.add(a["id"])
+        if tag == "h1": self.h1 += 1
+        if tag == "h2": self.h2 += 1
+        if tag == "main": self.main += 1
+        if tag == "title": self.title = True
+        if tag == "meta" and a.get("name") == "description": self.desc = bool(a.get("content"))
+        if tag == "meta" and a.get("name") == "viewport": self.viewport = bool(a.get("content"))
+        if tag == "link" and a.get("rel") == "canonical": self.canonical = a.get("href")
+        if tag == "img" and "alt" not in a: self.errors.append("image missing alt: " + str(a.get("src")))
+        for key in ("href", "src"):
+            if a.get(key): self.refs.append(a[key])
+    handle_startendtag = handle_starttag
+
+docs = {}
+for p in PAGES:
+    doc = Page()
+    doc.feed(p.read_text(encoding="utf-8"))
+    docs[p.resolve()] = doc
+    rel = p.relative_to(ROOT).as_posix()
+    expected = BASE if rel == "index.html" else BASE + rel
+    if doc.canonical != expected: ERRORS.append((rel, "canonical", doc.canonical, expected))
+    if not (doc.main == doc.h1 == 1 and doc.h2 >= 1 and doc.title and doc.desc and doc.viewport):
+        ERRORS.append((rel, "missing main/heading/metadata"))
+    ERRORS.extend((rel, e) for e in doc.errors)
+    if p.stat().st_size > 96 * 1024: ERRORS.append((rel, "HTML exceeds 96 KiB budget"))
+
+references = 0
+for p, doc in docs.items():
+    assets = set()
+    for ref in doc.refs:
+        u = urlsplit(ref)
+        if u.scheme or u.netloc: continue
+        references += 1
+        if u.path.startswith("/"):
+            ERRORS.append((str(p.relative_to(ROOT)), "avoid absolute path on project Pages", ref))
+            continue
+        target = (p.parent / unquote(u.path)).resolve() if u.path else p
+        if target.is_dir(): target = target / "index.html"
+        if not target.is_relative_to(ROOT) or not target.is_file():
+            ERRORS.append((str(p.relative_to(ROOT)), "missing local resource", ref))
+            continue
+        if u.fragment and target in docs and unquote(u.fragment) not in docs[target].ids:
+            ERRORS.append((str(p.relative_to(ROOT)), "missing anchor", ref))
+        if target.suffix.lower() in (".css", ".js", ".jpg", ".jpeg", ".png", ".svg", ".webp"):
+            assets.add(target)
+    size = p.stat().st_size + sum(a.stat().st_size for a in assets)
+    if size > 1024 * 1024: ERRORS.append((str(p.relative_to(ROOT)), "local initial asset budget exceeded", size))
+
+ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+actual = [e.text for e in ET.parse(ROOT / "sitemap.xml").findall(".//s:loc", ns)]
+expected = {doc.canonical for doc in docs.values()}
+if len(actual) != len(set(actual)) or set(actual) != expected:
+    ERRORS.append(("sitemap", "coverage mismatch", sorted(expected-set(actual)), sorted(set(actual)-expected)))
+if (ROOT / "site.css").stat().st_size > 64 * 1024: ERRORS.append(("site.css", "64 KiB budget"))
+for p in ROOT.glob("*.js"):
+    if p.stat().st_size > 40 * 1024: ERRORS.append((p.name, "40 KiB per-script budget"))
+assert (ROOT / "VERSION").read_text().strip() == "1.0.0"
+for error in ERRORS: print("FAIL", error)
+assert not ERRORS, f"{len(ERRORS)} static check failures"
+print(f"PASS: {len(docs)} HTML pages, {references} local references, sitemap and resource budgets")

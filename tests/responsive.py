@@ -3,7 +3,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("PORTFOLIO_BASE", "http://127.0.0.1:8000")
-PAGES = ["/index.html", "/recruiter.html", "/pm-lab.html", "/evidence.html", "/delivery-system.html", "/case-studies/barcode-automation.html", "/case-studies/acpc-pimms-rescue.html",
+PAGES = ["/index.html", "/recruiter.html", "/pm-lab.html", "/evidence.html", "/delivery-system.html", "/case-studies/barcode-automation.html", "/release-notes.html", "/case-studies/acpc-pimms-rescue.html",
          "/case-studies/custom-order-pipeline.html",
          "/case-studies/ozarke-launch-system.html",
          "/case-studies/steward-product-delivery.html"]
@@ -84,6 +84,8 @@ def check_browser(browser_type):
     expect(page.locator("#lab-report")).to_contain_text("day 36")
     page.locator("#change-decision").select_option("approve")
     expect(page.locator("#lab-report")).to_contain_text("day 39")
+    expect(page.locator("#lab-gantt")).to_be_visible()
+    expect(page.locator("#lab-gantt .gantt-bar")).to_have_count(4)
     expect(page.locator("#lab-report")).to_contain_text("$10,750")
     layout(page, "PM lab delayed and approved")
     page.locator("#reset-lab").click()

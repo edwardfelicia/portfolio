@@ -462,3 +462,18 @@ button.btn.primary{background:var(--accent);color:var(--bg)}
 .method-steps a{display:inline-flex;align-items:center;min-height:44px}
 .cs-page .lab-records h3{font-size:16px;margin-bottom:6px}
 .cs-page .lab-records p{font-size:14px;margin:0}
+
+/* P5: contrast, explicit inline links, quality disclosure and timeline */
+[data-theme="light"] .cs-before .cs-col-h{color:#934629}
+.flag a,.bullets a,.lede a,.cs-more a,.cs-page p a,.evidence-note a,footer a{text-decoration:underline;text-underline-offset:3px}
+button.btn.ghost{background:var(--panel);color:var(--ink)}
+.gantt{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:6px}
+.gantt-grid{display:grid;gap:10px}
+.gantt-axis{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font:500 12px var(--mono);color:var(--ink-dim)}
+.gantt-row{display:grid;gap:5px}
+.gantt-row p{font-size:13px}
+.gantt-track{height:16px;position:relative;background:var(--bg);border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.gantt-bar{position:absolute;top:0;height:100%;background:var(--line);border:1px solid var(--accent-dim);border-radius:3px;overflow:hidden}
+.gantt-done{display:block;height:100%;background:var(--accent)}
+.release-list{margin-left:20px;color:var(--ink-dim)}
+.release-list li{padding:4px 0}
