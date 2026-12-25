@@ -190,6 +190,13 @@ def check_browser(browser_type):
     assert page.locator("#highlights").evaluate("(el) => Boolean(el.compareDocumentPosition(document.querySelector('#explore')) & Node.DOCUMENT_POSITION_FOLLOWING)")
     expect(page.locator(".executive-hero .hero-actions a[href='recruiter.html']")).to_be_visible()
     expect(page.locator(".executive-hero .hero-actions a[download]")).to_be_visible()
+    expect(page.locator(".executive-hero .hero-actions a[href='platform.html#capability']")).to_be_visible()
+    assert page.locator("#casestudy").evaluate("(el) => Boolean(el.compareDocumentPosition(document.querySelector('#work')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+    assert page.locator("#casestudy .case-card").last.get_attribute("href") == "case-studies/steward-product-delivery.html"
+    page.locator(".executive-hero .hero-actions a[href='platform.html#capability']").click()
+    expect(page.locator("#capability")).to_be_visible()
+    expect(page.locator("#capability a[href^='mailto:'][href*='subject=']")).to_be_visible()
+    page.goto(BASE + "/index.html")
     page.locator(".executive-hero .hero-actions a[href='recruiter.html']").click()
     expect(page.locator(".recruiter-actions a[download]")).to_be_visible()
     expect(page.locator(".recruiter-actions a[href^='mailto:']")).to_be_visible()

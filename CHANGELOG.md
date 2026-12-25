@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 3.2.0 — hiring-focused curation, first pass
+
+- Clarify professional role chronology, completed qualifications and evidence limits; avoid unverified active license, financial return and adoption statements in hiring-facing HTML.
+- Give recruiters and business owners direct entry points, prioritize professional case studies, simplify capability and principle language, and retain all routes and 13 pages.
+- Correct separate deliverable-template download links and add content/ordering regression checks.
+- Résumé PDF, independently verified career outcomes, external destination visibility, owner permissions and physical device review remain separate acceptance items.
+
 ## 3.1.1 — practical PM toolkit v1.1
 
 - Replaces eight starter checklists with reusable blank working documents, decision controls and a consistent fictional B2B order-intake example across project stages.
