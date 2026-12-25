@@ -37,3 +37,7 @@ Treat the 13-page feature scope as stable. Use `docs/FINAL-ACCEPTANCE.md` for re
 ## PM toolkit maintenance
 
 Review each template for content, example consistency and reference links after material changes. Keep blank working sections separate from fictional examples. Never represent example metrics as client outcomes or claim PMI/other certification. Run `python tests/template_checks.py` and download tests; independent peer review and project-specific governance remain manual. See `docs/TEMPLATE-REVIEW.md`.
+
+## Hiring-focused audit follow-up
+
+Maintain the private audit tracker as the source of implementation and acceptance status. Mark findings complete only after their actual acceptance criteria pass. Do not conflate HTML copy corrections, a passing CI run or the existence of a public implementation with validation of credentials, client outcomes, external profile visibility, PDF ATS behavior or permission to publish confidential records.

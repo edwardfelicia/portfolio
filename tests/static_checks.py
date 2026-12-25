@@ -81,6 +81,21 @@ for p in ROOT.glob("*.js"):
 version = (ROOT / "VERSION").read_text().strip()
 assert f"Portfolio v{version}" in (ROOT / "index.html").read_text(encoding="utf-8")
 assert f"Portfolio v{version}" in (ROOT / "release-notes.html").read_text(encoding="utf-8")
+# Content hygiene: narrow regression checks for reviewed source language.
+home = (ROOT / "index.html").read_text(encoding="utf-8")
+recruiter = (ROOT / "recruiter.html").read_text(encoding="utf-8")
+acpc = (ROOT / "case-studies/acpc-pimms-rescue.html").read_text(encoding="utf-8")
+steward = (ROOT / "case-studies/steward-product-delivery.html").read_text(encoding="utf-8")
+method = (ROOT / "delivery-system.html").read_text(encoding="utf-8")
+assert home.index('<section id="casestudy"') < home.index('<section id="work"') < home.index('<section id="built"')
+assert "Licensed Mechanical Engineer" not in home
+assert "350% ROI" not in home
+assert "In progress / planned (not earned)" not in home
+assert "7+ years" not in home and "7+ years" not in recruiter
+assert "Full Scrum:" not in acpc
+assert "People use it every day" not in steward
+assert 'href="templates/raci.md" download' in method
+assert 'href="templates/change-request.md" download' in method
 for error in ERRORS: print("FAIL", error)
 assert not ERRORS, f"{len(ERRORS)} static check failures"
 print(f"PASS: {len(docs)} HTML pages, {references} local references, sitemap and resource budgets")
