@@ -3,7 +3,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("PORTFOLIO_BASE", "http://127.0.0.1:8000")
-PAGES = ["/index.html", "/recruiter.html", "/case-studies/acpc-pimms-rescue.html",
+PAGES = ["/index.html", "/recruiter.html", "/pm-lab.html", "/evidence.html", "/case-studies/acpc-pimms-rescue.html",
          "/case-studies/custom-order-pipeline.html",
          "/case-studies/ozarke-launch-system.html",
          "/case-studies/steward-product-delivery.html"]
@@ -78,6 +78,23 @@ def check_browser(browser_type):
     expect(page.locator(".skip-link")).to_be_focused()
     page.keyboard.press("Enter")
     expect(page.locator("main")).to_be_focused()
+    page.goto(BASE + "/pm-lab.html")
+    page.locator("#scenario").select_option("delayed")
+    expect(page.locator("#lab-metrics")).to_contain_text("At risk")
+    expect(page.locator("#lab-report")).to_contain_text("day 36")
+    page.locator("#change-decision").select_option("approve")
+    expect(page.locator("#lab-report")).to_contain_text("day 39")
+    expect(page.locator("#lab-report")).to_contain_text("$10,750")
+    layout(page, "PM lab delayed and approved")
+    page.locator("#reset-lab").click()
+    expect(page.locator("#scenario")).to_have_value("normal")
+    expect(page.locator("#change-decision")).to_have_value("review")
+    page.goto(BASE + "/evidence.html")
+    page.locator("#evidence-filter").select_option("public")
+    expect(page.locator(".evidence-item:visible")).to_have_count(2)
+    page.locator("#evidence-search").fill("zz-no-match")
+    expect(page.locator("#evidence-empty")).to_be_visible()
+    layout(page, "evidence filter")
     assert not errors, errors
     context.close()
     context = browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 850})

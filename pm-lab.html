@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Lab | Edward John Felicia</title>
+<meta name="description" content="An interactive fictional project delivery simulation with risks, milestones, budget and change control.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PM Lab | Edward John Felicia">
+<meta property="og:description" content="An interactive fictional project delivery simulation with risks, milestones, budget and change control.">
+<meta property="og:url" content="https://edwardfelicia.github.io/portfolio/pm-lab.html">
+<link rel="canonical" href="https://edwardfelicia.github.io/portfolio/pm-lab.html">
+<meta property="og:image" content="https://edwardfelicia.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0e1116">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+</head>
+<body class="practice-page">
+<a class="skip-link" href="#main-content">Skip to content</a><div class="statusbar"><div class="wrap"><span class="status-text">Edward John Felicia · PM Lab</span><nav class="navlinks" id="siteNav" aria-label="Portfolio navigation"><a href="index.html">portfolio</a><a href="recruiter.html">recruiter</a><a href="pm-lab.html" aria-current="page">PM lab</a><a href="evidence.html">evidence</a><a href="index.html#contact">contact</a></nav><button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteNav" aria-expanded="false" hidden>Menu</button><button type="button" class="theme-toggle" id="themeToggle" hidden>Theme</button></div></div>
+<main id="main-content" tabindex="-1">
+<header><div class="wrap"><p class="eyebrow">Interactive demonstration · fictional project</p><h1>PM Lab</h1><p class="role">Explore the decisions behind a healthy delivery.</p><p class="lede">This sample website launch demonstrates how I connect project status, scope, dependencies, quality, risk and stakeholder communication. All names, dates relative to kickoff, budgets and metrics are illustrative; no client data is used.</p><noscript><p class="evidence-note">The interactive controls require JavaScript. The sample plan and governance principles below remain available.</p></noscript></div></header>
+<section id="lab"><div class="wrap"><div class="sec-head"><h2 class="sec-title">Project control room</h2><span class="sec-rule"></span></div>
+<div id="lab-controls" class="lab-control" hidden><label for="scenario">Scenario</label><select id="scenario"><option value="normal">On track</option><option value="delayed">At risk</option><option value="recovery">Recovery</option></select><button type="button" class="btn ghost" id="reset-lab">Reset demo</button></div>
+<div class="impact-grid" id="lab-metrics" aria-live="polite"><article class="impact-card"><p class="impact-k">Milestones</p><p class="impact-v">56%</p><p>Average completion across four equally weighted stages.</p></article><article class="impact-card"><p class="impact-k">Schedule</p><p class="impact-v impact-qual">On track</p><p>Illustrative baseline: day 30.</p></article><article class="impact-card"><p class="impact-k">Budget</p><p class="impact-v">$6,000</p><p>Spent of $10,000 baseline.</p></article><article class="impact-card"><p class="impact-k">Open risks</p><p class="impact-v">2</p><p>One dependency and one QA risk.</p></article></div>
+<div class="lab-block"><h3>Milestones &amp; timeline</h3><p class="evidence-note">Day numbers are relative to kickoff. Progress is the simple average of the four stages, not earned value.</p><div id="lab-timeline" class="lab-timeline"><article><h4>Discovery &amp; scope</h4><p>Days 1–5 · 100%</p></article><article><h4>Design approval</h4><p>Days 6–10 · 100%</p></article><article><h4>Development</h4><p>Days 11–22 · 25%</p></article><article><h4>QA &amp; UAT</h4><p>Days 23–30 · 0%</p></article></div></div>
+<div class="lab-block"><h3>Delivery board</h3><div id="lab-board" class="lab-board"><div><h4>Done</h4><p>Discovery, design</p></div><div><h4>In progress</h4><p>Development</p></div><div><h4>To do</h4><p>QA and UAT</p></div></div></div>
+<div class="lab-block"><h3>RAID register</h3><p class="evidence-note">Risks, assumptions, issues and dependencies are tracked with an owner and next action.</p><div id="lab-raid" class="lab-records"><article><h4>Risk · QA readiness</h4><p>QA lead · prepare test coverage before build completion.</p></article><article><h4>Risk · API availability</h4><p>Tech lead · confirm integration access.</p></article></div></div>
+<div class="lab-block"><h3>Stakeholder communication</h3><div id="lab-stakeholders" class="lab-records"><article><h4>Project sponsor</h4><p>Weekly executive update and decisions.</p></article><article><h4>Delivery team</h4><p>Daily blockers and milestones.</p></article><article><h4>Client approver</h4><p>Design and UAT approval gates.</p></article></div></div>
+<div class="lab-block"><h3>Change request CR-01</h3><p>Additional reporting feature: estimated +3 working days and +$750 if approved. The illustrative impact assumes sequential delivery and no offsetting trade-off.</p><div id="change-controls" class="lab-control" hidden><label for="change-decision">Decision</label><select id="change-decision"><option value="review">Assess / pending approval</option><option value="approve">Approve &amp; rebaseline</option><option value="defer">Defer to next release</option><option value="reject">Reject / out of scope</option></select></div><p id="change-result" class="lab-decision">Pending approval. Maintain the baseline until the sponsor decides.</p></div>
+<div class="lab-block"><h3>Recommended PM action</h3><p id="lab-action">Maintain the delivery cadence, confirm dependencies and prepare UAT.</p><h3 class="lab-spaced">Executive update</h3><pre id="lab-report" class="report-output" tabindex="0">Illustrative project — on track. Continue planned delivery, monitor dependencies and prepare UAT.</pre><div class="cta-row" id="report-controls" hidden><button type="button" class="btn primary" id="download-report">Download sample update (.txt)</button><button type="button" class="btn ghost" id="copy-report">Copy update</button><span id="copy-status" role="status"></span></div></div>
+</div></section><section><div class="wrap"><h2 class="sec-title">From demo to practice</h2><p class="recruiter-spaced">Explore templates and real public project references in the Evidence Center.</p><div class="cta-row"><a class="btn primary" href="evidence.html">Evidence Center →</a><a class="btn ghost" href="index.html#casestudy">Case studies</a></div></div></section></main><footer><div class="wrap">Edward John Felicia · <a href="index.html">Full portfolio</a></div></footer><script src="site.js" defer></script><script src="motion.js" defer></script><script src="pm-lab.js" defer></script></body></html>
