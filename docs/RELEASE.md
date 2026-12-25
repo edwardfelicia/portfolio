@@ -1,7 +1,7 @@
 # Portfolio release & rollback procedure
 
 ## Release sequence
-1. P1 → P2 → P3 → P4 → P5. Each stacked PR is reviewed and tested against its base. Merge only when QA passes; retarget dependent PR to main if needed, and re-run against final base. Use merge commits to preserve ancestry until stacked branches are integrated.
+1. V1 (P1–P5) → V2 (P6–P10) → V3 (P11–P15). Each stacked PR is reviewed and tested against its base. Merge only when QA passes; retarget dependent PR to main if needed, and re-run against final base. Use merge commits to preserve ancestry until stacked branches are integrated.
 2. Keep production deploys limited to main. Do not force-push main or bypass failed checks.
 3. Verify the merged SHA in GitHub Pages deployment history and confirm live site, every new page, assets and resume download. Do not report live deployment if the build is pending or failed.
 4. Manually verify the physical Fold7 folded/unfolded, landscape, Chrome and Samsung Internet, text scaling, both themes and keyboard/screen reader. Check narrow phones and desktop. Automated viewport emulation is not physical-device certification.
@@ -19,3 +19,9 @@ Identify last good main SHA and affected merge commit. Revert the specific merge
 
 ## Ownership and follow-up
 Owner: portfolio maintainer. External links, résumé content, credential status, career claims and device testing must be confirmed by the owner. No client materials are exposed without approval.
+
+## Recurring maintenance
+- Weekly: scheduled GitHub Actions checks for static links, responsive layouts and automated accessibility. Review workflow failures and confirm live Pages availability separately.
+- Monthly: confirm career claims, credentials, public source links and résumé freshness; update only with owner-approved evidence.
+- Quarterly: review case-study usefulness, publish an approved insight and check real-device behavior.
+- Engagement: local counters are opt-in and browser-only; no central dashboard, personal tracking, generative AI endpoint or booking provider is connected. Configure an approved provider separately if needed; do not embed secrets in static assets.
