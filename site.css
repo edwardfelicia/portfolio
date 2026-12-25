@@ -451,3 +451,14 @@ button.btn{font-family:var(--mono);cursor:pointer}
 button.btn.primary{background:var(--accent);color:var(--bg)}
 [data-theme="light"] button.btn.primary{color:white}
 @media(max-width:600px){.lab-control{align-items:stretch;flex-direction:column}.lab-control input,.lab-control select{width:100%}.lab-block{padding:14px}}
+
+/* P4: practical governance and automation case study */
+.operational-case{margin-top:16px}
+.method-steps{list-style:none;display:grid;gap:12px}
+.method-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.method-number{font:600 16px var(--mono);color:var(--accent);align-self:start}
+.method-steps h3{font-size:18px;margin-bottom:6px}
+.method-steps p{color:var(--ink-dim);font-size:15px;margin-bottom:10px}
+.method-steps a{display:inline-flex;align-items:center;min-height:44px}
+.cs-page .lab-records h3{font-size:16px;margin-bottom:6px}
+.cs-page .lab-records p{font-size:14px;margin:0}
