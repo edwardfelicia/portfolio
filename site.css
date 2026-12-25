@@ -453,7 +453,6 @@ button.btn.primary{background:var(--accent);color:var(--bg)}
 @media(max-width:600px){.lab-control{align-items:stretch;flex-direction:column}.lab-control input,.lab-control select{width:100%}.lab-block{padding:14px}}
 
 /* P4: practical governance and automation case study */
-.operational-case{margin-top:16px}
 .method-steps{list-style:none;display:grid;gap:12px}
 .method-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .method-number{font:600 16px var(--mono);color:var(--accent);align-self:start}
@@ -477,3 +476,73 @@ button.btn.ghost{background:var(--panel);color:var(--ink)}
 .gantt-done{display:block;height:100%;background:var(--accent)}
 .release-list{margin-left:20px;color:var(--ink-dim)}
 .release-list li{padding:4px 0}
+
+/* v3.0.1 — consistent site navigation and balanced cards */
+.statusbar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 12px}
+.statusbar .brand-link{grid-column:1;grid-row:1;display:flex;align-items:center;min-width:0;min-height:44px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.statusbar .brand-link:hover{color:var(--accent)}
+.statusbar .navlinks{grid-column:2;grid-row:1;display:flex;flex-wrap:nowrap;gap:8px}
+.statusbar .navlinks a{white-space:nowrap}
+.statusbar .navlinks a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.statusbar .theme-toggle{grid-column:3;grid-row:1;white-space:nowrap;justify-self:end;align-self:center}
+.statusbar .menu-toggle{grid-column:2;grid-row:1;white-space:nowrap;justify-self:end}
+.statusbar .nav-pill{display:none}
+.page-trail{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;font:400 12px/1.5 var(--mono);color:var(--ink-dim);margin-bottom:16px}
+.page-trail a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.page-trail span[aria-current]{color:var(--ink-dim);min-width:0}
+.page-jumps-wrap{padding-block:12px}
+.page-jumps{border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.page-jumps summary{cursor:pointer;color:var(--ink);font:500 13px/1.5 var(--mono);padding:13px 16px;min-height:44px}
+.section-nav{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 16px 12px}
+.section-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font:400 12.5px var(--mono);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;max-width:100%}
+.explore-section{padding-block:32px}
+.explore-section .sec-head{margin-bottom:16px}
+.explore-section .sec-intro{margin-bottom:20px}
+.explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
+.explore-group{min-width:0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.explore-group h3{font-size:17px;font-weight:600}
+.explore-sub{font:400 12px/1.5 var(--mono);color:var(--ink-dim);margin-bottom:8px}
+.explore-group ol{list-style:none}
+.explore-group li+li{border-top:1px solid var(--line)}
+.directory-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:8px;min-height:44px;padding:12px 2px}
+.directory-link strong{font-size:15px;line-height:1.4;display:block;color:var(--ink)}
+.directory-link:hover strong,.directory-featured strong{color:var(--accent)}
+.directory-number,.directory-arrow{font:500 12px/1.8 var(--mono);color:var(--accent)}
+.directory-desc{display:block;font-size:13px;line-height:1.45;color:var(--ink-dim);margin-top:4px}
+.directory-link[aria-current="page"] strong::after{content:" · here";font-size:11px;color:var(--ink-dim);font-weight:400}
+.journey-wrap{margin-bottom:24px}
+.journey{padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-align:left}
+.journey-location{font:500 12px/1.5 var(--mono);color:var(--ink-dim);margin-bottom:12px}
+.journey-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.journey-controls>a,.journey-start{min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;color:var(--ink);overflow-wrap:anywhere;text-decoration:none}
+.journey-controls>a:hover{border-color:var(--accent);color:var(--accent)}
+.journey-controls strong{font:500 14px/1.4 var(--sans)}
+.journey-label,.journey-start{font:400 11px/1.5 var(--mono);color:var(--ink-dim)}
+.journey-directory{color:var(--accent)!important;text-align:center;font:500 12px/1.4 var(--mono)}
+.journey-next{text-align:right}
+#casestudy .case-grid{display:flex;flex-wrap:wrap;gap:16px}
+#casestudy .case-grid>.case-card{flex:1 1 260px;min-width:0;max-width:100%}
+#contact .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:transparent;border:0}
+#contact .contact-cell{min-width:0;border:1px solid var(--line);border-radius:6px}
+#contact .contact-cell .v{overflow-wrap:anywhere;word-break:normal}
+#contact .contact-availability{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:14px 24px}
+#contact .contact-availability .k{margin:0}
+#contact .contact-availability:hover{background:var(--panel)}
+#contact .contact-availability:hover .v{color:var(--ink)}
+@media(max-width:1039px){
+  .statusbar .wrap{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+  .statusbar .navlinks{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .statusbar .navlinks a{white-space:normal}
+  .statusbar.nav-enhanced:not(.nav-open) .navlinks{display:none}
+}
+@media(max-width:600px){
+  #contact .contact-grid{grid-template-columns:minmax(0,1fr)}
+  #contact .contact-availability{padding:14px 18px}
+  .explore-grid{grid-template-columns:minmax(0,1fr)}
+  .journey-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .journey-directory{grid-column:1/-1;grid-row:2}
+  .journey-next{grid-column:2;grid-row:1}
+  .journey-controls>a,.journey-start{padding:9px}
+}
+@media(max-width:360px){.statusbar .navlinks{grid-template-columns:minmax(0,1fr)}}
+@media print{.page-trail,.page-jumps-wrap,.journey-wrap{display:none!important}}

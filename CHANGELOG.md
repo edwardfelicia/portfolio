@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 3.0.1 — navigation and layout polish
+
+- Consistent top-row header, compact navigation, and one-click access to the grouped directory of all 13 pages.
+- Numbered page tour, breadcrumbs and local section links; no pages removed or added.
+- All five case studies in one flexible grid; full-width availability and balanced contact cards.
+- Browser regression tests cover row filling, header alignment and page-to-page traversal.
+
 ## 3.0.0 — professional platform
 
 - P11: printable capability statement, role-specific case filters and recruiter discussion prompts.

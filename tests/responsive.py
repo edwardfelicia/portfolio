@@ -20,6 +20,36 @@ def layout(page, label):
     assert page.locator("h1").count() == 1, label
     assert page.locator("h2").count() > 0, label
 
+def header_alignment(page, label):
+    r = page.evaluate("""() => {
+        const box = el => {const b = el.getBoundingClientRect(); return {x:b.x,y:b.y,w:b.width,h:b.height,cy:b.y+b.height/2};};
+        const brand=box(document.querySelector('.brand-link'));
+        const theme=box(document.querySelector('#themeToggle'));
+        const menu=box(document.querySelector('#menuToggle'));
+        const nav=box(document.querySelector('#siteNav'));
+        return {brand,theme,menu,nav,viewport:document.documentElement.clientWidth};
+    }""")
+    assert abs(r["brand"]["cy"] - r["theme"]["cy"]) <= 2, (label, "theme on second row", r)
+    assert r["theme"]["x"] + r["theme"]["w"] <= r["viewport"] + 1, (label, r)
+    if r["menu"]["w"] > 0:
+        assert abs(r["menu"]["cy"] - r["theme"]["cy"]) <= 2, (label, "menu alignment", r)
+    else:
+        assert abs(r["nav"]["cy"] - r["theme"]["cy"]) <= 2, (label, "desktop nav alignment", r)
+
+def full_rows(page, selector, expected, label):
+    rows = page.locator(selector).evaluate("""el => {
+        const bounds=el.getBoundingClientRect();
+        const rects=Array.from(el.children).map(c=>c.getBoundingClientRect());
+        const rows=[];
+        for (const r of rects) {
+            let row=rows.find(x=>Math.abs(x.y-r.y)<2);
+            if(!row){row={y:r.y,left:r.left,right:r.right,count:0};rows.push(row);}
+            row.left=Math.min(row.left,r.left);row.right=Math.max(row.right,r.right);row.count++;
+        }
+        return {counts:rows.map(r=>r.count),filled:rows.every(r=>Math.abs(r.left-bounds.left)<2&&Math.abs(r.right-bounds.right)<2)};
+    }""")
+    assert rows["counts"] == expected and rows["filled"], (label, selector, rows)
+
 def check_browser(browser_type):
     browser = browser_type.launch()
     context = browser.new_context(viewport={"width": 320, "height": 850}, reduced_motion="reduce")
@@ -37,6 +67,7 @@ def check_browser(browser_type):
             for width in WIDTHS:
                 page.set_viewport_size({"width": width, "height": 850})
                 layout(page, (browser_type.name, path, theme, width))
+                header_alignment(page, (browser_type.name, path, theme, width))
                 menu = page.locator("#menuToggle")
                 if width < 1040:
                     expect(menu).to_be_visible()
@@ -55,8 +86,18 @@ def check_browser(browser_type):
     page.set_viewport_size({"width": 411, "height": 850})
     page.goto(BASE + "/index.html", wait_until="load")
     page.locator("#menuToggle").click()
-    page.locator("#siteNav a[href='#approach']").click()
+    page.locator("#siteNav a[href='#explore']").click()
     expect(page.locator("#menuToggle")).to_have_attribute("aria-expanded", "false")
+    expect(page.locator("#page-directory .directory-link")).to_have_count(13)
+    expect(page.locator("#casestudy .case-grid")).to_have_count(1)
+    expect(page.locator("#casestudy .case-card")).to_have_count(5)
+    for width, cases, contacts in [(320,[1,1,1,1,1],[1,1,1,1,1]),(411,[1,1,1,1,1],[1,1,1,1,1]),(749,[2,2,1],[2,2,1]),(1024,[3,2],[2,2,1]),(1440,[3,2],[2,2,1])]:
+        page.set_viewport_size({"width":width,"height":850})
+        full_rows(page, "#casestudy .case-grid", cases, width)
+        full_rows(page, "#contact .contact-grid", contacts, width)
+    page.set_viewport_size({"width":411,"height":850})
+    page.locator("#page-jumps summary").click()
+    page.locator("#page-jumps a[href='#approach']").click()
     expect(page.locator("#fwPrev")).to_be_disabled()
     page.locator("#fwNext").click()
     assert page.locator("#fwHint").inner_text().startswith("Framework 2 of 3")
@@ -132,6 +173,23 @@ def check_browser(browser_type):
     layout(page, "platform interactive states")
     page.set_viewport_size({"width": 749, "height": 850})
     layout(page, "platform unfolded")
+    # Follow the numbered tour through all 13 pages, checking shared navigation.
+    page.goto(BASE + "/index.html")
+    directory = page.locator("#page-directory .directory-link").evaluate_all("els => els.map(a => a.getAttribute('href'))")
+    assert len(directory) == len(set(directory)) == len(PAGES), directory
+    assert {"/"+p for p in directory} == set(PAGES), directory
+    for i, target in enumerate(directory):
+        if i:
+            page.locator(".journey-next[rel='next']").click()
+        assert page.url.split("#")[0].endswith("/"+target), (i,target,page.url)
+        expect(page.locator(".journey-location")).to_contain_text(f"Page {i+1} of 13")
+        assert page.locator("#siteNav a").count() == 5
+        assert page.locator("#siteNav a").filter(has_text="All pages").count() == 1
+        if i:
+            assert page.locator(".journey-prev[rel='prev']").count() == 1
+            assert page.locator(".page-trail [aria-current='page']").count() == 1
+    page.locator(".journey-directory").click()
+    expect(page.locator("#page-directory .directory-link")).to_have_count(13)
     assert not errors, errors
     context.close()
     context = browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 850})
@@ -142,6 +200,7 @@ def check_browser(browser_type):
         page.goto(BASE + path, wait_until="load")
         layout(page, ("no JS", path))
         expect(page.locator("#siteNav")).to_be_visible()
+        expect(page.locator("#siteNav a").filter(has_text="All pages")).to_be_visible()
         expect(page.locator("main h1")).to_be_visible()
         if path == PAGES[0]:
             assert page.locator("#frameworks .slide:visible").count() == 3
