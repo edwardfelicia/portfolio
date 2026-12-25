@@ -25,3 +25,7 @@ Owner: portfolio maintainer. External links, résumé content, credential status
 - Monthly: confirm career claims, credentials, public source links and résumé freshness; update only with owner-approved evidence.
 - Quarterly: review case-study usefulness, publish an approved insight and check real-device behavior.
 - Engagement: local counters are opt-in and browser-only; no central dashboard, personal tracking, generative AI endpoint or booking provider is connected. Configure an approved provider separately if needed; do not embed secrets in static assets.
+
+## Navigation maintenance
+
+Keep the homepage `#page-directory` in sync with every public HTML page. All pages use the compact header, an all-pages directory link, and the ordered footer tour. Preserve existing URLs and local section anchors. Test the header/theme on a 320px viewport, Fold7 cover/inner widths and desktop; verify cards fill each row and use a full-width final contact availability cell.
