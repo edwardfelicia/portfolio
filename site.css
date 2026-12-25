@@ -607,3 +607,13 @@ button.btn.ghost{background:var(--panel);color:var(--ink)}
 /* Compact career history and direct evidence links. */
 .career-summary{padding:16px 0}.career-summary .entry-role{margin-bottom:8px}.career-summary p{color:var(--ink-dim);font-size:15px;line-height:1.65}.career-proof{margin-top:8px}.career-proof a,.role-proof{text-decoration:underline;text-underline-offset:3px;color:var(--accent)}.role-path-group{min-width:0;display:flex;flex-direction:column;gap:5px}.role-path-group .role-path{flex:1}.role-proof{min-height:44px;display:flex;align-items:center;padding-inline:8px;font-size:14px}.recruiter-quote{margin-top:20px}.recruiter-quote blockquote{font-size:16px}.platform-tools #counter-details summary{cursor:pointer;min-height:44px;color:var(--ink);font-weight:600}
 @media print{.platform-tools .lab-block{padding:0!important;background:white!important;border:0!important}.platform-tools p,.platform-tools h2,.platform-tools h3,.platform-tools li,.platform-tools a{color:#111!important}.platform-tools p,.platform-tools li{font-size:10.5pt!important;line-height:1.4!important}.platform-tools h3{font-size:12pt!important;margin:8pt 0 4pt!important}.platform-tools .sec-title{font-size:19pt!important}.platform-tools .platform-actions{display:none!important}}
+
+/* Contact options: avoid assuming that a desktop has a default mail handler. */
+.email-hint{font-size:13px;color:var(--ink-dim);line-height:1.5;margin:8px 0}
+.email-options{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px}
+.email-options a,.email-options button{min-height:44px;display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.email-options .email-copy[hidden]{display:none}
+.email-copy-status{flex-basis:100%;font-size:12px;color:var(--ink-dim)}
+.email-copy-status:empty{display:none}
+.contact-email .v a,.email-address a{color:var(--accent);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+#contact .contact-email:hover{background:var(--panel)}

@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## 3.2.3 - contact fallback and credential evidence
+
+- Owner reported that the canonical portfolio and hiring profile links open signed out; desktop native email did not launch. Add explicit Gmail browser, native mail app and copy-address options; route primary discussion links to the contact hub.
+- Record PMI certificate completion date, add owner-provided ClickUp verification URL, distinguish engineering education and examination history from active registration. No independent issuer verification implied.
+- Root-domain redirect requires a separate account-level Pages site; canonical project URL retained. Signed-out browser and issuer rechecks remain separate.
+
 ## 3.2.2 - curation, demonstrations and practical resources
 
 - Compact professional timeline and founder/manufacturing history, direct role proof and discussion routes, qualified evidence labels and an existing recommendation excerpt near recruiter outcomes.
