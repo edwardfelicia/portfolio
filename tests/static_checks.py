@@ -1,5 +1,6 @@
 """Check public HTML assets, fragments, metadata and local size budgets."""
 from html.parser import HTMLParser
+import re
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
@@ -122,8 +123,12 @@ for path in PAGES:
     assert '>Business owners</a>' in path.read_text(encoding="utf-8"), path
 resume = (ROOT / "Edward_Felicia_Resume.pdf").read_bytes()
 assert resume.startswith(b"%PDF-")
-assert resume.count(b"/Subtype /Link") >= 7
-for url in [b"mailto:edwardjohnfelicia@gmail.com", b"https://www.linkedin.com/in/edward-felicia", b"https://edwardfelicia.github.io/portfolio/"]:
+assert len(re.findall(rb"/Subtype\s*/Link\b", resume)) == 13
+for url in [b"mailto:edwardjohnfelicia@gmail.com", b"https://www.linkedin.com/in/edward-felicia", b"https://edwardfelicia.github.io/portfolio/",
+    b"https://www.linkedin.com/learning/certificates/e7ed7ed694c291868dca1e35ad1173f1a7624fd5a515f5b5f791c393607edc1c",
+    b"https://www.linkedin.com/learning/certificates/ca208e9d2611e527c1d3432ea64b40fa6312d06de795ddf9198528ec9e83644c",
+    b"https://www.credly.com/badges/9c57744e-c4bd-4206-accf-2ef4157ff8ab", b"https://www.credly.com/badges/f054a2f6-9955-48cc-a81d-baaef7a26086",
+    b"https://edwardfelicia.github.io/portfolio/credentials/pmi-basics-of-scrum.webp", b"https://verify.skilljar.com/c/jqcvxneruhhi"]:
     assert url in resume, url
 assert 'href="pm-lab.html"' in method
 assert "templates/" not in method
