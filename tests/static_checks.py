@@ -1,6 +1,7 @@
 """Check public HTML assets, fragments, metadata and local size budgets."""
 from html.parser import HTMLParser
 import re
+import struct
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
@@ -47,6 +48,25 @@ for p in PAGES:
     if not (doc.main == doc.h1 == 1 and doc.h2 >= 1 and doc.title and doc.desc and doc.viewport):
         ERRORS.append((rel, "missing main/heading/metadata"))
     ERRORS.extend((rel, e) for e in doc.errors)
+    source = p.read_text(encoding="utf-8")
+    meta = dict(re.findall(r'<meta property="(og:[^"]+)" content="([^"]*)">', source))
+    if meta.get("og:url") != expected or not meta.get("og:image:alt"):
+        ERRORS.append((rel,"invalid OG canonical or missing image alt"))
+    image_url = meta.get("og:image","")
+    if not image_url.startswith(BASE):
+        ERRORS.append((rel,"invalid OG image URL",image_url))
+    else:
+        image_path = ROOT / image_url[len(BASE):]
+        if not image_path.is_file():
+            ERRORS.append((rel,"missing OG image",image_url))
+        else:
+            data = image_path.read_bytes()
+            if data[:8] != b"\x89PNG\r\n\x1a\n":
+                ERRORS.append((rel,"non-PNG OG image"))
+            else:
+                w,h = struct.unpack(">II",data[16:24])
+                if (str(w),str(h)) != (meta.get("og:image:width"),meta.get("og:image:height")):
+                    ERRORS.append((rel,"OG size mismatch",w,h))
     if p.stat().st_size > 96 * 1024: ERRORS.append((rel, "HTML exceeds 96 KiB budget"))
 
 references = 0
@@ -91,7 +111,7 @@ method = (ROOT / "delivery-system.html").read_text(encoding="utf-8")
 assert home.index('<section id="casestudy"') < home.index('<section id="help"') < home.index('<section id="highlights"') < home.index('<section id="work"') < home.index('<section id="built"')
 assert 'Steward product delivery (personal)' in home
 assert 'class="case-brief"' in acpc
-assert 'Portfolio v3.4.1' in (ROOT / "platform.html").read_text(encoding="utf-8")
+assert f'Portfolio v{version}' in (ROOT / "platform.html").read_text(encoding="utf-8")
 assert "Licensed Mechanical Engineer" not in home
 assert "350% ROI" not in home
 assert "In progress / planned (not earned)" not in home
