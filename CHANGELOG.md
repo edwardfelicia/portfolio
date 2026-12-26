@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## 3.4.1 - audit curation
+
+- Standardize directory, breadcrumb and tour labels; mark the personal product consistently and move selected case proof immediately after the homepage hero.
+- Clarify government-project contribution and evidence boundaries; qualify launch and order outcomes without publishing operating methods.
+- Refine executive capability statement, print layout, privacy disclosure and maintenance acceptance. Test actual A4/Letter capability PDFs in both themes; no real form submissions.
+
 ## 3.4.0 - direct contact form
 
 - Native HTML POST to the owner-configured Formspree endpoint on home and recruiter pages, with prominent contact paths for both hiring audiences. Keep native mail, Gmail and copy fallbacks.

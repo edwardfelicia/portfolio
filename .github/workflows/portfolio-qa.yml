@@ -53,7 +53,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright==1.52.0
+      - run: pip install playwright==1.52.0 pypdf==5.4.0
       - run: python -m playwright install --with-deps chromium
       - run: npm install --prefix /tmp/portfolio-qa --no-audit --no-fund --ignore-scripts axe-core@4.10.3
       - name: Start static preview
@@ -71,6 +71,14 @@ jobs:
         with:
           name: portfolio-quality-report
           path: quality-report.json
+          if-no-files-found: warn
+      - name: Capability print regression
+        run: python tests/print_review.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capability-print-review
+          path: print-review/
           if-no-files-found: warn
       - name: Recruiter visual review captures
         run: python tests/visual_review.py
