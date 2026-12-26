@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## 3.3.1 - résumé credential alignment
+
+- Preserve two-page layout and career text; update education and PRC registration (owner-confirmed valid through 2029), exact PMI completion date, and six clickable credential records. Keep registration number and ID private.
+- Verify PDF text extraction and thirteen link annotations. No independent issuer or ATS platform certification implied.
+
 ## 3.3.0 - selective-disclosure showcase
 
 - Operations Control Room: three synthetic scenarios, two independently authored snapshots, status and area filters, qualitative trade-offs, no production data or connection.
