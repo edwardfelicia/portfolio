@@ -88,7 +88,10 @@ recruiter = (ROOT / "recruiter.html").read_text(encoding="utf-8")
 acpc = (ROOT / "case-studies/acpc-pimms-rescue.html").read_text(encoding="utf-8")
 steward = (ROOT / "case-studies/steward-product-delivery.html").read_text(encoding="utf-8")
 method = (ROOT / "delivery-system.html").read_text(encoding="utf-8")
-assert home.index('<section id="casestudy"') < home.index('<section id="work"') < home.index('<section id="built"')
+assert home.index('<section id="casestudy"') < home.index('<section id="help"') < home.index('<section id="highlights"') < home.index('<section id="work"') < home.index('<section id="built"')
+assert 'Steward product delivery (personal)' in home
+assert 'class="case-brief"' in acpc
+assert 'Portfolio v3.4.1' in (ROOT / "platform.html").read_text(encoding="utf-8")
 assert "Licensed Mechanical Engineer" not in home
 assert "350% ROI" not in home
 assert "In progress / planned (not earned)" not in home

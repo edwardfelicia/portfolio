@@ -27,3 +27,7 @@ Invite a few willing recruiters or hiring managers to use the public site withou
 Accept the recruiter-first release when the owner confirms the core device tasks, no blocking issues remain, and feedback has been reviewed. Log issues with severity, reproduction and owner. Prioritize clarity and evidence over adding pages. Keep the existing weekly automated maintenance and review substantive career changes periodically.
 
 For the current selective-disclosure release, verify the synthetic scenarios and actual public routes, not retired working downloads. The historical materials are not intended for public distribution. Confirm mobile navigation, scenario controls, filters, readable status feedback, and actual contact compose without sending.
+
+## Current release acceptance additions
+
+Review the one-page capability print on actual desktop and mobile print/save, check the three proof links and readable contact URL. Compare professional/personal labels in navigation and case cards. Inspect actual form submission only when authorized; record provider confirmation, receipt and Reply-To without retaining personal visitor details. Confirm the current-tree retired URLs on the deployed site; no promise of removal from Git history. External user trials remain independent of automated QA.

@@ -263,6 +263,8 @@ def check_browser(browser_type):
     assert page.locator("#casestudy .case-card").last.get_attribute("href") == "case-studies/steward-product-delivery.html"
     page.locator(".executive-hero .hero-actions a[href='platform.html']").click()
     expect(page.locator("#capability")).to_be_visible()
+    expect(page.locator("#capability .capability-proof a")).to_have_count(3)
+    expect(page.locator("#privacy")).to_contain_text("not a deletion period")
     expect(page.locator("#capability a[href='index.html#contact']")).to_be_visible()
     expect(page.locator("#capability a[href^='https://mail.google.com/']")).to_be_visible()
     page.goto(BASE + "/index.html")
@@ -313,13 +315,19 @@ def check_browser(browser_type):
     # Follow the numbered tour through all 13 pages, checking shared navigation.
     page.goto(BASE + "/index.html")
     directory = page.locator("#page-directory .directory-link").evaluate_all("els => els.map(a => a.getAttribute('href'))")
+    directory_labels = page.locator("#page-directory .directory-link strong").all_text_contents()
     assert len(directory) == len(set(directory)) == len(PAGES), directory
     assert {"/"+p for p in directory} == set(PAGES), directory
     for i, target in enumerate(directory):
         if i:
             page.locator(".journey-next[rel='next']").click()
         assert page.url.split("#")[0].endswith("/"+target), (i,target,page.url)
-        expect(page.locator(".journey-location")).to_contain_text(f"Page {i+1} of 13")
+        expect(page.locator(".journey-location")).to_have_text(f"Page {i+1} of 13 · {directory_labels[i]}")
+        if i:
+            expect(page.locator(".page-trail [aria-current='page']")).to_have_text(directory_labels[i])
+            expect(page.locator(".journey-prev strong")).to_have_text(directory_labels[i-1])
+        if i < len(directory)-1:
+            expect(page.locator(".journey-next strong")).to_have_text(directory_labels[i+1])
         assert page.locator("#siteNav a").count() == 6
         assert page.locator("#siteNav a").filter(has_text="Business owners").count() == 1
         assert page.locator("#siteNav a").filter(has_text="All pages").count() == 1
