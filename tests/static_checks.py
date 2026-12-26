@@ -113,6 +113,13 @@ for page_html in [home, recruiter]:
     assert 'href="mailto:edwardjohnfelicia@gmail.com"' in page_html
     assert 'https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=edwardjohnfelicia%40gmail.com' in page_html
     assert 'data-copy-email="edwardjohnfelicia@gmail.com"' in page_html
+for page_html in [home, recruiter]:
+    assert page_html.count('action="https://formspree.io/f/xzegygkk" method="POST"') == 1
+    for field in ["name","email","company","inquiry_type","linkedin","message","_gotcha"]:
+        assert f'name="{field}"' in page_html
+    assert 'name="email" type="email"' in page_html and 'name="linkedin" type="url"' in page_html
+    assert 'name="_gotcha" class="inquiry-honeypot"' in page_html
+    assert 'Formspree privacy policy' in page_html
 assert 'https://verify.skilljar.com/c/jqcvxneruhhi' in home
 assert '28 September 2024' in home and '28 September 2024' in recruiter
 assert "registration valid through 2029" in home and "registration valid through 2029" in recruiter

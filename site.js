@@ -132,3 +132,12 @@ document.addEventListener('click',function(e){const a=e.target.closest&&e.target
     });
   });
 })();
+
+/* Local, advisory email spelling check. Never intercept the native form post. */
+(function(){
+ var field=document.getElementById('inquiry-email'), notice=document.getElementById('inquiry-email-warning');
+ if(!field||!notice)return;
+ var typos={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmail.con':'gmail.com','gmail.co':'gmail.com','gmal.com':'gmail.com','yaho.com':'yahoo.com','yahoo.con':'yahoo.com','hotmial.com':'hotmail.com','outlok.com':'outlook.com','outlook.con':'outlook.com'};
+ function check(){var parts=field.value.trim().split('@'), domain=parts.length===2?parts[1].toLowerCase():'';var suggestion=Object.prototype.hasOwnProperty.call(typos,domain)?typos[domain]:'';notice.textContent=suggestion?'Check your email domain. Did you mean '+suggestion+'?':'';}
+ field.addEventListener('blur',check);field.addEventListener('input',function(){if(notice.textContent)check();});
+})();
