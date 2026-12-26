@@ -46,6 +46,11 @@ with sync_playwright() as p:
                     page.locator("#menuToggle").click()
                     scan(page,path,width,theme,"open menu")
                     page.keyboard.press("Escape")
+                if width == 320 and path in ["/index.html","/recruiter.html"]:
+                    page.locator("#inquiry-email").fill("test@gmial.com")
+                    page.locator("#inquiry-company").focus()
+                    expect(page.locator("#inquiry-email-warning")).to_contain_text("gmail.com")
+                    scan(page,path,width,theme,"email typo advisory")
                 if width == 320 and path == "/platform.html":
                     page.locator("#role-filter").select_option("supply")
                     scan(page,path,width,theme,"supply chain role")

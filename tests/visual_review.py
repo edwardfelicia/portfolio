@@ -19,6 +19,7 @@ with sync_playwright() as p:
                 page.goto(BASE+path, wait_until="load")
                 expect(page.locator("html")).to_have_attribute("data-theme",theme)
                 page.screenshot(path=str(OUT/f"{theme}-{width}x{height}-{slug}.png"),animations="disabled")
+            page.locator("#contact-form").screenshot(path=str(OUT/f"{theme}-{width}x{height}-recruiter-form.png"),animations="disabled")
             page.goto(BASE+"/index.html",wait_until="load")
             for slug,selector in [("cases","#casestudy"),("contact","#contact"),("directory","#explore")]:
                 page.locator(selector).screenshot(path=str(OUT/f"{theme}-{width}x{height}-{slug}.png"),animations="disabled")

@@ -1,5 +1,6 @@
 """Responsive regression tests against a local static server."""
 import os
+from urllib.parse import parse_qs
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("PORTFOLIO_BASE", "http://127.0.0.1:8000")
@@ -49,6 +50,54 @@ def full_rows(page, selector, expected, label):
         return {counts:rows.map(r=>r.count),filled:rows.every(r=>Math.abs(r.left-bounds.left)<2&&Math.abs(r.right-bounds.right)<2)};
     }""")
     assert rows["counts"] == expected and rows["filled"], (label, selector, rows)
+
+
+# Intercept the exact external endpoint before clicking. No real inquiry, quota use or email.
+def check_inquiry(page, path, js_enabled=True):
+    endpoint = "https://formspree.io/f/xzegygkk"
+    captured = []
+    def mock_post(route):
+        request = route.request
+        captured.append((request.method, parse_qs(request.post_data or "", keep_blank_values=True)))
+        route.fulfill(status=200, content_type="text/html", body="<html><title>Mock only</title><h1>Test submission intercepted</h1></html>")
+    page.route(endpoint, mock_post)
+    try:
+        page.goto(BASE + path + "#contact")
+        form = page.locator(".inquiry-form")
+        expect(form).to_have_attribute("action", endpoint)
+        expect(form).to_have_attribute("method", "POST")
+        expect(form.locator('[name="_gotcha"]')).to_be_hidden()
+        assert form.locator('[name="_gotcha"]').input_value() == ""
+        expect(form.locator('button[type="submit"]')).to_be_visible()
+        assert not form.evaluate("(f) => f.checkValidity()")
+        form.locator('[name="name"]').fill("Synthetic QA visitor")
+        form.locator('[name="message"]').fill("Mock submission; do not send.")
+        form.locator('[name="email"]').fill("invalid-email")
+        assert not form.evaluate("(f) => f.checkValidity()")
+        if js_enabled:
+            form.locator('[name="email"]').fill("test@gmial.com")
+            form.locator('[name="company"]').focus()
+            expect(page.locator("#inquiry-email-warning")).to_contain_text("gmail.com")
+        form.locator('[name="email"]').fill("visitor@example.com")
+        form.locator('[name="linkedin"]').fill("not-a-url")
+        assert not form.evaluate("(f) => f.checkValidity()")
+        form.locator('[name="linkedin"]').fill("")
+        assert form.evaluate("(f) => f.checkValidity()")
+        if js_enabled:
+            expect(page.locator("#inquiry-email-warning")).to_be_empty()
+        form.locator('[name="company"]').fill("Example Co")
+        form.locator('[name="inquiry_type"]').select_option("Hiring")
+        form.locator('[name="linkedin"]').fill("https://www.linkedin.com/in/example")
+        assert not captured
+        with page.expect_navigation():
+            form.locator('button[type="submit"]').click()
+        expect(page.locator("h1")).to_have_text("Test submission intercepted")
+        assert len(captured) == 1, captured
+        method, data = captured[0]
+        assert method == "POST", method
+        assert data == {"name":["Synthetic QA visitor"],"email":["visitor@example.com"],"company":["Example Co"],"inquiry_type":["Hiring"],"linkedin":["https://www.linkedin.com/in/example"],"message":["Mock submission; do not send."],"_gotcha":[""]}, data
+    finally:
+        page.unroute(endpoint, mock_post)
 
 def check_browser(browser_type):
     browser = browser_type.launch()
@@ -279,6 +328,8 @@ def check_browser(browser_type):
             assert page.locator(".page-trail [aria-current='page']").count() == 1
     page.locator(".journey-directory").click()
     expect(page.locator("#page-directory .directory-link")).to_have_count(13)
+    for inquiry_path in ["/index.html", "/recruiter.html"]:
+        check_inquiry(page, inquiry_path)
     assert not errors, errors
     context.close()
     context = browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 850})
@@ -299,6 +350,7 @@ def check_browser(browser_type):
             expect(page.locator("#ops-controls")).to_be_hidden()
         if path == PAGES[0]:
             assert page.locator(".reveal").first.evaluate("(el) => getComputedStyle(el).opacity") == "1"
+    check_inquiry(page, "/index.html", js_enabled=False)
     context.close()
     browser.close()
     print(browser_type.name, "passed responsive, interaction and no-JS checks")

@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## 3.4.0 - direct contact form
+
+- Native HTML POST to the owner-configured Formspree endpoint on home and recruiter pages, with prominent contact paths for both hiring audiences. Keep native mail, Gmail and copy fallbacks.
+- Required name/email/message, optional company/topic/LinkedIn URL; advisory email-domain typo detection, honeypot, privacy and hosted anti-spam/confirmation notice. No SMTP, secret, AJAX submit, or paid subscription.
+- Intercepted mock browser POST tests in all three engines, no-JS check and accessibility scan of warning state. Real receipt and Reply-To remain owner acceptance, not inferred from CI.
+
 ## 3.3.1 - résumé credential alignment
 
 - Preserve two-page layout and career text; update education and PRC registration (owner-confirmed valid through 2029), exact PMI completion date, and six clickable credential records. Keep registration number and ID private.
