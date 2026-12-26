@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## 3.4.2 - sharing metadata and acceptance diagnostics
+
+- Match Open Graph dimensions to actual PNGs; add image alt text and a case-specific barcode preview. Qualify launch and order descriptions.
+- Capture all 13 primary pages at 411 and 1440 pixels in both themes, in addition to targeted captures; remove sticky overlay only in audit images.
+- Capture bounded, read-only production diagnostics from the QA runner. No real inquiry submissions, credentials or field performance claim. Record observed production version and network errors.
+
 ## 3.4.1 - audit curation
 
 - Standardize directory, breadcrumb and tour labels; mark the personal product consistently and move selected case proof immediately after the homepage hero.

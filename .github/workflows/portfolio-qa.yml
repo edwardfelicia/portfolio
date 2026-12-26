@@ -80,6 +80,14 @@ jobs:
           name: capability-print-review
           path: print-review/
           if-no-files-found: warn
+      - name: Read-only production acceptance diagnostics
+        run: python tests/production_readonly.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-production-readonly
+          path: production-readonly-report.json
+          if-no-files-found: warn
       - name: Recruiter visual review captures
         run: python tests/visual_review.py
       - uses: actions/upload-artifact@v4

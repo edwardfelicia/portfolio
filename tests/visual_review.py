@@ -35,5 +35,23 @@ with sync_playwright() as p:
             page.locator("#ops-choice").select_option("1")
             page.locator("#lab").screenshot(path=str(OUT/f"{theme}-{width}x{height}-operations.png"),animations="disabled")
         ctx.close()
+        # Full-page captures, unstick the navigation only in the audit images.
+        full = browser.new_context(color_scheme=theme,reduced_motion="reduce")
+        view = full.new_page()
+        view.route("https://fonts.googleapis.com/**", lambda route: route.abort())
+        view.route("https://fonts.gstatic.com/**", lambda route: route.abort())
+        paths = sorted(Path.cwd().rglob("*.html"))
+        for width,height in [(411,850),(1440,1000)]:
+            view.set_viewport_size({"width":width,"height":height})
+            for file in paths:
+                rel = file.relative_to(Path.cwd()).as_posix()
+                if any(part.startswith(".") for part in file.relative_to(Path.cwd()).parts):
+                    continue
+                view.goto(BASE+"/"+rel,wait_until="load")
+                view.evaluate("async () => { for(const i of document.images) i.loading='eager'; await Promise.all(Array.from(document.images, i=>i.decode().catch(()=>{}))); }")
+                assert view.locator("img").evaluate_all("els=>els.every(i=>i.complete&&i.naturalWidth>0)"),rel
+                view.add_style_tag(content=".statusbar{position:relative!important;top:auto!important;}")
+                view.screenshot(path=str(OUT/f"full-{theme}-{width}x{height}-{file.stem}.png"),full_page=True,animations="disabled")
+        full.close()
     browser.close()
 print("Captured",len(list(OUT.glob("*.png"))),"visual review screenshots; human review and physical-device testing remain separate.")

@@ -4,6 +4,7 @@ import os
 from pypdf import PdfReader
 from playwright.sync_api import sync_playwright, expect
 BASE = os.environ.get("PORTFOLIO_BASE","http://127.0.0.1:8000")
+VERSION = Path("VERSION").read_text().strip()
 OUT = Path("print-review")
 OUT.mkdir(exist_ok=True)
 with sync_playwright() as p:
@@ -27,7 +28,7 @@ with sync_playwright() as p:
             pdf = PdfReader(path)
             assert len(pdf.pages)==1, (size,theme,len(pdf.pages))
             text = " ".join(pdf.pages[0].extract_text().split())
-            for phrase in ["Edward John Felicia","Executive capability statement","ACPC project rescue","Ozarke launch system","Custom order pipeline","edwardfelicia.github.io/portfolio/","Portfolio v3.4.1"]:
+            for phrase in ["Edward John Felicia","Executive capability statement","ACPC project rescue","Ozarke launch system","Custom order pipeline","edwardfelicia.github.io/portfolio/",f"Portfolio v{VERSION}"]:
                 assert phrase in text,(size,theme,phrase,text)
             assert "Search portfolio topics" not in text and "optional local counters" not in text
             uris = [a.get_object().get("/A",{}).get("/URI","") for a in pdf.pages[0].get("/Annots",[])]
