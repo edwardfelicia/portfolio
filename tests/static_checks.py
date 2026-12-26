@@ -102,6 +102,9 @@ for p in ROOT.glob("*.js"):
 version = (ROOT / "VERSION").read_text().strip()
 assert f"Portfolio v{version}" in (ROOT / "index.html").read_text(encoding="utf-8")
 assert f"Portfolio v{version}" in (ROOT / "release-notes.html").read_text(encoding="utf-8")
+assert f"Edward John Felicia · Portfolio v{version}</div></footer>" in (ROOT / "release-notes.html").read_text(encoding="utf-8")
+assert 'role="group" aria-label="Career progression highlights"' in (ROOT / "index.html").read_text(encoding="utf-8")
+assert 'role="group" aria-label="Workstream status distribution"' in (ROOT / "pm-lab.html").read_text(encoding="utf-8")
 # Content hygiene: narrow regression checks for reviewed source language.
 home = (ROOT / "index.html").read_text(encoding="utf-8")
 recruiter = (ROOT / "recruiter.html").read_text(encoding="utf-8")
