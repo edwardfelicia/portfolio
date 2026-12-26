@@ -288,6 +288,16 @@ def check_browser(browser_type):
     certificate = page.request.get(BASE + "/credentials/pmi-basics-of-scrum.webp")
     assert certificate.ok and certificate.body()[:4] == b"RIFF" and certificate.body()[8:12] == b"WEBP"
     expect(page.locator("#certs")).to_contain_text("registration valid through 2029")
+    # The previous desktop flex layout squeezed the qualification names into tiny columns.
+    for w, cols in [(411,1),(1440,2)]:
+        page.set_viewport_size({"width":w,"height":850})
+        expect(page.locator("#certs .cert")).to_have_count(8)
+        widths=page.locator("#certs .cert").evaluate_all("els=>els.map(e=>({w:e.clientWidth,n:e.querySelector('.c-name').getBoundingClientRect().width}))")
+        assert all(r["n"] >= 100 and r["w"] >= 240 for r in widths), (w,widths)
+        grid=page.locator("#certs .certlist").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
+        assert grid == cols,(w,grid)
+        layout(page,("credential cards",w))
+    page.set_viewport_size({"width":1280,"height":850})
     page.set_viewport_size({"width":1280,"height":850})
     page.locator("#siteNav a").filter(has_text="Business owners").click()
     expect(page.locator("h1")).to_have_text("Reliable delivery. Stronger operations.")

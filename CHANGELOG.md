@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## 3.4.3 - full-page visual review corrections
+
+- Repair cramped desktop credential cards, balance four-card rows and filtered evidence/role-card rows, and correct release footer version. Clarify stale public-resource and manufacturing claim labels.
+- Add semantic groups for career progression and status distribution and credential layout regression checks. Full 52-capture mobile/desktop and both-theme visual review completed on v3.4.2; current candidate needs QA and targeted reinspection. No actual form submit or new private content.
+
 ## 3.4.2 - sharing metadata and acceptance diagnostics
 
 - Match Open Graph dimensions to actual PNGs; add image alt text and a case-specific barcode preview. Qualify launch and order descriptions.
