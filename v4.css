@@ -86,9 +86,9 @@ html[data-theme="light"] .v4-platform .btn.primary{color:#fff}
   letter-spacing:-.04em;color:var(--ink);text-transform:none;
 }
 .v4-home .sec-intro,.v4-recruiter .sec-intro,.v4-platform .sec-intro{color:var(--ink-dim);max-width:74ch}
-.v4-home #casestudy .case-grid{gap:0;background:none;border:0}
+.v4-home #casestudy .case-grid{gap:0 20px;background:none;border:0}
 .v4-home #casestudy .case-grid>.case-card{
-  flex:1 1 260px;min-width:0;padding:24px 20px 25px 0;margin:0 16px 0 0;
+  flex:1 1 260px;min-width:0;padding:24px 12px 25px 0;margin:0;
   border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;
   box-shadow:none;transform:none;transition:background .15s;
 }
