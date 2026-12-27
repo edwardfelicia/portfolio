@@ -1,5 +1,9 @@
 # Portfolio release & rollback procedure
 
+## v4.0.1 — Home markup correctness (28 Dec 2026)
+
+Fixed duplicate HTML `class` attributes on the homepage body, retaining `portfolio-home v4-home` in a single attribute. Static checks now fail when any HTML tag repeats an attribute name, catching similar browser-dependent markup errors before release. No form, analytics, career, resource, or interaction changes. V4.0.0 is the immediately previous rollback point; the pre-V4 stable point remains v3.4.3 SHA `8b2e21208e991f1d6361f273e7c5b051cb97509e`.
+
 ## v4.0.0 — Delivery Dossier × Executive Advisory (28 Dec 2026)
 
 Owner-selected A (warm ivory/forest-green editorial dossier) plus C (business-problem-first advisory copy). The 13 public routes retain their URL and navigation; home, recruiter, business-owner, five case-study and five supporting pages share the thematic design. Outcomes are identified as project-reported, with individual contribution separated from team results and private records withheld. The Operations Control Room is synthetic, and neither a client workstream nor an automated external data connection.
