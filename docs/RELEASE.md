@@ -1,5 +1,20 @@
 # Portfolio release & rollback procedure
 
+## v4.0.0 — Delivery Dossier × Executive Advisory (28 Dec 2026)
+
+Owner-selected A (warm ivory/forest-green editorial dossier) plus C (business-problem-first advisory copy). The 13 public routes retain their URL and navigation; home, recruiter, business-owner, five case-study and five supporting pages share the thematic design. Outcomes are identified as project-reported, with individual contribution separated from team results and private records withheld. The Operations Control Room is synthetic, and neither a client workstream nor an automated external data connection.
+
+### Release-specific quality evidence
+- Draft PR #21 and automated pre-merge CI: https://github.com/edwardfelicia/portfolio/pull/21
+- Tested Chromium, Firefox and WebKit, 11 viewport sizes, both themes and reduced motion in CI; 52 full-page route captures plus 100 representative-section captures examined for obvious overflow and design hierarchy. The CI artifacts and owner-facing review notes document test scope. Local runner images do not substitute for physical phone and foldable testing.
+- Automated WCAG-tagged scans detected zero violations, with inconclusive automated contrast results on decorative arrows and one unfilled form control. Color token pairings were manually checked (base/accent and body on paper/surface), but manual screen reader and touch-device testing are still distinct owner acceptance.
+- Capability print A4/Letter and light/dark stayed one page with linked citations. Real paper/phone print and third-party résumé ATS checks remain owner tasks.
+- The native contact form is left unchanged and is never submitted by CI. Live production read-only checks are required after deployment, not inferred from local CI. External app entry load alone does not establish private-app functionality.
+
+### Rollback
+Main at baseline 8b2e21208e991f1d6361f273e7c5b051cb97509e is the previous stable production point. To roll back V4 without force-pushing history, revert the merged PR with a reviewed rollback PR (for a merge commit, `git revert -m 1 <merge-sha>`), run quality checks, merge and verify Pages.
+
+
 ## Release sequence
 1. V1 (P1–P5) → V2 (P6–P10) → V3 (P11–P15). Each stacked PR is reviewed and tested against its base. Merge only when QA passes; retarget dependent PR to main if needed, and re-run against final base. Use merge commits to preserve ancestry until stacked branches are integrated.
 2. Keep production deploys limited to main. Do not force-push main or bypass failed checks.
