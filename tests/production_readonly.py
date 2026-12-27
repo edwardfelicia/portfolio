@@ -84,6 +84,47 @@ if canonical.get("status")==200:
             browser_report["recruiter_form_action"]=page.locator(".inquiry-form").get_attribute("action",timeout=5000)
             browser_report["form_method"]=page.locator(".inquiry-form").get_attribute("method",timeout=5000)
             browser_report["recruiter_navigation_ms"]=page.evaluate("Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd)")
+            # Production-only, read-only acceptance: follow every public page-tour route.
+            # All requests are still intercepted above; no form is submitted.
+            page.goto(BASE+"index.html",wait_until="load",timeout=20000)
+            directory=page.locator("#page-directory .directory-link").evaluate_all(
+                "els => els.map(a => a.getAttribute('href'))")
+            if len(directory)!=13 or len(set(directory))!=13:
+                raise AssertionError("Unexpected public directory: "+str(directory))
+            tour=[]
+            for i,target in enumerate(directory):
+                if i:
+                    page.locator(".journey-next[rel='next']").click(timeout=10000)
+                if not page.url.split("#")[0].endswith("/"+target):
+                    raise AssertionError("Tour mismatch "+str((i,target,page.url)))
+                label=page.locator(".journey-location").inner_text(timeout=5000)
+                if not label.startswith("Page "+str(i+1)+" of 13"):
+                    raise AssertionError("Tour numbering mismatch "+str((i,label)))
+                tour.append({"index":i+1,"page":target,"label":label})
+            browser_report["tour"]=tour
+            browser_report["tour_passed"]=len(tour)==13
+
+            # Follow every hiring role route from recruiter to public business-owner work.
+            role_counts={"software":2,"commerce":1,"operations":3,"supply":2,"program":4}
+            roles={}
+            for role,count in role_counts.items():
+                page.goto(BASE+"recruiter.html",wait_until="load",timeout=20000)
+                page.locator(f"#role-paths a[href='platform.html?role={role}#relevant-work']").click(timeout=10000)
+                actual=page.locator("#role-filter").input_value(timeout=5000)
+                visible=page.locator("#role-projects article:visible").count()
+                if (actual,visible)!=(role,count):
+                    raise AssertionError("Live recruiter role-path mismatch "+str((role,actual,visible,count)))
+                roles[role]=visible
+            browser_report["role_paths"]=roles
+            page.goto(BASE+"evidence.html",wait_until="load",timeout=20000)
+            page.locator("#evidence-filter").select_option("public",timeout=5000)
+            visible=page.locator(".evidence-item:visible").count()
+            if visible!=2:
+                raise AssertionError("Public evidence count changed: "+str(visible))
+            page.locator("#evidence-search").fill("zz-no-match",timeout=5000)
+            if not page.locator("#evidence-empty").is_visible(timeout=5000):
+                raise AssertionError("Evidence empty state not announced")
+            browser_report["public_evidence_filter_count"]=visible
             browser_report["completed"]=True
             ctx.close();browser.close()
     except Exception as e: browser_report["error"]=str(e)[:600]

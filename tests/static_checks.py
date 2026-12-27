@@ -21,6 +21,11 @@ class Page(HTMLParser):
         self.title = self.desc = self.viewport = False
         self.errors = []
     def handle_starttag(self, tag, attrs):
+        # HTMLParser preserves duplicate attributes here, but dict(attrs) drops them.
+        names = [name for name, _ in attrs]
+        duplicates = sorted({name for name in names if names.count(name) > 1})
+        if duplicates:
+            self.errors.append("duplicate HTML attributes on <" + tag + ">: " + ", ".join(duplicates))
         a = dict(attrs)
         if "id" in a:
             if a["id"] in self.ids: self.errors.append("duplicate id " + a["id"])
@@ -170,6 +175,8 @@ assert 'href="pm-lab.html"' in home
 assert version.startswith("4."), "V4 design requires a major-version release stamp"
 assert "Delivery Dossier" in (ROOT / "release-notes.html").read_text(encoding="utf-8")
 assert "When delivery gets complicated" in home
+assert '<body class="portfolio-home v4-home">' in home
+assert "Portfolio v4.0.1" in home
 assert "one-month" in home.lower() or "one-month" in acpc.lower()
 assert (ROOT / "v4.css").is_file()
 for path in PAGES:
