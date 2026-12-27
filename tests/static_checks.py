@@ -166,6 +166,23 @@ for url in [b"mailto:edwardjohnfelicia@gmail.com", b"https://www.linkedin.com/in
 assert 'href="pm-lab.html"' in method
 assert "templates/" not in method
 assert 'href="pm-lab.html"' in home
+# V4 release contract (does not assert independent owner / physical-device acceptance).
+assert version.startswith("4."), "V4 design requires a major-version release stamp"
+assert "Delivery Dossier" in (ROOT / "release-notes.html").read_text(encoding="utf-8")
+assert "When delivery gets complicated" in home
+assert "one-month" in home.lower() or "one-month" in acpc.lower()
+assert (ROOT / "v4.css").is_file()
+for path in PAGES:
+    html = path.read_text(encoding="utf-8")
+    is_case = "case-studies" in path.parts
+    css_ref = '../v4.css' if is_case else 'v4.css'
+    if f'<link rel="stylesheet" href="{css_ref}">' not in html:
+        ERRORS.append((str(path.relative_to(ROOT)), "V4 shared stylesheet missing"))
+    if 'v4-home' not in html and 'v4-recruiter' not in html and 'v4-platform' not in html and 'v4-case' not in html and 'v4-support' not in html:
+        ERRORS.append((str(path.relative_to(ROOT)), "V4 semantic page class missing"))
+assert 'fictional' in (ROOT / "pm-lab.html").read_text(encoding="utf-8").lower()
+assert 'href="../recruiter.html"' in (ROOT / "case-studies/steward-product-delivery.html").read_text(encoding="utf-8")
+
 for error in ERRORS: print("FAIL", error)
 assert not ERRORS, f"{len(ERRORS)} static check failures"
 print(f"PASS: {len(docs)} HTML pages, {references} local references, sitemap and resource budgets")
