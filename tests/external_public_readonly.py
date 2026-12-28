@@ -120,7 +120,17 @@ with sync_playwright() as p:
             "usage_reporting_opt_in": not consent.is_checked(),
             "account_required_to_check_in": True,
         }
-        # Navigation is a separate test; do not click sign-in, sync, feedback or setup.
+        # On a new, empty browser the main tabs stay hidden during first-use setup.
+        # Choose Bible-only with NO name, family, prayer or other personal details;
+        # this writes only disposable local state in our isolated Playwright context.
+        if not page.locator('.nav-btn[data-tab="more"]').is_visible():
+            page.locator("#onboard-step1").wait_for(state="visible", timeout=12000)
+            page.locator('[data-quick-start="bible"]').click(timeout=7000)
+            page.locator('#onboard-step1 button[type="submit"]').click(timeout=7000)
+            page.locator("#onboard-step2").wait_for(state="visible", timeout=7000)
+            page.locator('#onboard-step2 button[type="submit"]').click(timeout=7000)
+            page.locator('[data-action="setup-finish"]').click(timeout=7000)
+            steward["tests"]["local_only_bible_setup"] = {"pass": True, "no_name_entered": True}
         page.locator('.nav-btn[data-tab="more"]').click(timeout=7000)
         page.locator('.more-option[data-tab="settings"]').click(timeout=7000)
         steward["tests"]["public_more_settings_navigation"] = {
@@ -128,6 +138,11 @@ with sync_playwright() as p:
         }
         if not steward["tests"]["public_more_settings_navigation"]["pass"]:
             raise AssertionError("Settings not visible from More in a signed-out session")
+        # Use a real public navigation control, not merely the hidden privacy DOM.
+        page.locator('footer [data-tab="privacy"]').click(timeout=7000)
+        if not page.locator("#screen-privacy").is_visible(timeout=5000):
+            raise AssertionError("Privacy page not visible when opened from the footer")
+        steward["tests"]["public_privacy_navigation"] = {"pass": True}
         steward["status"] = "passed"
     except Exception as exc:
         steward["error"] = str(exc)[:650]
