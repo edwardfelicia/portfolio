@@ -1,5 +1,9 @@
 # Portfolio release & rollback procedure
 
+## v4.0.5: PMI KICKOFF badge (29 Dec 2026)
+
+Added the owner-confirmed Fundamentals of Predictive Project Management badge (PMI KICKOFF, issued 10 June 2026) to home and recruiter credentials and the résumé PDF, with its Credly badge record link. Static checks now expect 15 résumé link annotations and responsive checks expect ten credential cards. v4.0.4 is the immediately previous rollback point.
+
 ## v4.0.4: New credential and supplier wording (29 Dec 2026)
 
 Added the owner-confirmed Career Essentials in Generative AI certificate (Microsoft and LinkedIn, December 2026) to home and recruiter credentials and the résumé PDF, with its certificate record link. Replaced wording that implied direct factory coordination with work through the supplier relations lead. Static checks now expect 14 résumé link annotations. v4.0.3 is the immediately previous rollback point.
