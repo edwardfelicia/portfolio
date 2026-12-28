@@ -1,5 +1,10 @@
 # Portfolio release & rollback procedure
 
+## v4.0.3 — Search and social description consistency (28 Dec 2026)
+
+Aligned the homepage `og:description` with the existing approved meta description. Added a static assertion that future home search and social copy remains identical; page meaning, career claims, contact, account behavior, URLs and client disclosure policy are unchanged. Real Search Console indexing and actual third-party share previews are separate owner observations in the private Closure Queue; this release does not assert them.
+
+
 ## v4.0.2 — Audit follow-through and public-evidence review (28 Dec 2026)
 
 The original hiring audit is independent of the completed eight-step V4 design and engineering release. This patch keeps the public site unchanged in its recruiter and contact flows while correcting all 13 sitemap modification dates (latest V4 page edit), clarifying the repo's public-safe scope, and extending strictly read-only external-app diagnostics. These browser checks run with invented Barcode product data and a new signed-out Steward session, block all POST and account-service hosts, inspect only page state, and report incompleteness rather than pretending an external CDN is always available. See `tests/external_public_readonly.py` and the `portfolio-external-apps-readonly` CI artifact.

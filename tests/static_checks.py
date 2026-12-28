@@ -175,8 +175,11 @@ assert 'href="pm-lab.html"' in home
 assert version.startswith("4."), "V4 design requires a major-version release stamp"
 assert "Delivery Dossier" in (ROOT / "release-notes.html").read_text(encoding="utf-8")
 assert "When delivery gets complicated" in home
+meta_desc = re.search(r'<meta name="description" content="([^"]+)">', home)
+og_desc = re.search(r'<meta property="og:description" content="([^"]+)">', home)
+assert meta_desc and og_desc and meta_desc.group(1) == og_desc.group(1), "Home search/social descriptions drifted"
 assert '<body class="portfolio-home v4-home">' in home
-assert "Portfolio v4.0.2" in home
+assert "Portfolio v4.0.3" in home
 assert "one-month" in home.lower() or "one-month" in acpc.lower()
 assert (ROOT / "v4.css").is_file()
 for path in PAGES:

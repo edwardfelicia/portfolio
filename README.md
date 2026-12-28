@@ -4,7 +4,7 @@
 
 ## Why this exists
 
-This is a public, static professional portfolio for digital project delivery and operations improvement. It demonstrates how I communicate project challenges, coordination, decisions and *qualified* outcomes across software, e-commerce and manufacturing. The editorial design combines Delivery Dossier visuals with Executive Advisory problem-first messaging. The currently published release is **4.0.2**.
+This is a public, static professional portfolio for digital project delivery and operations improvement. It demonstrates how I communicate project challenges, coordination, decisions and *qualified* outcomes across software, e-commerce and manufacturing. The editorial design combines Delivery Dossier visuals with Executive Advisory problem-first messaging. The currently published release is **4.0.3**.
 
 **Evidence is categorized rather than implied.** Professional case studies describe portfolio-reported experience and outcomes; these are not independently audited unless a source explicitly supports them. The [ACPC recovery case](https://edwardfelicia.github.io/portfolio/case-studies/acpc-pimms-rescue.html) reports a one-month buffer and UAT sign-off as a team outcome, with internal baseline and client records intentionally withheld. The [Barcode Label Generator](https://edwardfelicia.github.io/barcode-label-generator/) is a *generic public-safe demonstration*, not a copy of client data or internal operations. [Steward](https://edwardfelicia.github.io/steward/) is a **personal**, AI-assisted product, not client work. The [Operations Control Room](https://edwardfelicia.github.io/portfolio/pm-lab.html) contains **entirely fictional** data and is not connected to a client's operating system.
 
