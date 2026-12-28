@@ -1,4 +1,41 @@
-# v3.1.0 final acceptance (P20)
+# V4 owner and independent acceptance — open evidence register
+
+Updated 28 December 2026. The site redesign is deployed, but automated QA is not a replacement for independent professional, employer, physical-device, or accessibility review. The private hiring audit (not this public repository) is the source of truth for final evidence/status. Do **not** tick an item without a dated observation.
+
+## Priority 0: evidence and professional identity
+
+| Check | Short real-world test | Evidence that may be retained privately |
+| --- | --- | --- |
+| PDF résumé | Open on phone and desktop, exercise at least one email/profile link, use an actual independent ATS/parser, compare with the owner-approved master. | Viewer, date, two pages legible, parser differences, broken links. |
+| Credentials / PRC | Open each actual issuer record signed out, verify identity, title, dates and public status; do not assume a scanned image is independent issuer verification. | Issuer link and confirmation or not-public/unverifiable note. |
+| Inquiries | In the owner-only Formspree dashboard, inspect a consented real inquiry and Reply-To only after explicit permission; check compose and signed-out external profile URLs. | Provider receipt status and any redacted route-specific error, **never a visitor's message or address in this public repo**. |
+| Professional claims | Obtain owner approval for role overlaps, contract status, dates, recommendation excerpts, one-month ACPC claim and client disclosure boundaries; do not publish source records. | Dated approved/qualified/retracted decision per claim, not underlying client files. |
+
+## Priority 1: genuine human and device acceptance
+
+- **Fold7 cover and inner:** Samsung Internet and Chrome; both themes; portrait, unfolded, rotation, text size/zoom; find a case, résumé and contact; check zero clipping or scroll traps.
+- **Recruiter / executive / PM peers:** 3 willing recruiters, 2 owner/executives, 2 PM peers; ask role-and-proof comprehension after 30 seconds, finding résumé/most relevant case/contact, and distinction between reported work, personal product and fictional Control Room. Record only consented non-identifying friction and issue links.
+- **Barcode public demonstration:** entirely invented input (e.g., product `Synthetic Test Lamp`, SKU `TEST-001`, UPC `012345000010`); check invalid check digit, PNG, product-sheet PDF and batch ZIP, then physically print a sample at 100% and scan if a real printer/scanner is available. No employer code or catalog.
+- **Steward signed-out check:** open without sign-in; verify first-use content, visible terms/privacy, optional reporting defaults, and inspect version/release proof. Do not enter prayers, books, private notes or account credentials for this portfolio audit.
+- **Fictional Control Room:** ask a consenting PM to switch scenario, snapshot, filter and qualitative choice, then explain what decision follows and which numbers are fictional. No template reuse or real client outcome claims.
+
+## Priority 2: technical and ongoing checks
+
+- Manual screen reader, keyboard, 200% browser zoom/reflow and contrast for indeterminate automated checks. Document browser, theme, page, result and screenshot of public-only content.
+- Print capability statement on actual desktop/phone using A4 and Letter. Check text size, correct version/date, six links and no cut-off pages. CI output does not certify hardware.
+- Assess mobile network performance with representative throttling and field data where accessible; do not label local load timing a Core Web Vitals score.
+- Check public indexing in Search Console if owner has access; verify real LinkedIn/WhatsApp link-preview rendering and signed-out profile titles. Do not infer indexing from a valid sitemap.
+- Once per calendar quarter: review roles/dates, case outcomes, credential status, authorized endorsements, app versions, external links, availability, inquiry workflow and the public privacy statement. Record date and a short redacted review result. Continue the existing weekly GitHub CI.
+
+## Acceptance rule
+
+For any source-driven issue, the owner signs off a specific dated piece of evidence or marks the item **Needs evidence** / **Needs verification**. Never convert an unresolved claim to `Done` simply because the UI looks polished, a provider returns HTTP 200 or an automated browser test passes. Retired working toolkit assets stay unavailable; do not republish private client methods.
+
+---
+
+## Historical checklist (v3.1.0)
+
+
 
 Status: automated release gates are recorded in GitHub Actions; the following manual checks require the portfolio owner or a reviewer. No physical-device or recruiter acceptance is claimed in advance.
 
