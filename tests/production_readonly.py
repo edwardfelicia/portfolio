@@ -139,6 +139,33 @@ if canonical.get("status")==200:
             if not page.locator("#evidence-empty").is_visible(timeout=5000):
                 raise AssertionError("Evidence empty state not announced")
             browser_report["public_evidence_filter_count"]=visible
+            # Controlled mobile-shaped network profile against *live production*.
+            # This is laboratory emulation, NOT field Core Web Vitals or a physical phone.
+            slow=ctx.new_page()
+            slow.set_viewport_size({"width":411,"height":850})
+            cdp=ctx.new_cdp_session(slow)
+            cdp.send("Network.enable")
+            cdp.send("Network.setCacheDisabled",{"cacheDisabled":True})
+            cdp.send("Network.emulateNetworkConditions",{
+                "offline":False, "latency":150,
+                "downloadThroughput":1.6*1024*1024/8,
+                "uploadThroughput":750*1024/8,
+                "connectionType":"cellular4g",
+            })
+            slow.goto(BASE,wait_until="load",timeout=60000)
+            browser_report["synthetic_mobile_profile"] = slow.evaluate("""() => {
+              const nav=performance.getEntriesByType('navigation')[0], paint=performance.getEntriesByType('paint');
+              return {emulated:true,viewport:document.documentElement.clientWidth,
+                horizontalOverflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,
+                dclMs:Math.round(nav.domContentLoadedEventEnd),
+                loadMs:Math.round(nav.loadEventEnd),
+                fcpMs:Math.round((paint.find(e=>e.name==='first-contentful-paint')||{}).startTime||0),
+                fontStatus:document.fonts.status,
+                caveat:'one simulated 4G profile, not field CWV or real-device network'};
+            }""")
+            if browser_report["synthetic_mobile_profile"]["horizontalOverflow"]:
+                raise AssertionError("Production mobile throttle revealed horizontal overflow")
+            slow.close()
             browser_report["completed"]=True
             ctx.close();browser.close()
     except Exception as e: browser_report["error"]=str(e)[:600]
