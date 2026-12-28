@@ -1,5 +1,9 @@
 # Portfolio changelog
 
+## 4.0.5 - PMI KICKOFF badge
+
+- Add Fundamentals of Predictive Project Management (PMI KICKOFF badge, June 2026) to home credentials, recruiter credentials and the résumé PDF, linked to its Credly badge record.
+
 ## 4.0.4 - new credential and supplier wording
 
 - Add Career Essentials in Generative AI by Microsoft and LinkedIn (Dec 2026) to home credentials, recruiter credentials and the résumé PDF, linked to its LinkedIn Learning certificate record.
