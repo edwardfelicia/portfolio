@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## 4.0.4 - new credential and supplier wording
+
+- Add Career Essentials in Generative AI by Microsoft and LinkedIn (Dec 2026) to home credentials, recruiter credentials and the résumé PDF, linked to its LinkedIn Learning certificate record.
+- Replace wording that implied direct factory coordination at Norse Foundry with work through the supplier relations lead (home case card, career summary, custom-order case study and résumé).
+
 ## 3.4.3 - full-page visual review corrections
 
 - Repair cramped desktop credential cards, balance four-card rows and filtered evidence/role-card rows, and correct release footer version. Clarify stale public-resource and manufacturing claim labels.

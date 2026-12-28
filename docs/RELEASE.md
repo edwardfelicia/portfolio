@@ -1,5 +1,9 @@
 # Portfolio release & rollback procedure
 
+## v4.0.4: New credential and supplier wording (29 Dec 2026)
+
+Added the owner-confirmed Career Essentials in Generative AI certificate (Microsoft and LinkedIn, December 2026) to home and recruiter credentials and the résumé PDF, with its certificate record link. Replaced wording that implied direct factory coordination with work through the supplier relations lead. Static checks now expect 14 résumé link annotations. v4.0.3 is the immediately previous rollback point.
+
 ## v4.0.3 — Search and social description consistency (28 Dec 2026)
 
 Aligned the homepage `og:description` with the existing approved meta description. Added a static assertion that future home search and social copy remains identical; page meaning, career claims, contact, account behavior, URLs and client disclosure policy are unchanged. Real Search Console indexing and actual third-party share previews are separate owner observations in the private Closure Queue; this release does not assert them.
