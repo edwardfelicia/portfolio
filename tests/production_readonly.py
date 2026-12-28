@@ -17,6 +17,7 @@ targets=[("page",BASE if p=="index.html" else BASE+p) for p in PAGES]
 targets += [("asset",BASE+p) for p in ["Edward_Felicia_Resume.pdf","credentials/pmi-basics-of-scrum.webp","sitemap.xml","og.png","og-case-barcode.png"]]
 targets += [("retired",BASE+p) for p in retired]
 targets += [("entry","https://edwardfelicia.github.io/"),("app","https://edwardfelicia.github.io/barcode-label-generator/"),("app","https://edwardfelicia.github.io/steward/")]
+targets += [("robots","https://edwardfelicia.github.io/robots.txt")]
 # Public issuer URLs and professional profile entrypoints: HTTP reachability only.
 # A 200 response does not verify identity, license standing, certificate status or matching role title.
 targets += [("issuer",u) for u in [
@@ -45,6 +46,9 @@ def probe(item):
                 rec["version"]=versions[-1] if versions else None
                 canon=re.search(r'<link rel="canonical" href="([^"]+)">',text)
                 rec["canonical"]=canon.group(1) if canon else None
+            if kind=="robots":
+                rec["portfolio_sitemap_listed"]=b"Sitemap: https://edwardfelicia.github.io/portfolio/sitemap.xml" in sample
+                rec["allows_public_sites"]=b"Allow: /" in sample
             if kind=="asset":
                 rec["valid_signature"]=sample.startswith(b"%PDF-") if url.endswith(".pdf") else (sample[:4]==b"RIFF" and sample[8:12]==b"WEBP") if url.endswith(".webp") else sample.startswith(b"\x89PNG\r\n\x1a\n") if url.endswith(".png") else b"<urlset" in sample
     except HTTPError as e: rec.update(status=e.code,final_url=e.url.split("?")[0],error="HTTP "+str(e.code))
