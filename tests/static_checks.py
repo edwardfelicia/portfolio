@@ -175,8 +175,8 @@ assert 'href="pm-lab.html"' in home
 assert version.startswith("4."), "V4 design requires a major-version release stamp"
 assert "Delivery Dossier" in (ROOT / "release-notes.html").read_text(encoding="utf-8")
 assert "When delivery gets complicated" in home
-meta_desc = re.search(r\x27<meta name="description" content="([^"]+)">\x27, home)
-og_desc = re.search(r\x27<meta property="og:description" content="([^"]+)">\x27, home)
+meta_desc = re.search(r'<meta name="description" content="([^"]+)">', home)
+og_desc = re.search(r'<meta property="og:description" content="([^"]+)">', home)
 assert meta_desc and og_desc and meta_desc.group(1) == og_desc.group(1), "Home search/social descriptions drifted"
 assert '<body class="portfolio-home v4-home">' in home
 assert "Portfolio v4.0.3" in home
