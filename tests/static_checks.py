@@ -176,7 +176,7 @@ assert version.startswith("4."), "V4 design requires a major-version release sta
 assert "Delivery Dossier" in (ROOT / "release-notes.html").read_text(encoding="utf-8")
 assert "When delivery gets complicated" in home
 assert '<body class="portfolio-home v4-home">' in home
-assert "Portfolio v4.0.1" in home
+assert "Portfolio v4.0.2" in home
 assert "one-month" in home.lower() or "one-month" in acpc.lower()
 assert (ROOT / "v4.css").is_file()
 for path in PAGES:
