@@ -291,7 +291,7 @@ def check_browser(browser_type):
     # The previous desktop flex layout squeezed the qualification names into tiny columns.
     for w, cols in [(411,1),(1440,2)]:
         page.set_viewport_size({"width":w,"height":850})
-        expect(page.locator("#certs .cert")).to_have_count(8)
+        expect(page.locator("#certs .cert")).to_have_count(9)
         widths=page.locator("#certs .cert").evaluate_all("els=>els.map(e=>({w:e.clientWidth,n:e.querySelector('.c-name').getBoundingClientRect().width}))")
         assert all(r["n"] >= 100 and r["w"] >= 240 for r in widths), (w,widths)
         grid=page.locator("#certs .certlist").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
