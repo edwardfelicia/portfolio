@@ -17,13 +17,27 @@ targets=[("page",BASE if p=="index.html" else BASE+p) for p in PAGES]
 targets += [("asset",BASE+p) for p in ["Edward_Felicia_Resume.pdf","credentials/pmi-basics-of-scrum.webp","sitemap.xml","og.png","og-case-barcode.png"]]
 targets += [("retired",BASE+p) for p in retired]
 targets += [("entry","https://edwardfelicia.github.io/"),("app","https://edwardfelicia.github.io/barcode-label-generator/"),("app","https://edwardfelicia.github.io/steward/")]
+# Public issuer URLs and professional profile entrypoints: HTTP reachability only.
+# A 200 response does not verify identity, license standing, certificate status or matching role title.
+targets += [("issuer",u) for u in [
+    "https://www.linkedin.com/learning/certificates/e7ed7ed694c291868dca1e35ad1173f1a7624fd5a515f5b5f791c393607edc1c",
+    "https://www.linkedin.com/learning/certificates/ca208e9d2611e527c1d3432ea64b40fa6312d06de795ddf9198528ec9e83644c",
+    "https://www.credly.com/badges/9c57744e-c4bd-4206-accf-2ef4157ff8ab",
+    "https://www.credly.com/badges/f054a2f6-9955-48cc-a81d-baaef7a26086",
+    "https://verify.skilljar.com/c/jqcvxneruhhi",
+]]
+targets += [("profile",u) for u in [
+    "https://www.linkedin.com/in/edward-felicia",
+    "https://www.upwork.com/freelancers/~015906ec03463ba331",
+    "https://v2.onlinejobs.ph/jobseekers/info/1131939",
+]]
 def probe(item):
     kind,url=item
     rec={"kind":kind,"url":url}
     started=time.monotonic()
     try:
         with urlopen(Request(url,headers={"User-Agent":"PortfolioReadOnlyQA/1.0"},method="GET"),timeout=10) as r:
-            rec.update(status=r.status,final_url=r.url,content_type=r.headers.get("Content-Type"))
+            rec.update(status=r.status,final_url=r.url.split("?")[0],content_type=r.headers.get("Content-Type"))
             sample=r.read(128*1024)
             if kind=="page":
                 text=sample.decode("utf-8","replace")
@@ -33,13 +47,13 @@ def probe(item):
                 rec["canonical"]=canon.group(1) if canon else None
             if kind=="asset":
                 rec["valid_signature"]=sample.startswith(b"%PDF-") if url.endswith(".pdf") else (sample[:4]==b"RIFF" and sample[8:12]==b"WEBP") if url.endswith(".webp") else sample.startswith(b"\x89PNG\r\n\x1a\n") if url.endswith(".png") else b"<urlset" in sample
-    except HTTPError as e: rec.update(status=e.code,final_url=e.url,error="HTTP "+str(e.code))
+    except HTTPError as e: rec.update(status=e.code,final_url=e.url.split("?")[0],error="HTTP "+str(e.code))
     except Exception as e: rec["error"]=str(e)[:300]
     rec["elapsed_ms"]=round((time.monotonic()-started)*1000)
     return rec
 with ThreadPoolExecutor(max_workers=6) as pool:
     results=list(pool.map(probe,targets))
-report={"expected_checkout_version":Path("VERSION").read_text().strip(),"observations":results,"browser":{},"limits":"Read-only runner network, no actual inquiry, no independent identity or physical device, app entry load only."}
+report={"expected_checkout_version":Path("VERSION").read_text().strip(),"observations":results,"browser":{},"limits":"Read-only runner network, no actual inquiry, no independent identity or physical device, app entry load and issuer/profile HTTP reachability only; not issuer/person verified."}
 browser_report=report["browser"]
 canonical=next(r for r in results if r["url"]==BASE)
 if canonical.get("status")==200:
@@ -125,6 +139,33 @@ if canonical.get("status")==200:
             if not page.locator("#evidence-empty").is_visible(timeout=5000):
                 raise AssertionError("Evidence empty state not announced")
             browser_report["public_evidence_filter_count"]=visible
+            # Controlled mobile-shaped network profile against *live production*.
+            # This is laboratory emulation, NOT field Core Web Vitals or a physical phone.
+            slow=ctx.new_page()
+            slow.set_viewport_size({"width":411,"height":850})
+            cdp=ctx.new_cdp_session(slow)
+            cdp.send("Network.enable")
+            cdp.send("Network.setCacheDisabled",{"cacheDisabled":True})
+            cdp.send("Network.emulateNetworkConditions",{
+                "offline":False, "latency":150,
+                "downloadThroughput":1.6*1024*1024/8,
+                "uploadThroughput":750*1024/8,
+                "connectionType":"cellular4g",
+            })
+            slow.goto(BASE,wait_until="load",timeout=60000)
+            browser_report["synthetic_mobile_profile"] = slow.evaluate("""() => {
+              const nav=performance.getEntriesByType('navigation')[0], paint=performance.getEntriesByType('paint');
+              return {emulated:true,viewport:document.documentElement.clientWidth,
+                horizontalOverflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,
+                dclMs:Math.round(nav.domContentLoadedEventEnd),
+                loadMs:Math.round(nav.loadEventEnd),
+                fcpMs:Math.round((paint.find(e=>e.name==='first-contentful-paint')||{}).startTime||0),
+                fontStatus:document.fonts.status,
+                caveat:'one simulated 4G profile, not field CWV or real-device network'};
+            }""")
+            if browser_report["synthetic_mobile_profile"]["horizontalOverflow"]:
+                raise AssertionError("Production mobile throttle revealed horizontal overflow")
+            slow.close()
             browser_report["completed"]=True
             ctx.close();browser.close()
     except Exception as e: browser_report["error"]=str(e)[:600]

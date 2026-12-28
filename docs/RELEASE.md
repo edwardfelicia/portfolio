@@ -1,5 +1,14 @@
 # Portfolio release & rollback procedure
 
+## v4.0.2 — Audit follow-through and public-evidence review (28 Dec 2026)
+
+The original hiring audit is independent of the completed eight-step V4 design and engineering release. This patch keeps the public site unchanged in its recruiter and contact flows while correcting all 13 sitemap modification dates (latest V4 page edit), clarifying the repo's public-safe scope, and extending strictly read-only external-app diagnostics. These browser checks run with invented Barcode product data and a new signed-out Steward session, block all POST and account-service hosts, inspect only page state, and report incompleteness rather than pretending an external CDN is always available. See `tests/external_public_readonly.py` and the `portfolio-external-apps-readonly` CI artifact.
+
+The remaining checks requiring real people/devices/permissions—independent résumé ATS parse, PRC/issuer proof, Formspree Reply-To, physical Fold7, screen-reader/zoom, client permission, real recruiter and PM peer feedback, actual label printer/scanner, Search Console and field performance—stay open until dated evidence exists. Private employer materials and previously withdrawn templates stay private. For the human checklist see `docs/FINAL-ACCEPTANCE.md`; for claims policy see `docs/EVIDENCE-REVIEW.md`.
+
+A separate quarterly owner reminder was set up in ChatGPT for 28 March 2027 (Asia/Manila) and every three months thereafter. This is a review trigger, **not** proof of future accuracy. Maintenance updates must be evidence-backed and versioned.
+
+
 ## v4.0.1 — Home markup correctness (28 Dec 2026)
 
 Fixed duplicate HTML `class` attributes on the homepage body, retaining `portfolio-home v4-home` in a single attribute. Static checks now fail when any HTML tag repeats an attribute name, catching similar browser-dependent markup errors before release. No form, analytics, career, resource, or interaction changes. V4.0.0 is the immediately previous rollback point; the pre-V4 stable point remains v3.4.3 SHA `8b2e21208e991f1d6361f273e7c5b051cb97509e`.
